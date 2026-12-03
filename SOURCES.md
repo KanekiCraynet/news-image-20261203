@@ -64,15 +64,21 @@ local date is known it is given below.
   late October 2026.
 - Ebola trial: first doses Monday 30 Nov in Bunia; reported
   1–2 Dec. The image says "trials begin" only in the brief, with
-  the 6,025 death toll as reported 2–3 Dec.
+  the 6,082 death toll as reported 2–3 Dec (DRC INSP SitRep 199,
+  data as of 29 Nov, published 30 Nov: 12,366 cases / 6,082 deaths;
+  the older 12,254 / 6,025 figure was superseded).
 - California storm: rain Tuesday 1–2 Dec, California time;
   damage and toll assessed and updated 3 Dec.
 - Buffett: died Tuesday 1 Dec — NEVER the lead, NEVER dated
-  3 Dec. Brief only, labelled "(Dec 1)".
+  3 Dec. In v3 it appears ONLY in the NOT-3-DECEMBER box, never
+  in the numbered tail.
 - Nvidia hearing: scheduled Thursday 3 Dec, 10:00 Washington
   time (22:00 WIB). At verification time (17:03 WIB) it had NOT
   yet happened, so the panel says "faces" and reports only the
-  pre-released testimony, not an outcome.
+  pre-released testimony, not an outcome. At v3 build time
+  (~22:05 WIB, when the hearing had just begun) the Senate
+  testimony still could not be confirmed as having happened, so
+  the image keeps the preview wording (see draw_entry.py D23).
 
 ## Main stories
 
@@ -134,7 +140,7 @@ local date is known it is given below.
    Xinhua, 3 Dec 2026
    (http://chinaview.cn/20261203/c7c80936f1cd4f8a9fc40cc797231f3f/c.html).
    Note: the Xi–Kim summit itself was 1–2 Dec; the Tianjin tour
-   and departure were 3 Dec (reported 3 Dec). Kim's wife Ri
+   and departure were Wed 2 Dec, reported Thu 3 Dec (KCNA). Kim's wife Ri
    Sol-ju accompanied him; this was his first state visit, and
    the first by a North Korean leader to China in 44 years.
 4. **US: Nvidia chief Huang faces Senate over chips reaching
@@ -199,8 +205,8 @@ local date is known it is given below.
    the month; the hottest day, 28 Nov, reached 2.3 °C. Analysis
    by Zeke Hausfather (Berkeley Earth) confirms the takeaway is
    unlikely to change on revision. First reported 2 Dec — the
-   image labels it "(Dec 2)" in the hero WHY line and the
-   numbers strip. A single month above 2 °C does NOT mean the
+   image labels it "(Dec 2)" in the hero WHY line only (the v3
+   numbers strip carries no date tags). A single month above 2 °C does NOT mean the
    Paris Agreement's long-term (multi-decade average) 2 °C goal
    has been passed.
    Source: CNN, 2 Dec 2026
@@ -220,8 +226,8 @@ local date is known it is given below.
    prosecutor. It also upheld confiscation of the gifts and
    24.4 million won (~$18,500) forfeiture. The five-year term
    is added to a separate four-year sentence the Supreme Court
-   upheld on 19 Nov (stock manipulation, bribery, illegal
-   polling), bringing her total to nine years. The image says
+   upheld on 19 Nov (stock manipulation and Unification Church
+   bribery; the illegal-polling charge was acquitted), bringing her total to nine years. The image says
    "5 YEARS" (art badge) and "TERM UPHELD"; it never presents
    "9 years" alone as the 3 Dec ruling. 3 Dec is exactly two
    years after Yoon Suk Yeol declared martial law (3 Dec 2024).
@@ -260,8 +266,8 @@ local date is known it is given below.
     Senegalese nor Mauritanian government had published a toll
     by Tue evening. 224 is a single local-official figure via
     the BBC, not a government-confirmed toll — the image deck
-    says "224 dead Dec 1, official says" and the numbers strip
-    labels it "(Dec 1)".
+    says "224 dead Dec 1, official says" (the v3 numbers strip
+    carries no date tag).
     Source: BBC, 1 Dec 2026, via QNC News
     (https://qncnews.com/2026/12/03/senegal-migrant-boat-toll-passes-220-off-mauritania-official-says/)
     and Africentra
@@ -283,7 +289,7 @@ local date is known it is given below.
     and BBC Sky at Night
     (https://www.skyatnightmagazine.com/news/europa-clipper-earth-flyby-december-2026).
 
-## World in brief (12 more stories, all on One Turn's 3 Dec 2026 page)
+## World in brief (11 more stories, all on One Turn's 3 Dec 2026 page)
 
 - **NATO — Rubio warns Ukraine war may spread.** US Secretary
   of State Marco Rubio told NATO foreign ministers in Brussels
@@ -298,7 +304,8 @@ local date is known it is given below.
   Hathaway announced Buffett died peacefully on Tuesday 1 Dec
   at 96. He built Berkshire into a conglomerate worth about
   $1 trillion and pledged to give away more than 99% of his
-  wealth. Brief ONLY, labelled with the 1 Dec date.
+  wealth. In v3 this item is NOT a brief or tail item: it appears
+  ONLY in the NOT-3-DECEMBER box ("Buffett died Tue 1 Dec").
   Source: Berkshire Hathaway press release, 1 Dec 2026
   (https://berkshirehathaway.com/dec0126.pdf); CNN, 1 Dec 2026
   (https://www.cnn.com/2026/12/01/economy/warren-buffett-obituary?cid=external-feeds_iluminar_meta);
@@ -324,10 +331,12 @@ local date is known it is given below.
   (https://www.military.com/pentagon-says-china-recently-tested-a-space-weapon);
   One Turn, 3 Dec 2026 (https://oneturn.news/day/2026-12-03/).
   Note: confirmation 2 Dec Washington; test late October.
-- **Health — Congo trials Ebola vaccine; 6,025 dead.** Health
+- **Health — Congo trials Ebola vaccine; 6,082 dead.** Health
   workers in DR Congo gave the first doses in a trial of a
   vaccine against the Bundibugyo Ebola strain, which has killed
-  6,025 people out of 12,254 cases. The trial first targets
+  6,082 people out of 12,366 cases (DRC INSP SitRep 199, data as
+  of 29 Nov, published 30 Nov; supersedes the older 6,025 /
+  12,254 figure). The trial first targets
   contacts of confirmed cases and high-risk people.
   Source: RFI, 2 Dec 2026, via Africa Front
   (https://www.africafront.news/article/dr-congo-begins-vaccine-trial-against-ebola-strain-that-has-killed-thousands-abbdd7d9);
@@ -358,7 +367,8 @@ local date is known it is given below.
   newer toll, reported 1 Dec by the BBC citing local official
   Babacar Seck (Bargny mayor's office), is 224 dead of 395
   aboard, 171 survived; Reuters reported at least 100, AP at
-  least 50. The image uses 224 with the "(Dec 1)" label and
+  least 50. The image uses 224 with the "Dec 1" label in the
+  card deck (the v3 numbers strip carries no date tag) and
   the "official says" attribution (see main story 10 above).
   Source: One Turn, 3 Dec 2026
   (https://oneturn.news/day/2026-12-03/), citing BBC, Africanews
@@ -400,7 +410,8 @@ local date is known it is given below.
   (https://oneturn.news/day/2026-12-03/), citing NPR, Japan
   Times and DW.
 
-## Tail items 26–32 (added 3 Dec ~18:30 WIB — all verified)
+## Tail items 25–31 (added 3 Dec ~18:30 WIB — all verified;
+renumbered in v3 after Buffett moved to the NOT box only)
 
 - **KYIV MALL — Kyiv mall strike kills 4.** On the morning of
   Thu 3 Dec a Russian drone/missile hit the roof of the Oasis
@@ -408,8 +419,9 @@ local date is known it is given below.
   and injuring 7+ (Mayor Klitschko). Separate from the 25
   killed in the Wed 2 Dec wave. Source: Reuters, 3 Dec 2026
   (https://www.reuters.com/world/europe/russian-strike-kyiv-shopping-mall-kills-four-after-days-deadly-attacks-2026-12-03/).
-- **AUSTRALIA — Heatwave; Sydney 40 °C.** Australia's first
-  summer heatwave brought 40 °C to western Sydney, with extreme
+- **AUSTRALIA — Heatwave; 40 °C forecast.** Australia's first
+  summer heatwave: 40 °C was forecast for western Sydney on
+  Thursday (observed Thu peaks were 39 °C), with extreme
   warnings for NSW; warnings in every state/territory except
   Victoria and Tasmania; total fire ban for greater Sydney on
   Friday. Source: Bureau of Meteorology via Global Briefly,
@@ -464,7 +476,7 @@ local date is known it is given below.
 - **Oil stays high as Hormuz tensions and US blockade
   continue.** Oil prices rose for a third session on worries
   about supply through the Strait of Hormuz; Iran's
-  Revolutionary Guards said two more tankers struck mines.
+  Revolutionary Guards said tankers struck mines.
   President Trump said the US does not need a deal with Iran.
   Numbers strip: **Brent crude February futures $95.53/barrel**
   at 0205 GMT, Thu 3 Dec 2026, +20 cents (+0.21%) — third
@@ -504,8 +516,9 @@ local date is known it is given below.
 
 No shortlist item was rejected outright — all 12 were verified
 in substance. Two were demoted, not rejected: Warren Buffett
-(item 6) is a 1 Dec event, so it appears only as a dated brief,
-never as the lead; and Marco Rubio (item 5) was moved from a
+(item 6) is a 1 Dec event, so in v3 it appears only in the
+NOT-3-DECEMBER box, never as the lead and never in the tail;
+and Marco Rubio (item 5) was moved from a
 main panel to the briefs because it duplicates the Ukraine
 panel's theme and its local date is 2 Dec, Brussels. In v2 the
 Epstein bill is likewise demoted from a featured panel to the
