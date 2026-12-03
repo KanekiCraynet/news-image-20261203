@@ -63,8 +63,7 @@ local date is known it is given below.
   (Reuters first reported the test 1 Dec); the test itself was in
   late October 2026.
 - Ebola trial: first doses Monday 30 Nov in Bunia; reported
-  1–2 Dec. The image says "trials begin" only in the brief, with
-  the 6,082 death toll as reported 2–3 Dec (DRC INSP SitRep 199,
+  1–2 Dec. The image says "trials begin" only in the brief, with the 6,082 death toll as reported 2–3 Dec, labelled (Nov 30) — the first doses were given Mon 30 Nov (DRC INSP SitRep 199,
   data as of 29 Nov, published 30 Nov: 12,366 cases / 6,082 deaths;
   the older 12,254 / 6,025 figure was superseded).
 - California storm: rain Tuesday 1–2 Dec, California time;
@@ -72,13 +71,7 @@ local date is known it is given below.
 - Buffett: died Tuesday 1 Dec — NEVER the lead, NEVER dated
   3 Dec. In v3 it appears ONLY in the NOT-3-DECEMBER box, never
   in the numbered tail.
-- Nvidia hearing: scheduled Thursday 3 Dec, 10:00 Washington
-  time (22:00 WIB). At verification time (17:03 WIB) it had NOT
-  yet happened, so the panel says "faces" and reports only the
-  pre-released testimony, not an outcome. At v3 build time
-  (~22:05 WIB, when the hearing had just begun) the Senate
-  testimony still could not be confirmed as having happened, so
-  the image keeps the preview wording (see draw_entry.py D23).
+- Nvidia hearing: held Thursday 3 Dec, 10:00 Washington time (22:00 WIB). The outcome is now known: Huang told the Senate Banking Committee he believes some Nvidia chips were smuggled to China, so the v4 panel reports the outcome instead of the preview.
 
 ## Main stories
 
@@ -157,14 +150,11 @@ local date is known it is given below.
    Longbridge, 3 Dec 2026
    (https://longbridge.com/en/news/307563013) (full pre-released
    testimony, dated 3 Dec 2026).
-   Note: hearing scheduled 10:00 Thu Washington time; at
-   verification (17:03 WIB) it had not yet taken place — no
-   outcome is claimed. Huang was reinstated as CEO on 23 Nov
+   Note: hearing held 10:00 Thu Washington time. The outcome is now known: Huang told the Senate Banking Committee he believes some Nvidia chips were smuggled to China, so v4 reports the outcome instead of the preview. Huang was reinstated as CEO on 23 Nov
    after stepping down 12 Nov.
 5. **Indonesia: at least 17 killed in Papua unrest** — Violence
    swept Papua around anniversary protests of the 1961
-   independence declaration. At least 17 died, including six
-   children and a police officer, with dozens injured. Mobs
+   independence declaration. At least 38 died by the Dec 3 ministry toll via Amnesty (80 injured, 9,172 displaced); the earlier police count, first reported 2 Dec, was 17, including six children and a police officer. Mobs
    burned homes, shops and vehicles in Jayapura (6 killed) and
    Paniai (11 bodies found near about 40 burned shops). President
    Prabowo urged security forces to protect civilians.
@@ -175,9 +165,7 @@ local date is known it is given below.
    AP, 3 Dec 2026, via Ottumwa Courier
    (https://www.ottumwacourier.com/news/business/violent-clashes-in-indonesias-papua-region-after-independence-anniversary-protests-leave-17-dead/article_5d568b56-4e30-5c9b-a77f-cfe0560523a9.html).
    Note: the Jayapura arson began shortly after midnight
-   Wednesday (2 Dec local); the 17 toll was first reported by
-   Al Jazeera 2 Dec 16:08 UTC and confirmed by Reuters/The
-   Guardian 3 Dec. A separate disputed account concerns five
+   Wednesday (2 Dec local); the 17 toll was first reported by Al Jazeera 2 Dec 16:08 UTC and confirmed by Reuters/The Guardian 3 Dec; a later Dec 3 ministry toll via Amnesty put the dead at at least 38, so the image uses 38. A separate disputed account concerns five
    killed in a raid the day before; it is NOT in the image.
 6. **Saudi Arabia: Houthi missile debris injures four in
    Riyadh** — Debris from an intercepted Houthi cruise missile
@@ -199,14 +187,11 @@ local date is known it is given below.
    calendar month on record with a global mean temperature more
    than 2 °C above pre-industrial levels: **2.05 °C above the
    1850–1900 baseline** (monthly mean), preliminary ERA5 data
-   from the Copernicus Climate Change Service. Previous monthly
-   record: 1.78 °C (December 2023). 15 days in November reached
+   from the Copernicus Climate Change Service. Previous monthly record: 1.77 °C (December 2023). 15 days in November reached
    or exceeded 2 °C, including 12 straight days at the end of
    the month; the hottest day, 28 Nov, reached 2.3 °C. Analysis
    by Zeke Hausfather (Berkeley Earth) confirms the takeaway is
-   unlikely to change on revision. First reported 2 Dec — the
-   image labels it "(Dec 2)" in the hero WHY line only (the v3
-   numbers strip carries no date tags). A single month above 2 °C does NOT mean the
+   unlikely to change on revision. First reported 2 Dec — the image labels it "(Dec 2)" in the hero and the numbers strip. The data is preliminary ERA5; Copernicus had not yet issued its official November bulletin, and other datasets may differ by up to 0.1 °C, so the hero pill reads REPORTED · PRELIMINARY (Dec 2), not CONFIRMED. ERA5 records begin in 1940, so the correct framing is "first month on record", not "first ever". A single month above 2 °C does NOT mean the
    Paris Agreement's long-term (multi-decade average) 2 °C goal
    has been passed.
    Source: CNN, 2 Dec 2026
@@ -223,8 +208,7 @@ local date is known it is given below.
    painting worth $100,000 — in exchange for political favours
    (government posts, party nominations). The ruling is final;
    the court dismissed appeals from both Kim and the special
-   prosecutor. It also upheld confiscation of the gifts and
-   24.4 million won (~$18,500) forfeiture. The five-year term
+   prosecutor. It also upheld confiscation of the gifts; a forfeiture figure (24.4 million won) could not be verified live and is not printed on the image. The five-year term
    is added to a separate four-year sentence the Supreme Court
    upheld on 19 Nov (stock manipulation and Unification Church
    bribery; the illegal-polling charge was acquitted), bringing her total to nine years. The image says
@@ -358,8 +342,7 @@ local date is known it is given below.
   One Turn, 3 Dec 2026 (https://oneturn.news/day/2026-12-03/).
   Note: rain fell Tuesday 1–2 Dec California time; One Turn's
   3 Dec text says only one person presumed dead (a 72-year-old
-  at Lake Sherwood). The image uses the later AP figure of at
-  least three dead (including one in Tijuana).
+  at Lake Sherwood). The image uses the later AP figure of at least three dead (including one in Tijuana; one of the three is presumed dead) and labels the storm (Dec 1–2).
 - **Migration — 224 feared dead off Mauritania (Dec 1).**
   More than 100 people were feared dead on a boat that left
   Senegal for Mauritania, the UN migration agency said;
@@ -420,8 +403,7 @@ renumbered in v3 after Buffett moved to the NOT box only)
   killed in the Wed 2 Dec wave. Source: Reuters, 3 Dec 2026
   (https://www.reuters.com/world/europe/russian-strike-kyiv-shopping-mall-kills-four-after-days-deadly-attacks-2026-12-03/).
 - **AUSTRALIA — Heatwave; 40 °C forecast.** Australia's first
-  summer heatwave: 40 °C was forecast for western Sydney on
-  Thursday (observed Thu peaks were 39 °C), with extreme
+  summer heatwave: 40 °C was forecast for western Sydney (observed Thu peaks were 39.3 °C; whether the 40 °C forecast was for Thu or Fri is disputed), so the image labels it a FORECAST with no day, with extreme
   warnings for NSW; warnings in every state/territory except
   Victoria and Tasmania; total fire ban for greater Sydney on
   Friday. Source: Bureau of Meteorology via Global Briefly,
@@ -455,8 +437,7 @@ renumbered in v3 after Buffett moved to the NOT box only)
   that Israel committed war crimes and crimes against humanity
   in Lebanon (Mar–Jun 2026); Hezbollah also committed war
   crimes. 4,000+ killed in Lebanon. UN rights chief Volker
-  Türk told states on Wed 2 Dec to curb violations. Labelled
-  "(Dec 1)" on the image. Source: Reuters, 2 Dec 2026
+  Türk told states on Wed 2 Dec to curb violations. Labelled "(Dec 1)" on the image; the image says "reasonable grounds" (the UN's wording), never "guilty". Source: Reuters, 2 Dec 2026
   (https://www.reuters.com/world/middle-east/un-human-rights-chief-tells-states-act-curb-violations-by-israel-hezbollah-2026-12-02/);
   One Turn, 3 Dec 2026 (https://oneturn.news/day/2026-12-03/).
 
@@ -531,7 +512,6 @@ Rejected wording / do not use:
   verification passes; do not print without a separate check.
 - "Estonia border shut 1 Dec" — not verified in the 3 Dec
   verification passes; do not print without a separate check.
-- Dating 224 (Mauritania) or 2.05 °C (November) as 3 Dec — they
-  are 1 Dec / 2 Dec reports and carry those labels on the image.
+- Dating 224 (Mauritania) or 2.05 °C (November) as 3 Dec — they are 1 Dec / 2 Dec reports and carry those labels on the image. In v4 the numbers strip carries a date tag under every figure (25 Dec 2, 224 Dec 1, 2.05 °C Dec 2 prelim., 20,000+ Dec 2, 38+ Dec 3, $95.53 Dec 3 0205 GMT).
 - "9 years" alone as the Kim Keon Hee 3 Dec ruling — 9 years is
   the total including a separate 4-year term upheld 19 Nov.
