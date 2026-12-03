@@ -1,10 +1,15 @@
 # Sources — world news of Thursday 3 December 2026
 
 Every fact in `entry.png` was verified against public reporting
-consulted 3 December 2026 (17:03 WIB / 10:03 UTC). No fact was
-invented. The day's news is the events that happened, or were first
-reported, on 3 December 2026 in any time zone. One Turn's day page
-for 3 December is the spine of the entry; each main story below is
+consulted 3 December 2026 (17:03 WIB / 10:03 UTC). A second
+verification pass consulted 3 December 2026 (~18:30 WIB) settled
+the Kyiv toll, the Epstein dates, and five additional stories
+(November climate, Kim Keon Hee, Mauritania 224, Gaza tents,
+Europa Clipper) plus seven tail items; those entries are marked
+"Added 3 Dec ~18:30 WIB" below. No fact was invented. The day's
+news is the events that happened, or were first reported, on
+3 December 2026 in any time zone. One Turn's day page for
+3 December is the spine of the entry; each main story below is
 corroborated by a second named outlet.
 
 ## Date discipline — read before laying out the image
@@ -19,10 +24,38 @@ local date is known it is given below.
 
 - Ukraine strikes: Wednesday 2 Dec, daytime Kyiv time; toll
   reported through 3 Dec. The image says "strikes kill 25" with no
-  local date claim.
+  local date claim. "Kyiv 24 dead" is WRONG: 24 is the national
+  toll per Interior Minister Ivan Vyhivskyi; Kyiv itself is 9-10
+  (9 in Kyiv city per Mayor Klitschko, 10 in Kyiv / Kyiv region
+  per the Interior Minister). A separate strike on the morning of
+  Thu 3 Dec hit the Oasis shopping centre in Kyiv's Obolon
+  district, killing 4 — a tail item, NOT part of the 25.
 - Epstein vote: Wednesday 2 Dec, Washington time (Senate vote
   Wednesday morning; House 419–4 on Tuesday 1 Dec). One Turn
   carries it on its 3 Dec page. Do not print "3 Dec" next to it.
+  In the v2 image it is demoted to the NOT-3-DECEMBER box only.
+- November climate: first reported Wed 2 Dec (AFP / CNN) — the
+  image labels it "(Dec 2)". The 2.05 °C figure is preliminary
+  ERA5 data from Copernicus; a single month above 2 °C does NOT
+  mean the Paris Agreement's long-term goal has been passed.
+- Kim Keon Hee: Thu 3 Dec, Seoul — Supreme Court upheld her
+  5-year term. Her TOTAL is now 9 years including a separate
+  4-year term upheld 19 Nov; the image never says "9 years"
+  alone as the 3 Dec ruling.
+- Mauritania boat: sank Tue 1 Dec; the 224 toll was reported
+  1 Dec by the BBC citing local official Babacar Seck (395
+  aboard, 224 died, 171 survived). Conflicting lower counts
+  exist (Reuters at least 100, AP at least 50). The image
+  labels it "(Dec 1)" and attributes it to a local official.
+- Gaza tents: storm began Wed 2 Dec; the 20,000+ figure is the
+  Gaza Government Media Office's, via Reuters; the toll was
+  updated Thu 3 Dec (67 sites, 4,902 families, one 5-year-old
+  drowned). The image attributes the figure to the Gaza media
+  office.
+- Europa Clipper: Thu 3 Dec, closest approach 20:14 UTC — a
+  gravity-assist milestone, not a discovery.
+- UN Lebanon war-crimes report: published Tue 1 Dec — the
+  image labels it "(Dec 1)".
 - Rubio at NATO: Wednesday 2 Dec, Brussels.
 - Pope's condemnation and the six outposts: Wednesday 2 Dec,
   Vatican / West Bank; the church arsons were Tuesday night 1 Dec.
@@ -60,7 +93,16 @@ local date is known it is given below.
    Note: early counts through the day were 17, then 19, then 21
    (Reuters). The image uses the LATEST figure, 25, from the BBC
    via One Turn. The Kharkiv toll (6) and Kyiv toll (10) were
-   stable across sources.
+   stable across sources. The Interior Minister's official count
+   was 24 dead / 90+ injured; the BBC, citing officials, reported
+   "at least 25" — the difference is one death (most plausibly
+   Kyiv city 9 vs Kyiv region 10, or a later death in hospital).
+   Never print "24 killed in Kyiv": 24 is the national toll.
+   Separate 3 Dec event (tail item, not part of the 25): on the
+   morning of Thu 3 Dec a Russian strike hit the roof of the
+   Oasis shopping centre in Kyiv's Obolon district, killing 4
+   and injuring 7+ (Mayor Klitschko; Reuters, 3 Dec 2026,
+   https://www.reuters.com/world/europe/russian-strike-kyiv-shopping-mall-kills-four-after-days-deadly-attacks-2026-12-03/).
 2. **US: Senate unanimously passes Epstein Files Transparency
    Act II** — The Senate passed the bill by unanimous consent on
    Wednesday, a day after the House approved it 419–4. It now
@@ -74,7 +116,11 @@ local date is known it is given below.
    (https://www.usatoday.com/story/news/politics/2026/12/02/senate-passes-second-epstein-files-transparency-act/93050496007/).
    Note: the vote was 2 Dec in Washington; see date discipline
    above. The bill is a follow-up to the first Epstein Files
-   Transparency Act, signed last year.
+   Transparency Act, signed last year. In the v2 image this story
+   is DEMOTED: it is not a featured panel and appears only in the
+   NOT-3-DECEMBER box ("Epstein bill: Senate Wed 2 Dec, House
+   419-4 Tue 1 Dec"), because presenting it as a 3 Dec event was
+   the entry's single most correctable factual exposure.
 3. **China: Kim Jong Un and Xi Jinping pledge closer ties** —
    Kim held talks with Xi in Beijing during his first state visit
    to China (1–3 Dec), then toured Tianjin — the planning
@@ -142,6 +188,100 @@ local date is known it is given below.
    (https://www.redhot.sg/four-injured-as-shrapnel-from-intercepted-houthi-missile-hits-riyadh-office-tower-746212.html).
    Note: this is the cleanest 3 Dec event in the entry — it
    happened at 01:59 on 3 Dec Riyadh time.
+7. **Climate: November 2026 first month ever above 2 °C**
+   (Added 3 Dec ~18:30 WIB) — November 2026 was the first
+   calendar month on record with a global mean temperature more
+   than 2 °C above pre-industrial levels: **2.05 °C above the
+   1850–1900 baseline** (monthly mean), preliminary ERA5 data
+   from the Copernicus Climate Change Service. Previous monthly
+   record: 1.78 °C (December 2023). 15 days in November reached
+   or exceeded 2 °C, including 12 straight days at the end of
+   the month; the hottest day, 28 Nov, reached 2.3 °C. Analysis
+   by Zeke Hausfather (Berkeley Earth) confirms the takeaway is
+   unlikely to change on revision. First reported 2 Dec — the
+   image labels it "(Dec 2)" in the hero WHY line and the
+   numbers strip. A single month above 2 °C does NOT mean the
+   Paris Agreement's long-term (multi-decade average) 2 °C goal
+   has been passed.
+   Source: CNN, 2 Dec 2026
+   (https://www.cnn.com/2026/12/02/climate/record-november-temperature-2-degrees?cid=external-feeds_iluminar_meta);
+   Carbon Brief
+   (https://www.carbonbrief.org/daily-briefing-monthly-heat-record-smashed-eu-carbon-deal-rosebank-delay);
+   TBS News
+   (https://www.tbsnews.net/environment/climate-change/scientists-alarmed-2degc-temperature-breached-november-1621766).
+8. **South Korea: Supreme Court upholds Kim Keon Hee's 5-year
+   term** (Added 3 Dec ~18:30 WIB) — South Korea's Supreme Court
+   on Thu 3 Dec 2026 upheld a five-year prison sentence for
+   former first lady Kim Keon Hee for accepting luxury gifts —
+   including a golden turtle, jewellery, a designer bag and a
+   painting worth $100,000 — in exchange for political favours
+   (government posts, party nominations). The ruling is final;
+   the court dismissed appeals from both Kim and the special
+   prosecutor. It also upheld confiscation of the gifts and
+   24.4 million won (~$18,500) forfeiture. The five-year term
+   is added to a separate four-year sentence the Supreme Court
+   upheld on 19 Nov (stock manipulation, bribery, illegal
+   polling), bringing her total to nine years. The image says
+   "5 YEARS" (art badge) and "TERM UPHELD"; it never presents
+   "9 years" alone as the 3 Dec ruling. 3 Dec is exactly two
+   years after Yoon Suk Yeol declared martial law (3 Dec 2024).
+   Source: Reuters, 3 Dec 2026
+   (https://www.reuters.com/world/south-koreas-supreme-court-upholds-5-year-prison-term-former-first-lady-kim-2026-12-03/);
+   Korea JoongAng Daily, 3 Dec 2026
+   (https://www.koreajoongangdaily.com/korea/supreme-court-upholds-kim-keon-hees-fiveyear-sentence-for-taking-bribes/13004138).
+9. **Gaza: storm floods 20,000+ displacement tents**
+   (Added 3 Dec ~18:30 WIB) — Heavy rain and strong winds in
+   a winter storm flooded or damaged more than 20,000
+   displacement tents sheltering displaced Palestinians across
+   the Gaza Strip; hospital wards flooded; schools suspended
+   classes. The figure is the **Gaza Government Media Office's**
+   (Hamas-run), via Reuters — the image attributes it to the
+   Gaza media office in the card source line. The storm began
+   early Wed 2 Dec; the Dec 3 update (Gaza Government Emergency
+   Winter Committee, Thu morning) reported 67 displacement
+   sites/camps affected, 4,902 families affected, a five-year-old
+   boy (Samir Alaa Al-Najjar) drowned in a rainwater pond near
+   Khan Younis, and three minor injuries from a roof collapse.
+   Source: Reuters, 2 Dec 2026
+   (https://www.reuters.com/business/environment/heavy-rain-floods-tents-hospitals-war-battered-gaza-2026-12-02/);
+   Quds News Network, 3 Dec 2026
+   (https://qudsnen.com/post?id=68687&slug=gazas-winter-rains-turn-tents-into-death-traps-as-five-year-old-drowns).
+10. **Migration: 224 feared dead off Mauritania (Dec 1)**
+    (Added 3 Dec ~18:30 WIB) — Same event as the existing brief
+    ("100+ feared dead off Mauritania"); 224 is a newer, higher
+    toll of the same sinking. A migrant boat left Bargny,
+    Senegal (19 Nov) bound for Spain's Canary Islands; it
+    capsized/sank near Nouadhibou, Mauritania on 1 Dec 2026.
+    Babacar Seck, an official in Bargny's mayor's office, told
+    the BBC: **395 people aboard, 224 died, 171 survived**.
+    Conflicting counts exist: Reuters reported "at least 100"
+    dead; AP reported at least 50 dead citing authorities,
+    ~300 aboard (Bargny mayor Djibril Faye); neither the
+    Senegalese nor Mauritanian government had published a toll
+    by Tue evening. 224 is a single local-official figure via
+    the BBC, not a government-confirmed toll — the image deck
+    says "224 dead Dec 1, official says" and the numbers strip
+    labels it "(Dec 1)".
+    Source: BBC, 1 Dec 2026, via QNC News
+    (https://qncnews.com/2026/12/03/senegal-migrant-boat-toll-passes-220-off-mauritania-official-says/)
+    and Africentra
+    (https://africentra.com/senegal-migrant-boat-disaster-officials-report-224-deaths);
+    One Turn, 3 Dec 2026 (https://oneturn.news/day/2026-12-03/).
+11. **Space: Europa Clipper slingshots past Earth**
+    (Added 3 Dec ~18:30 WIB) — NASA's Europa Clipper spacecraft
+    made its Earth gravity-assist flyby on Thu 3 Dec 2026 —
+    closest approach **20:14 UTC (3:14 p.m. EST)**, passing
+    ~3,140–3,450 km above Earth over the Atlantic, west of
+    Africa. Earth's gravity bends its trajectory and boosts its
+    speed en route to Jupiter (arrival April 2030); the flyby
+    also lets scientists calibrate its instruments against
+    Earth's magnetic field. A navigation milestone, NOT a
+    discovery — no new science finding was announced, and the
+    image claims none.
+    Source: NASA JPL, 3 Dec 2026, via EarthSky
+    (https://earthsky.org/space/europa-clipper-jupiters-icy-ocean-moon/)
+    and BBC Sky at Night
+    (https://www.skyatnightmagazine.com/news/europa-clipper-earth-flyby-december-2026).
 
 ## World in brief (12 more stories, all on One Turn's 3 Dec 2026 page)
 
@@ -211,14 +351,19 @@ local date is known it is given below.
   3 Dec text says only one person presumed dead (a 72-year-old
   at Lake Sherwood). The image uses the later AP figure of at
   least three dead (including one in Tijuana).
-- **Migration — 100+ feared dead off Mauritania.** More than
-  100 people are feared dead on a boat that left Senegal for
-  Mauritania, the UN migration agency said. Survivors said
-  passengers ran out of food and water; the boat carried around
-  300 people.
+- **Migration — 224 feared dead off Mauritania (Dec 1).**
+  More than 100 people were feared dead on a boat that left
+  Senegal for Mauritania, the UN migration agency said;
+  survivors said passengers ran out of food and water. The
+  newer toll, reported 1 Dec by the BBC citing local official
+  Babacar Seck (Bargny mayor's office), is 224 dead of 395
+  aboard, 171 survived; Reuters reported at least 100, AP at
+  least 50. The image uses 224 with the "(Dec 1)" label and
+  the "official says" attribution (see main story 10 above).
   Source: One Turn, 3 Dec 2026
   (https://oneturn.news/day/2026-12-03/), citing BBC, Africanews
-  and UN News.
+  and UN News; BBC, 1 Dec 2026, via QNC News
+  (https://qncnews.com/2026/12/03/senegal-migrant-boat-toll-passes-220-off-mauritania-official-says/).
 - **Sudan — UAE quits peace Quad; famine warning.** The UAE
   said it is leaving the four-nation Quad working to end Sudan's
   war. UN chief António Guterres said famine warnings are
@@ -255,6 +400,65 @@ local date is known it is given below.
   (https://oneturn.news/day/2026-12-03/), citing NPR, Japan
   Times and DW.
 
+## Tail items 26–32 (added 3 Dec ~18:30 WIB — all verified)
+
+- **KYIV MALL — Kyiv mall strike kills 4.** On the morning of
+  Thu 3 Dec a Russian drone/missile hit the roof of the Oasis
+  shopping centre in Kyiv's Obolon district, killing 4 people
+  and injuring 7+ (Mayor Klitschko). Separate from the 25
+  killed in the Wed 2 Dec wave. Source: Reuters, 3 Dec 2026
+  (https://www.reuters.com/world/europe/russian-strike-kyiv-shopping-mall-kills-four-after-days-deadly-attacks-2026-12-03/).
+- **AUSTRALIA — Heatwave; Sydney 40 °C.** Australia's first
+  summer heatwave brought 40 °C to western Sydney, with extreme
+  warnings for NSW; warnings in every state/territory except
+  Victoria and Tasmania; total fire ban for greater Sydney on
+  Friday. Source: Bureau of Meteorology via Global Briefly,
+  3 Dec 2026 (https://globalbriefly.com/HeatwaveAustralia40Degrees).
+- **ICC — Ressa ends Duterte testimony.** Maria Ressa, Nobel
+  laureate, was discharged as a witness at the ICC Duterte
+  trial (The Hague, Day 4); she testified drug-war killings
+  began when Duterte took office in 2016; Duterte pleads not
+  guilty. A second prosecution witness is heard Friday.
+  Source: Abogado, 3 Dec 2026
+  (https://abogado.com.ph/maria-ressa-discharged-as-witness-icc-to-hear-2nd-prosecution-witness-friday/);
+  One Turn, 3 Dec 2026 (https://oneturn.news/day/2026-12-03/).
+- **EL SALVADOR — 500+ face mass trial.** El Salvador began a
+  single trial of more than 500 alleged Barrio 18 gang leaders,
+  accused of nearly 15,000 crimes including bombings and police
+  killings. The trial is held in the CECOT prison. Tail only
+  (single source in this pass). Source: One Turn, 3 Dec 2026
+  (https://oneturn.news/day/2026-12-03/).
+- **SYRIA — Ex-general sent to France.** Bassam al-Hassan, a
+  former Syrian general and adviser to Bashar al-Assad, was
+  extradited from Lebanon to France. He is accused in
+  connection with 2013 chemical attacks. Tail only (single
+  source in this pass). Source: One Turn, 3 Dec 2026
+  (https://oneturn.news/day/2026-12-03/).
+- **BOLIVIA — Ex-general jailed 15 years.** A Bolivian
+  ex-general was jailed 15 years over the 2024 coup attempt.
+  Tail only (single source in this pass). Source: One Turn,
+  3 Dec 2026 (https://oneturn.news/topic/justice/).
+- **LEBANON — UN: war crimes (Dec 1).** The UN human rights
+  office reported (published Tue 1 Dec) reasonable grounds
+  that Israel committed war crimes and crimes against humanity
+  in Lebanon (Mar–Jun 2026); Hezbollah also committed war
+  crimes. 4,000+ killed in Lebanon. UN rights chief Volker
+  Türk told states on Wed 2 Dec to curb violations. Labelled
+  "(Dec 1)" on the image. Source: Reuters, 2 Dec 2026
+  (https://www.reuters.com/world/middle-east/un-human-rights-chief-tells-states-act-curb-violations-by-israel-hezbollah-2026-12-02/);
+  One Turn, 3 Dec 2026 (https://oneturn.news/day/2026-12-03/).
+
+## Timeline-only item
+
+- **Russia claims 918 drones downed overnight.** Russia's
+  defence ministry claims 918 Ukrainian drones were shot down
+  overnight into Thu 3 Dec across 20+ regions and Crimea, 66
+  near Moscow. Attribute as a Russian claim; not independently
+  confirmed. Appears only in the UTC timeline strip ("OVERNIGHT
+  918 drones claimed"). Source: Reuters via Kamu Medya,
+  3 Dec 2026
+  (https://www.kamumedya.com/ukraine-hits-russia-with-hundreds-of-drones-910668.html).
+
 ## Footer items
 
 - **Oil stays high as Hormuz tensions and US blockade
@@ -262,9 +466,13 @@ local date is known it is given below.
   about supply through the Strait of Hormuz; Iran's
   Revolutionary Guards said two more tankers struck mines.
   President Trump said the US does not need a deal with Iran.
+  Numbers strip: **Brent crude February futures $95.53/barrel**
+  at 0205 GMT, Thu 3 Dec 2026, +20 cents (+0.21%) — third
+  straight daily rise. WTI $87.16.
   Source: One Turn, 3 Dec 2026
   (https://oneturn.news/day/2026-12-03/), citing CBS, OilPrice
-  and The Guardian.
+  and The Guardian; HL, 3 Dec 2026
+  (https://www.hl.co.uk/news/oil-rises-for-a-third-day-as-gulf-shipping-attacks-increase-supply-worries).
 - **MLB locks out players; 2027 season start in doubt.**
   Major League Baseball began a lockout of players after
   failing to agree a new labour deal. Owners push for a salary
@@ -284,10 +492,13 @@ local date is known it is given below.
 - **Yen passes 160 per dollar; US yields above 5%.** The yen
   passed 160 to the dollar and Japan's finance minister warned
   authorities stand ready to act. The US 10-year Treasury yield
-  held above 5%.
+  held above 5%. Note: USD/JPY hit an intraday peak of 161.47
+  on Wed 2 Dec (four-month high) and ~160.8–161.0 on Thu 3 Dec;
+  the image keeps the verified "passes 160" wording.
   Source: One Turn, 3 Dec 2026
   (https://oneturn.news/day/2026-12-03/), citing Japan Times,
-  CNBC and Asharq Al-Awsat.
+  CNBC and Asharq Al-Awsat; Reuters, 3 Dec 2026
+  (https://www.devdiscourse.com/article/international/4015503-forex-dollar-gains-on-fed-expectations-yen-eyed-for-intervention?amp).
 
 ## Rejected
 
@@ -296,4 +507,18 @@ in substance. Two were demoted, not rejected: Warren Buffett
 (item 6) is a 1 Dec event, so it appears only as a dated brief,
 never as the lead; and Marco Rubio (item 5) was moved from a
 main panel to the briefs because it duplicates the Ukraine
-panel's theme and its local date is 2 Dec, Brussels.
+panel's theme and its local date is 2 Dec, Brussels. In v2 the
+Epstein bill is likewise demoted from a featured panel to the
+NOT-3-DECEMBER box (Senate 2 Dec / House 419–4 on 1 Dec).
+
+Rejected wording / do not use:
+- "Kyiv 24 dead" / "24 killed in Kyiv" — 24 is the national
+  toll per the Interior Minister; Kyiv itself is 9–10.
+- "Michael Caine died 1 Dec" — not verified in the 3 Dec
+  verification passes; do not print without a separate check.
+- "Estonia border shut 1 Dec" — not verified in the 3 Dec
+  verification passes; do not print without a separate check.
+- Dating 224 (Mauritania) or 2.05 °C (November) as 3 Dec — they
+  are 1 Dec / 2 Dec reports and carry those labels on the image.
+- "9 years" alone as the Kim Keon Hee 3 Dec ruling — 9 years is
+  the total including a separate 4-year term upheld 19 Nov.

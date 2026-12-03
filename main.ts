@@ -4,11 +4,12 @@
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 //
 // The image (drawn by draw_entry.py, Pillow + DejaVu fonts) sums up world
-// news of Thursday 3 December 2026: 18 stories across 8 regions — Russian
-// strikes kill 25 across Ukraine, the Senate passes the Epstein files
-// bill, Kim and Xi pledge closer ties, Huang faces the Senate over China
-// chips, at least 17 killed in Papua unrest, Houthi missile debris hits
-// a Riyadh tower, and 12 briefs plus 4 footer items (see SOURCES.md).
+// news of Thursday 3 December 2026 as an illustration-led front page:
+// 32 stories across 10 regions — 3 large hero scenes (Ukraine strikes,
+// Kim heading home from China, November first month above 2 °C), 10 small
+// scenes, a numbers strip, a UTC timeline, a pinned world map, a numbered
+// tail of 19 more stories, and a NOT-3-DECEMBER box (Buffett died 1 Dec;
+// Epstein bill passed 2 Dec). Drawn scenes, not photos (see SOURCES.md).
 // Gate limits: PNG or JPEG, at most 1 MiB and 1024x1024 px. This file is
 // 1024x1024 PNG, well under 1 MiB. The check below prints any limit it
 // breaks.
