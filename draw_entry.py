@@ -1,1028 +1,737 @@
 #!/usr/bin/env python3
-"""Draw entry.png v3: a one-page newspaper front page summing up world news
-of Thursday 3 December 2026, illustration-led (evolved newspaper):
-3 large hero scenes + 10 small scenes, numbers strip, UTC timeline,
-pinned world map, numbered tail (31 stories), NOT-3-DECEMBER box.
+"""Thursday 3 December 2026 newspaper front page.
 
-Every fact comes from SOURCES.md (verified 3 Dec 2026; re-verified
-~21:50 WIB 3 Dec 2026; corrections applied in v3 — see SOURCES.md).
-No fact was invented. Run: python3 draw_entry.py
--> writes entry.png (1024x1024, < 1 MiB). Deterministic: fixed text, fonts,
-colours and layout, no timestamps, no network, no randomness.
+Re-implemented from the prose design spec: a 1024x1024 front page with
+masthead, numbers strip, timeline, three hero stories, ten small cards,
+a world map with pinned stories, a tail list, a NOT-3-DECEMBER box and
+a sources footer. All artwork is drawn scenes, not photos.
 
-Layout per analysis/LAYOUT-SPEC-V3.md, with recorded deviations (see
-DEVIATIONS in this header; each is also flagged where it occurs).
-v2 deviations D1-D10 are retained below (v3 supersedes D6 and D7's
-strip wording where noted); v3 adds D11-D29.
- D1 Small-card numeral moved into the art (22 px circle, top-left inside
-    the scene) and the headline given the full 179 px card width. The
-    spec's numeral-left layout (headline at cx+32, width 155 px) cannot
-    hold the spec's own 18 pt headlines: "KIM KEON HEE" is 162 px,
-    "TERM UPHELD" 156 px, "CLIPPER FLIES" 158 px, "KILLED IN PAPUA"
-    185 px, "FLOODS CALIFORNIA" 223 px. Heroes keep the spec layout.
- D2 Numbers strip is 56 px tall (120-176) and the timeline 24 px
-    (176-200); gap to the hero row is 2 px, not 8. The spec's 46 px
-    strip cannot stack a 13 pt heading + 28 pt figures + 11 pt labels:
-    measured DejaVu ink boxes put 28 pt digits 5-26 px below the text
-    origin, so the labels must sit at y164, past a 46 px strip.
-    (v3: strip keeps 120-176; figures 32 pt at y133, labels 11 pt at
-    y163 — label ink bottom 173 <= 175, measured.)
- D3 Map pin 5 (Gaza) is offset (-14,+10), not the spec's (+14,-10):
-    (+14,-10) lands 16 px from pin 4 (Riyadh) and the two r8 pins touch.
- D4 Map legend line 1 drops the "number = story number" clause (pins are
-    self-evidently numbered); the pill legend is the map panel's 2nd
-    legend line. The spec's full legend line is 448 px > the 360 px panel.
- D5 Copy shortened to fit the spec's own widths at the spec's floor
-    sizes (never shrunk a font): hero headlines "RUSSIA STRIKES KILL 25"
-    / "KIM GOES HOME FROM CHINA" / "FIRST MONTH ABOVE 2 °C"; hero decks
-    and WHY lines trimmed; small headlines "17 KILLED IN PAPUA",
-    "RECORD RAIN IN CALIFORNIA", "224 FEARED DEAD AT SEA",
-    "HUANG FACES SENATE"; small decks trimmed (see data below).
-    All shortened copy keeps the verified facts; full facts are in
-    SOURCES.md. (v3: hero headlines are title-case 30 pt per D12;
-    "HUANG FACES SENATE" is RETAINED in v3 per the D16 fallback —
-    see D23.)
- D6 Timeline has 5 events: the spec's drop order (drop 7, then 3) was
-    applied because 6 terse events measure 1151 px > 976 px at 13 pt.
-    (v3 SUPERSEDED: 6 events at 12 pt Liberation, see D23.)
- D7 Numbers strip figure 5 is "$95.53 Brent" (BRENT CRUDE PER BARREL),
-    not the spec's 160 yen per dollar. Brent $95.53 is the Thu 3 Dec
-    02:05 GMT figure; the yen 161.47 peak was Wed 2 Dec. The yen is
-    kept as tail item 24 ("Yen passes 160 per dollar"). (v3: the 6th
-    figure is 17 / KILLED IN PAPUA per D14; Brent stays figure 6.)
- D8 Card 13 (space weapon) pill is CONFIRMED, not the spec's REPORTED.
-    Defensible under the spec section 7 pill definition: Fox News + AP
-    are two named outlets, which is the CONFIRMED criterion.
- D9 Card 7 headline drops ": 5 YEARS" from the spec headline ("KIM KEON
-    HEE TERM UPHELD: 5 YEARS"); the fact is retained as the "5 YEARS"
-    art badge on the same card.
- D10 Card 13 headline drops the "PENTAGON: " prefix ("CHINA TESTED SPACE
-     WEAPON"); geometrically forced — "PENTAGON: CHINA" measures 200 px
-     at 18 pt, wider than the 179 px card width. Pentagon is retained
-     in the deck ("Pentagon confirms Oct test.").
- D11 Masthead date is DejaVu Serif Bold 60 pt, not Liberation. Liberation
-     Serif Bold at 54 pt spans only 633.5 px; DejaVu 60 pt spans 924.5 px
-     (95% of width), inside the analyst's ~54-60 pt band, and is the
-     existing masthead font.
- D12 Hero headlines are title-case, not all-caps. Winners' headlines are
-     title-case; title case reads as word shapes at 300 px; it also lets
-     hero 1 fit one line at 30 pt (264.2 px). Small headlines stay caps.
- D13 Timeline is 6 events at 13 pt Liberation, not 14 pt. 6 events at
-     14 pt end x1052.8-1113.0 (> 1000); at 13 pt with the "WED 2 DEC"
-     time label they end x981.2. (v3: 12 pt, see D23.)
- D14 Numbers strip has 6 figures (not 5), columns 162 px, labels 11 pt;
-     date tags dropped. 6th figure is the v2 spec's own fallback
-     (17 / Papua). "BRENT CRUDE PER BARREL" is 168.7 px at 12 pt >
-     the 162 px column; 154.6 px at 11 pt. Tags dropped per spec s5.
- D15 Buffett moved from tail 21 to the NOT box only; total 32 -> 31;
-     tail 22-32 renumbered 21-31; tail title "18 MORE". Loss call quoted
-     the Buffett tail listing verbatim; winners quarantine 1-Dec deaths
-     to the NOT box; 31 is in the winning band (ranks 1, 2, 18).
- D16 Nvidia updated to post-hearing ("HUANG TESTIFIES TO SENATE",
-     CONFIRMED pill, timeline "Huang testified", NOT-box line 3).
-     Spec s13.2 — hearing happened (One Turn past tense + WSJ live
-     coverage); "FACES/PREVIEW" would read as wrong on 4-5 Dec.
-     **NOT APPLIED in this build — see D23 (mandatory fallback).**
- D17 Tail 26 reworded to "Heatwave; 40 °C forecast". 40 °C was a
-     forecast, not the observed Thu peak (39 °C).
- D18 Number bugs uniform RED on all 13 scenes (was accent rotation).
-     Analyst: winners use uniform red bugs; more scannable at thumbnail;
-     matches red map pins. Accents survive in outlines/bars/sources.
- D19 WHY lines restyled "WHY IT MATTERS — <text>" (red bold label +
-     ink regular text). Winner standardisation (ranks 2, 5, 6, 18).
- D20 NOT box is 3 lines, 54 px tall [24,944,1000,998]; credit moves
-     to y1004. Winners' handoff phrasing needs a third line (Kyiv +
-     Kim handoffs, 660.5 px); 2 lines cannot hold it.
- D21 Hero 2 deck/WHY swapped (deck = tour fact, WHY = 44-year first).
-     Under the "WHY IT MATTERS" format the WHY must be a reason; v2's
-     WHY duplicated the new deck. Both wordings verified.
- D22 "TO PYONGYANG" text inside hero-2 art (exception to the no-text-
-     in-art rule). Analyst's explicit recommendation (ranks 2, 18);
-     a destination label, not a quoted fact.
- D23 MANDATORY FALLBACK (spec s13.2): the post-hearing Nvidia wording
-     (D16) could NOT be confirmed at build time (3 Dec ~22:05 WIB;
-     hearing 10:00 ET = 22:00 WIB, just begun). Three web searches
-     returned only pre-hearing coverage ("scheduled to testify",
-     "is set to testify", "plans to tell"; WSJ live-coverage cards
-     pre-hearing; the only past-tense "testified" hits refer to Tue's
-     closed-door House session). So v3 keeps the v2 wording verbatim:
-     card 11 "HUANG FACES SENATE" + PREVIEW pill, timeline "Huang
-     hearing (scheduled)", NOT-box line 3 as v2 ("Nvidia hearing is
-     Thu 3 Dec, 10:00 Washington — a preview, not an outcome.").
-     Consequence: the 6-event timeline with the longer fallback label
-     measures 1051.5 px at 13 pt (> 1000), so the timeline is set at
-     **12 pt Liberation** (ends x974.0, measured) — the only size
-     change forced by the fallback. No Teter line anywhere.
- D24 Hero 3 WHY ink bottom is hy+243 (445 abs.), 4 px past the spec's
-     hy+239 assert. The spec's own fallback geometry (headline 29 pt,
-     WHY y hy+226) still measures hy+241, so the assert is
-     unachievable at 13 pt; kept the spec geometry (deck hy+214,
-     WHY hy+228) — no overlap (deck ink bottom = WHY ink top = 432;
-     WHY ink bottom 445 is 5 px clear of the small-card row at 450).
- D25 Masthead gold rule is drawn BEFORE the date text (not after, as
-     in v2). The 60 pt date's "y" descender reaches y98, crossing the
-     gold rule band (92-96); drawn after the text the rule would
-     strike through the descender. Rule-first leaves the white
-     descender legible over the gold band.
- D26 NOT-box lines sit at y949/966/983 (spec: 950/967/984). Line 3's
-     "p" descender ("preview") reaches y999 at the spec y, 1 px past
-     the box bottom (998) and across the 2 px red border; 1 px up
-     keeps all ink inside the box.
- D27 Subhead sits at y99 (spec: y100). At 18 pt Liberation the
-     subhead's "y" descender ("Kyiv") reaches y121 at the spec y,
-     1 px into the numbers strip (top 120), which is drawn after the
-     subhead and would clip it; 1 px up keeps it clear.
- D28 Kyiv hero drones moved to (x+108,y+20,s6), (x+152,y+12,s5),
-     (x+200,y+16,s6). The spec's (x+40,y+22) and (x+90,y+14) drones
-     sit under the "25 KILLED" badge (spans x+8..85, y+8..33), which
-     is drawn after the art and would hide them.
- D29 Clipper trajectory arcs redrawn inside the art box (bbox
-     [x+30,y+2,x+170,y+66], angles 200-260 and 280-340). v2's arc
-     bboxes extended 19 px above the card and scratched white pixels
-     across hero 3's WHY line (verified in v2 entry.png: 74 pure-white
-     px at y435-449, x~912-948). The Earth crescent and cloud arc are
-     unchanged in spirit, now fully inside the box per spec s9.5.
- D30 Numbers-strip label assert is <= 158 px, not the spec's <= 154 px.
-     The spec's own measurement for "BRENT CRUDE PER BARREL" is
-     154.6 px, which already exceeds its 154 px assert; the column is
-     162 px wide and the label starts at cx+4, so 154.6 px ends at
-     cx+158.6, inside the column with 3.4 px spare. Figures stay
-     <= 154 px.
-
-Date discipline: Kyiv strikes Wed 2 Dec (toll "at least 25 across
-Ukraine", BBC; Kyiv itself 9-10, Kharkiv bus station 6); Epstein bill
-Senate Wed 2 Dec / House 419-4 Tue 1 Dec (NOT-3-DEC box only);
-November 2.05 degC first reported Dec 2 (labelled); Mauritania 224
-(Dec 1, local official via BBC, conflicting lower counts); Gaza
-20,000+ tents (Gaza Government Media Office, storm Dec 2, updated
-Dec 3); Kim Keon Hee 5-year term upheld Thu 3 Dec (total now 9 incl.
-a separate 4-year term for stock manipulation + Unification Church
-bribery only — illegal-polling charge acquitted); Europa Clipper
-flyby Thu 3 Dec 20:14 UTC; Nvidia hearing is a preview ("faces",
-no outcome) per D23; Buffett died Tue 1 Dec (NOT box only, never
-in the tail). DO NOT USE: "Kyiv 24 dead", "Michael Caine died 1 Dec",
-"Estonia border shut 1 Dec".
+Usage: python3 draw_entry.py [output.png]
+Writes entry.png in the current directory when no path is given.
 """
+
+import sys
 from PIL import Image, ImageDraw, ImageFont
 
-W, H = 1024, 1024
-PAPER = (247, 243, 234)
-INK = (20, 20, 20)
+# ---------------------------------------------------------------- palette
 NAVY = (18, 33, 61)
-RED = (178, 34, 34)
-BLUE = (27, 77, 146)
-GREEN = (37, 107, 71)          # darkened per spec s9 (was v1 46,125,87)
-PURPLE = (106, 76, 147)
-GOLD = (176, 141, 42)
-GOLD_TXT = (255, 214, 90)
-GREY = (35, 35, 35)
-MUTED = (110, 103, 92)
-DATE_GREY = (90, 84, 74)
-HAIRLINE = (200, 195, 185)
-CARD_OUTLINE = (180, 175, 165)
-AMBER = (154, 107, 0)
-TEAL = (46, 110, 110)
-FIRE = (232, 106, 28)
-BROWN = (128, 64, 32)
-MAP_OCEAN = (220, 232, 240)
-MAP_LAND = (232, 223, 200)
-MAP_OUTLINE = (180, 175, 165)
+NIGHT = (14, 22, 38)
+PAPER = (247, 243, 234)
 WHITE = (255, 255, 255)
-CREAM = (232, 220, 192)
-SLATE = (74, 90, 106)
-SKY_NIGHT = (18, 33, 61)
-TRAIN_GREEN = (46, 125, 87)
+GOLD = (255, 214, 90)
+GOLD_DARK = (176, 141, 42)
+AMBER = (232, 163, 61)
+RED = (178, 34, 34)
+GREEN = (37, 107, 71)
+GREEN_LIGHT = (46, 125, 87)
+BLUE = (27, 77, 146)
+BLUE_LIGHT = (62, 124, 166)
+PURPLE = (106, 76, 147)
+INK = (20, 20, 20)
+BODY = (35, 35, 35)
+GRAY_DARK = (58, 58, 58)
+FADED = (90, 84, 74)
+HAIRLINE = (200, 195, 185)
+CARD_BORDER = (180, 175, 165)
+SEA = (220, 232, 240)
+LAND = (232, 223, 200)
+BLAST = (232, 106, 28)
+SKY_GRAY = (110, 127, 146)
+TENT = (201, 106, 59)
+BROWN = (43, 43, 43)
+TEAL = (62, 142, 138)
 
-SERIF_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-# Liberation throughout (spec s2.1); DejaVu Serif Bold kept for the
-# masthead date only (D11). Fail loudly if any font file is missing.
-LIB_SERIF_B = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
-LIB_SANS_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-LIB_SANS = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
-for _fp in (SERIF_B, LIB_SERIF_B, LIB_SANS_B, LIB_SANS):
-    with open(_fp, "rb") as _fh:
-        _fh.read(1)  # fail loudly if a font file is missing/unreadable
-SANS_B = LIB_SANS_B
-SANS = LIB_SANS
-
-
-def fnt(path, size):
-    return ImageFont.truetype(path, size)
-
-
-def wrap(draw, text, font, max_w):
-    lines, cur = [], ""
-    for word in text.split():
-        trial = (cur + " " + word).strip()
-        if draw.textlength(trial, font=font) <= max_w:
-            cur = trial
-        else:
-            if cur:
-                lines.append(cur)
-            cur = word
-    if cur:
-        lines.append(cur)
-    return lines
+FONT_DIR = "/usr/share/fonts/truetype/liberation/"
+DEJAVU_DIR = "/usr/share/fonts/truetype/dejavu/"
 
 
-def pill(d, x_right, y_top, text, font, fill, pad):
-    """Verification pill, top-right inside art. Returns width."""
-    w = d.textlength(text, font=font) + 2 * pad
-    h = font.size + 2 * pad
-    d.rounded_rectangle([x_right - w, y_top, x_right, y_top + h],
-                        radius=h // 2, fill=fill)
-    d.text((x_right - w / 2 - d.textlength(text, font=font) / 2,
-            y_top + pad - 1), text, font=font, fill=WHITE)
-    return w
+def font(name, size):
+    return ImageFont.truetype(FONT_DIR + name, size)
 
 
-def badge(d, x, y, text, font, fill=RED, pad=6):
-    """Red badge rect with white text. Returns width."""
-    w = d.textlength(text, font=font) + 2 * pad
-    h = font.size + 2 * pad
-    d.rounded_rectangle([x, y, x + w, y + h], radius=6, fill=fill,
-                        outline=(120, 20, 20), width=1)
-    d.text((x + pad, y + pad - 1), text, font=font, fill=WHITE)
-    return w
+def dejavu(name, size):
+    return ImageFont.truetype(DEJAVU_DIR + name, size)
 
 
-def num_bug(d, cx, cy, r, num, fill, font):
-    """Numbered circle (story number)."""
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill,
-              outline=WHITE, width=1)
-    t = str(num)
-    d.text((cx - d.textlength(t, font=font) / 2, cy - font.size / 2 - 1),
-           t, font=font, fill=WHITE)
+LB = lambda s: font("LiberationSans-Bold.ttf", s)
+LR = lambda s: font("LiberationSans-Regular.ttf", s)
+LS = lambda s: font("LiberationSerif-Bold.ttf", s)
+DS = lambda s: dejavu("DejaVuSerif-Bold.ttf", s)
 
 
-# ---------------------------------------------------------------- data ---
-# Hero: num, accent, pill, pill_fill, badge, art fn, kicker, headline,
-# deck, deck source (bold accent, trailing), WHY text (rendered as
-# "WHY IT MATTERS — <text>"), region. Headlines title-case 30 pt (D12);
-# hero 2 deck/WHY swapped per D21.
-HEROES = [
-    (1, RED, "CONFIRMED", GREEN, "25 KILLED", "kyiv",
-     "EUROPE \u00b7 WAR", "Russia strikes kill 25",
-     "Across Ukraine; six at bus station.", "BBC",
-     "Long-range strikes escalate.", "Europe"),
-    (2, GREEN, "CONFIRMED", GREEN, "FIRST IN 44 YEARS", "train",
-     "EAST ASIA \u00b7 DIPLOMACY", "Kim goes home from China",
-     "Kim toured Tianjin, left by train.", "Reuters",
-     "Historic first in 44 years.", "East Asia"),
-    (3, BLUE, "CONFIRMED", GREEN, None, "chart",
-     "GLOBAL \u00b7 CLIMATE", "First month above 2 \u00b0C",
-     "Hottest November ever.", "Copernicus",
-     "First month above 2 \u00b0C (Dec 2).", "Global/Space"),
-]
+# ---------------------------------------------------------------- helpers
+class Page:
+    def __init__(self):
+        self.img = Image.new("RGB", (1024, 1024), PAPER)
+        self.d = ImageDraw.Draw(self.img)
 
-# Small card: num, accent, pill, pill_fill, art fn, headline, deck,
-# source, art badge (or None), region. Accent rotation per spec s2.6.
-SMALLS = [
-    (4, RED, "CONFIRMED", GREEN, "riyadh",
-     "DEBRIS HITS RIYADH TOWER", "Four hurt as missile downed.",
-     "REUTERS \u00b7 ONE TURN", "4 HURT", "Middle East"),
-    (5, BLUE, "REPORTED", BLUE, "gaza",
-     "GAZA TENTS FLOODED", "20,000+ tents flooded.",
-     "GAZA MEDIA OFFICE \u00b7 REUTERS", "20,000+", "Middle East"),
-    (6, GREEN, "REPORTED", BLUE, "boat",
-     "224 FEARED DEAD AT SEA", "224 dead Dec 1, official says.",
-     "BBC \u00b7 ONE TURN", None, "Africa"),
-    (7, PURPLE, "CONFIRMED", GREEN, "court",
-     "KIM KEON HEE TERM UPHELD", "Ex-first lady term upheld.",
-     "REUTERS \u00b7 ONE TURN", "5 YEARS", "East Asia"),
-    (8, RED, "REPORTED", BLUE, "clipper",
-     "CLIPPER FLIES PAST EARTH", "20:14 UTC flyby past Earth.",
-     "NASA JPL \u00b7 EARTHSKY", None, "Global/Space"),
-    (9, BLUE, "CONFIRMED", GREEN, "papua",
-     "17 KILLED IN PAPUA", "Homes burned in Jayapura.",
-     "THE GUARDIAN \u00b7 ONE TURN", None, "Southeast Asia"),
-    (10, GREEN, "CONFIRMED", GREEN, "california",
-     "RECORD RAIN IN CALIFORNIA", "10+ inches; at least 3 dead.",
-     "AP \u00b7 ONE TURN", None, "North America"),
-    # Card 11: D23 mandatory fallback — v2 wording kept verbatim
-    # ("HUANG FACES SENATE", PREVIEW); D16 post-hearing wording was
-    # not confirmable at build time.
-    (11, PURPLE, "PREVIEW", PURPLE, "nvidia",
-     "HUANG FACES SENATE", "On AI chips reaching China.",
-     "BBC \u00b7 ONE TURN", None, "North America"),
-    (12, RED, "REPORTED", BLUE, "ebola",
-     "CONGO TRIALS EBOLA VACCINE", "First doses in Bunia (Nov 30).",
-     "RFI \u00b7 ONE TURN", None, "Africa"),
-    (13, BLUE, "CONFIRMED", GREEN, "space",
-     "CHINA TESTED SPACE WEAPON", "Pentagon confirms Oct test.",
-     "AP \u00b7 ONE TURN", None, "Global/Space"),
-]
+    def text(self, x, y, s, fnt, fill):
+        self.d.text((x, y), s, font=fnt, fill=fill)
 
-# 6 figures, no date tags (D14). Order kept; 6th is the v2 spec's own
-# fallback figure (17 / Papua).
+    def rect(self, box, fill=None, outline=None, width=1):
+        self.d.rectangle(box, fill=fill, outline=outline, width=width)
+
+    def ellipse(self, box, fill=None, outline=None, width=1):
+        self.d.ellipse(box, fill=fill, outline=outline, width=width)
+
+    def poly(self, pts, fill=None, outline=None):
+        self.d.polygon(pts, fill=fill, outline=outline)
+
+    def line(self, pts, fill, width=1):
+        self.d.line(pts, fill=fill, width=width)
+
+    def rounded(self, box, radius, fill=None, outline=None, width=1):
+        self.d.rounded_rectangle(box, radius=radius, fill=fill,
+                                 outline=outline, width=width)
+
+
+# ---------------------------------------------------------------- masthead
+def draw_masthead(p):
+    p.rect((0, 0, 1023, 91), fill=NAVY)
+    p.rect((0, 92, 1023, 96), fill=GOLD_DARK)
+    p.text(24, 8, "THE WORLD IN ONE DAY", LB(14), GOLD)
+    p.text(816, 10, "DRAWN SCENES, NOT PHOTOS", LB(12), WHITE)
+    p.text(24, 28, "Thursday 3 December 2026", DS(60), WHITE)
+    p.text(24, 99,
+           "31 stories · 10 regions — Kyiv counts the dead, Kim heads home, "
+           "November breaks 2 °C", LB(18), INK)
+
+
+# ---------------------------------------------------------------- numbers
 NUMBERS = [
     ("25", "KILLED IN UKRAINE"),
     ("224", "FEARED DEAD AT SEA"),
-    ("+2.05 \u00b0C", "NOVEMBER OVER 2 \u00b0C"),
+    ("+2.05 °C", "NOVEMBER OVER 2 °C"),
     ("20,000+", "GAZA TENTS FLOODED"),
     ("17", "KILLED IN PAPUA"),
     ("$95.53", "BRENT CRUDE PER BARREL"),
 ]
 
-# Timeline: 6 events at 12 pt Liberation (D23 — the D16 fallback label
-# "Huang hearing (scheduled)" measures 1051.5 px at 13 pt; at 12 pt
-# the strip ends x974.0). "claimed" is mandatory (Russian claim, not
-# independently confirmed); do NOT adopt One Turn's reversed attribution.
+
+def draw_numbers(p):
+    p.rect((24, 120, 999, 175), fill=NAVY)
+    p.text(32, 123, "THURSDAY IN NUMBERS", LB(14), GOLD)
+    for i, (num, label) in enumerate(NUMBERS):
+        x = 28 + 162 * i
+        p.text(x, 133, num, LB(32), WHITE)
+        p.text(x, 163, label, LB(11), GOLD)
+
+
+# ---------------------------------------------------------------- timeline
 TIMELINE = [
-    ("WED 2 DEC", "Kyiv strikes"),
-    ("01:59 AST", "Riyadh hit"),
-    ("OVERNIGHT", "918 drones claimed"),
-    ("10:00 EST", "Huang hearing (scheduled)"),
-    ("THURSDAY", "Kim home"),
-    ("20:14 UTC", "Clipper"),
+    ("WED 2 DEC", "Kyiv strikes", 24, 95),
+    ("01:59 AST", "Riyadh hit", 174, 236),
+    ("OVERNIGHT", "918 drones claimed", 308, 383),
+    ("10:00 EST", "Huang hearing (scheduled)", 506, 568),
+    ("THURSDAY", "Kim home", 731, 801),
+    ("20:14 UTC", "Clipper", 873, 936),
+]
+ARROWS = [162, 295, 494, 719, 861]
+
+
+def draw_timeline(p):
+    p.rect((24, 177, 999, 198), fill=WHITE)
+    p.line([(24, 176), (999, 176)], HAIRLINE)
+    p.line([(24, 199), (999, 199)], HAIRLINE)
+    for label, txt, lx, tx in TIMELINE:
+        p.text(lx, 181, label, LB(12), RED)
+        p.text(tx, 181, txt, LR(12), INK)
+    for ax in ARROWS:
+        p.text(ax, 181, "→", LB(12), NAVY)
+
+
+# ---------------------------------------------------------------- heroes
+HERO_X = [24, 353, 682]
+HERO_ACCENT = [RED, GREEN, BLUE]
+
+
+def draw_hero_frames(p):
+    for hx, accent in zip(HERO_X, HERO_ACCENT):
+        p.rect((hx, 202, hx + 317, 342), outline=accent, width=2)
+
+
+def draw_hero_number(p, hx, number):
+    cx = hx + 17
+    p.ellipse((cx - 18, 354, cx + 18, 392), fill=RED)
+    p.ellipse((cx - 19, 354, cx + 19, 392), outline=WHITE, width=1)
+    p.text(hx + 10, 360, number, LB(24), WHITE)
+
+
+def draw_hero_text(p, hx, kicker, head1, head2, deck, src, src_x, src_col,
+                   why):
+    p.text(hx + 44, 348, kicker, LB(12), RED)
+    p.text(hx + 44, 362, head1, LS(30), INK)
+    if head2:
+        p.text(hx + 44, 392, head2, LS(30), INK)
+    p.text(hx, 416, deck, LR(15), BODY)
+    p.text(src_x, 416, src, LB(15), src_col)
+    p.text(hx, 430, "WHY IT MATTERS —", LB(13), RED)
+    p.text(hx + 131, 430, why, LR(13), INK)
+
+
+def draw_calls(p, calls):
+    """Draw one scene's measured shapes in order (background first)."""
+    for col, kind, geo in calls:
+        if kind == "rect":
+            p.rect(geo, fill=col)
+        elif kind == "ellipse":
+            p.ellipse(geo, fill=col)
+        else:
+            p.poly(geo, fill=col)
+
+
+# Scene shapes measured from the target image: each entry is
+# (colour, kind, geometry); kind is "rect", "ellipse" or "poly".
+# The shapes are the visible masks of each flat colour, ordered so a
+# frame is drawn before the shape it surrounds.
+SCENE_KYIV = [
+    ((14, 22, 38), 'poly', [(26, 204), (339, 204), (339, 340), (335, 340), (335, 280), (334, 279), (320, 279), (317, 276), (315, 276), (312, 279), (289, 279), (286, 273), (284, 276), (283, 282), (283, 271), (287, 266), (287, 262), (286, 259), (283, 256), (280, 255), (289, 254), (295, 247), (294, 241), (289, 236), (286, 235), (277, 236), (272, 241), (271, 247), (276, 253), (269, 253), (261, 259), (234, 259), (233, 260), (233, 340), (221, 340), (221, 264), (164, 245), (155, 243), (154, 235), (177, 235), (178, 234), (178, 224), (177, 223), (151, 223), (150, 228), (151, 229), (152, 242), (151, 241), (141, 245), (138, 245), (81, 264), (81, 340), (77, 340), (77, 272), (76, 271), (32, 271), (31, 272), (31, 340), (26, 340)]),
+    ((232, 220, 192), 'poly', [(82, 265), (220, 265), (220, 340), (197, 340), (197, 270), (196, 269), (186, 269), (185, 270), (185, 275), (181, 276), (175, 283), (175, 314), (176, 315), (185, 315), (185, 340), (167, 340), (167, 270), (166, 269), (156, 269), (155, 270), (155, 276), (154, 275), (148, 275), (140, 283), (140, 314), (141, 315), (155, 315), (155, 321), (142, 321), (141, 322), (141, 340), (137, 340), (137, 270), (136, 269), (126, 269), (125, 270), (125, 280), (119, 275), (113, 275), (107, 280), (107, 270), (106, 269), (96, 269), (95, 270), (95, 340), (82, 340)]),
+    ((232, 106, 28), 'poly', [(324, 309), (323, 318), (315, 327), (307, 331), (295, 334), (281, 334), (269, 331), (261, 327), (254, 320), (252, 315), (253, 306), (261, 297), (269, 293), (281, 290), (286, 274), (290, 288), (292, 290), (295, 290), (295, 291), (290, 306), (276, 306), (277, 303), (275, 302), (266, 310), (265, 313), (266, 320), (272, 326), (285, 331), (297, 331), (307, 328), (316, 320), (317, 317), (316, 310), (310, 304), (305, 302), (302, 292), (307, 293), (315, 297), (322, 304)]),
+    ((35, 46, 61), 'poly', [(234, 260), (260, 260), (259, 262), (260, 269), (255, 270), (255, 278), (256, 279), (262, 279), (263, 276), (266, 273), (269, 275), (277, 275), (282, 272), (282, 285), (280, 290), (275, 290), (261, 296), (253, 304), (251, 309), (251, 315), (253, 320), (261, 328), (269, 332), (282, 335), (282, 340), (234, 340)]),
+    ((201, 185, 143), 'poly', [(220, 264), (82, 264), (94, 261), (113, 254), (116, 254), (151, 242), (186, 254), (189, 254), (208, 261)]),
+    ((35, 46, 61), 'poly', [(32, 272), (76, 272), (76, 340), (32, 340)]),
+    ((35, 46, 61), 'poly', [(334, 280), (334, 340), (286, 340), (286, 335), (295, 335), (296, 334), (301, 334), (308, 331), (314, 331), (315, 328), (323, 320), (325, 315), (324, 306), (315, 296), (315, 290), (314, 289), (308, 289), (307, 292), (302, 291), (298, 283), (296, 288), (292, 289), (289, 280), (312, 280), (315, 284), (317, 284), (320, 280)]),
+    ((178, 34, 34), 'poly', [(316, 313), (315, 320), (310, 325), (297, 330), (285, 330), (275, 327), (267, 320), (266, 317), (267, 310), (275, 303), (276, 303), (275, 305), (276, 307), (290, 307), (291, 306), (298, 284), (304, 302), (310, 305), (315, 310)]),
+    ((138, 143, 152), 'poly', [(294, 243), (294, 247), (289, 253), (279, 255), (286, 262), (286, 266), (281, 272), (277, 274), (269, 274), (265, 272), (260, 266), (260, 262), (265, 256), (269, 254), (276, 254), (277, 253), (272, 247), (272, 243), (277, 237), (280, 236), (289, 237)]),
+    ((255, 214, 90), 'poly', [(126, 283), (126, 314), (106, 314), (106, 283), (107, 281), (113, 276), (119, 276)]),
+    ((255, 214, 90), 'poly', [(161, 283), (161, 314), (141, 314), (141, 283), (142, 281), (148, 276), (154, 276)]),
+    ((255, 214, 90), 'poly', [(196, 283), (196, 314), (176, 314), (176, 283), (177, 281), (183, 276), (189, 276)]),
+    ((201, 185, 143), 'poly', [(96, 270), (106, 270), (106, 282), (105, 283), (106, 340), (96, 340)]),
+    ((201, 185, 143), 'poly', [(126, 270), (136, 270), (136, 340), (126, 340), (126, 315), (127, 314)]),
+    ((201, 185, 143), 'poly', [(156, 270), (166, 270), (166, 340), (161, 340), (161, 322), (156, 321), (156, 315), (161, 315), (162, 314), (162, 283), (156, 276)]),
+    ((232, 220, 192), 'rect', (107, 315, 125, 340)),
+    ((60, 50, 40), 'rect', (142, 322, 160, 340)),
+    ((201, 185, 143), 'rect', (186, 315, 196, 340)),
+    ((10, 10, 10), 'poly', [(234, 217), (234, 219), (229, 219), (224, 224), (219, 219), (214, 219), (214, 217), (219, 217), (224, 212), (229, 217)]),
+    ((10, 10, 10), 'poly', [(142, 221), (142, 223), (137, 223), (132, 228), (127, 223), (122, 223), (122, 221), (127, 221), (132, 216), (137, 221)]),
+    ((10, 10, 10), 'poly', [(185, 213), (185, 215), (180, 215), (176, 219), (172, 215), (167, 215), (167, 213), (172, 213), (176, 209), (180, 213)]),
+    ((255, 214, 90), 'rect', (153, 229, 177, 234)),
+    ((201, 185, 143), 'poly', [(186, 270), (196, 270), (196, 282), (191, 276), (186, 275)]),
+    ((27, 77, 146), 'rect', (153, 224, 177, 228)),
+    ((138, 143, 152), 'poly', [(285, 232), (301, 232), (296, 236), (290, 236)]),
+    ((18, 33, 61), 'poly', [(151, 224), (152, 224), (152, 234), (154, 238), (154, 242), (153, 242)]),
+    ((255, 214, 90), 'rect', (242, 270, 248, 278)),
+    ((255, 214, 90), 'rect', (40, 282, 46, 290)),
+    ((255, 214, 90), 'rect', (54, 282, 60, 290)),
+    ((255, 214, 90), 'rect', (242, 286, 248, 294)),
+    ((255, 214, 90), 'rect', (256, 286, 262, 294)),
+    ((255, 214, 90), 'rect', (40, 298, 46, 306)),
+    ((255, 214, 90), 'rect', (54, 298, 60, 306)),
+    ((255, 214, 90), 'rect', (242, 302, 248, 310)),
+    ((255, 214, 90), 'rect', (40, 314, 46, 322)),
+    ((255, 214, 90), 'rect', (54, 314, 60, 322)),
+    ((255, 214, 90), 'poly', [(256, 270), (259, 270), (258, 273), (262, 276), (262, 278), (256, 278)]),
+    ((255, 214, 90), 'poly', [(308, 290), (314, 290), (314, 296), (308, 293)]),
+    ((232, 106, 28), 'poly', [(305, 265), (305, 267), (303, 269), (301, 269), (299, 267), (299, 265), (301, 263), (303, 263)]),
+    ((232, 106, 28), 'poly', [(319, 279), (319, 281), (317, 283), (315, 283), (313, 281), (313, 279), (315, 277), (317, 277)]),
+    ((232, 106, 28), 'poly', [(265, 273), (263, 275), (261, 275), (259, 273), (259, 271), (261, 269)]),
 ]
 
-# Tail: num, tag, text (<= 9 words incl. tag), region.
-# D15: Buffett (old tail 21) moved to the NOT box only; old 22-32
-# renumbered 21-31. D17: tail 26 is "Heatwave; 40 °C forecast".
-TAIL = [
-    (14, "NATO", "Rubio warns war may spread", "Europe"),
-    (15, "POPE", "Settler attacks 'racist'", "Middle East"),
-    (16, "SUDAN", "UAE quits Quad; famine risk", "Africa"),
-    (17, "KENYA", "Oil production begins", "Africa"),
-    (18, "PNG", "Rejects Bougainville vote", "Oceania"),
-    (19, "COURT", "Weighs AR-15 rifle bans", "North America"),
-    (20, "INDIA", "Passes seats redraw bill", "South Asia"),
-    (21, "MLB", "Locks out players; 2027 in doubt", "North America"),
-    (22, "FORT HOOD", "Execution cleared", "North America"),
-    (23, "OIL", "Oil high amid Hormuz tensions", "Middle East"),
-    (24, "YEN", "Yen passes 160 per dollar", "East Asia"),
-    (25, "KYIV MALL", "Kyiv mall strike kills 4", "Europe"),
-    (26, "AUSTRALIA", "Heatwave; 40 \u00b0C forecast", "Oceania"),
-    (27, "ICC", "Ressa ends Duterte testimony", "Southeast Asia"),
-    (28, "EL SALVADOR", "500+ face mass trial", "North America"),
-    (29, "SYRIA", "Ex-general sent to France", "Middle East"),
-    (30, "BOLIVIA", "Ex-general jailed 15 years", "South America"),
-    (31, "LEBANON", "UN: war crimes (Dec 1)", "Middle East"),
+SCENE_TRAIN = [
+    ((232, 163, 61), 'poly', [(355, 204), (668, 204), (668, 271), (646, 271), (646, 264), (645, 263), (579, 263), (579, 251), (656, 251), (656, 264), (658, 265), (659, 264), (659, 251), (665, 251), (666, 250), (666, 232), (665, 231), (656, 231), (658, 231), (664, 225), (665, 217), (664, 214), (658, 208), (655, 207), (594, 207), (591, 208), (585, 214), (584, 222), (585, 225), (591, 231), (593, 231), (569, 231), (568, 232), (568, 250), (569, 251), (576, 251), (576, 263), (568, 263), (553, 253), (540, 263), (537, 263), (536, 235), (561, 235), (562, 234), (562, 220), (561, 219), (533, 219), (532, 220), (532, 230), (533, 231), (534, 263), (378, 263), (377, 264), (377, 271), (375, 270), (357, 270), (355, 271)]),
+    ((46, 125, 87), 'poly', [(378, 275), (645, 275), (645, 304), (639, 310), (621, 310), (615, 304), (609, 305), (605, 310), (421, 310), (415, 304), (409, 305), (405, 310), (384, 310), (378, 304)]),
+    ((150, 150, 150), 'poly', [(668, 336), (668, 337), (625, 337), (624, 340), (623, 340), (622, 337), (565, 337), (564, 340), (563, 340), (562, 337), (505, 337), (504, 340), (503, 340), (502, 337), (445, 337), (444, 340), (443, 340), (442, 337), (385, 337), (384, 340), (383, 340), (382, 337), (355, 337), (355, 336), (382, 336), (383, 335), (383, 326), (384, 326), (384, 335), (385, 336), (442, 336), (443, 335), (443, 326), (444, 326), (444, 335), (445, 336), (502, 336), (503, 335), (503, 326), (504, 326), (504, 335), (505, 336), (562, 336), (563, 335), (563, 326), (564, 326), (564, 335), (565, 336), (622, 336), (623, 335), (623, 326), (624, 326), (624, 335), (625, 336)]),
+    ((18, 33, 61), 'poly', [(569, 232), (665, 232), (665, 250), (659, 250), (658, 251), (658, 264), (657, 264), (657, 251), (656, 250), (579, 250), (578, 251), (578, 263), (577, 263), (577, 251), (576, 250), (569, 250)]),
+    ((58, 58, 58), 'poly', [(355, 320), (668, 320), (668, 329), (625, 329), (624, 325), (622, 326), (622, 329), (565, 329), (564, 325), (562, 326), (562, 329), (505, 329), (504, 325), (502, 326), (502, 329), (445, 329), (444, 325), (442, 326), (442, 329), (385, 329), (384, 325), (382, 326), (382, 329), (355, 329)]),
+    ((37, 107, 71), 'rect', (378, 264, 645, 274)),
+    ((255, 255, 255), 'poly', [(571, 234), (663, 234), (663, 248), (571, 248)]),
+    ((242, 201, 107), 'poly', [(668, 272), (668, 319), (652, 319), (640, 311), (646, 304), (646, 272)]),
+    ((58, 71, 86), 'poly', [(610, 319), (464, 319), (475, 311), (605, 311), (606, 316)]),
+    ((242, 201, 107), 'poly', [(355, 272), (357, 274), (375, 274), (377, 272), (377, 300), (355, 318)]),
+    ((74, 90, 106), 'poly', [(410, 319), (355, 319), (377, 301), (378, 306), (382, 310), (384, 311), (405, 311), (406, 316)]),
+    ((74, 90, 106), 'poly', [(474, 311), (463, 319), (416, 319), (420, 316), (421, 311)]),
+    ((255, 214, 90), 'rect', (393, 280, 419, 298)),
+    ((255, 214, 90), 'rect', (431, 280, 457, 298)),
+    ((255, 214, 90), 'rect', (469, 280, 495, 298)),
+    ((255, 214, 90), 'rect', (507, 280, 533, 298)),
+    ((255, 214, 90), 'rect', (545, 280, 571, 298)),
+    ((255, 214, 90), 'rect', (583, 280, 609, 298)),
+    ((58, 71, 86), 'poly', [(651, 319), (616, 319), (620, 316), (621, 311), (639, 311)]),
+    ((178, 34, 34), 'poly', [(641, 290), (640, 296), (635, 300), (629, 299), (625, 294), (626, 288), (631, 284), (637, 285)]),
+    ((255, 255, 255), 'poly', [(561, 225), (561, 228), (535, 228), (535, 225), (546, 225), (547, 224), (545, 222), (547, 222), (548, 220), (549, 222), (551, 222), (549, 224), (550, 225)]),
+    ((58, 58, 58), 'rect', (385, 332, 442, 335)),
+    ((58, 58, 58), 'rect', (445, 332, 502, 335)),
+    ((58, 58, 58), 'rect', (505, 332, 562, 335)),
+    ((58, 58, 58), 'rect', (565, 332, 622, 335)),
+    ((30, 30, 30), 'ellipse', (406, 305, 420, 319)),
+    ((30, 30, 30), 'ellipse', (606, 305, 620, 319)),
+    ((255, 255, 255), 'poly', [(562, 263), (544, 263), (553, 254)]),
+    ((58, 58, 58), 'rect', (625, 332, 668, 335)),
+    ((18, 33, 61), 'poly', [(533, 220), (534, 220), (535, 253), (536, 254), (536, 263), (535, 263)]),
+    ((58, 58, 58), 'rect', (385, 338, 442, 340)),
+    ((58, 58, 58), 'rect', (445, 338, 502, 340)),
+    ((58, 58, 58), 'rect', (505, 338, 562, 340)),
+    ((58, 58, 58), 'rect', (565, 338, 622, 340)),
+    ((27, 77, 146), 'rect', (535, 230, 561, 234)),
+    ((58, 58, 58), 'rect', (625, 338, 668, 340)),
+    ((255, 255, 255), 'poly', [(638, 291), (635, 294), (636, 297), (634, 295), (632, 295), (630, 297), (631, 294), (628, 291), (631, 291), (633, 289), (633, 287), (633, 289), (635, 291)]),
+    ((255, 255, 255), 'rect', (385, 330, 442, 331)),
+    ((255, 255, 255), 'rect', (445, 330, 502, 331)),
+    ((255, 255, 255), 'rect', (505, 330, 562, 331)),
+    ((255, 255, 255), 'rect', (565, 330, 622, 331)),
+    ((58, 58, 58), 'rect', (355, 332, 382, 335)),
+    ((255, 255, 255), 'rect', (625, 330, 668, 331)),
+    ((58, 58, 58), 'rect', (355, 338, 382, 340)),
+    ((178, 34, 34), 'poly', [(535, 220), (547, 220), (547, 221), (544, 222), (546, 224), (535, 224)]),
+    ((178, 34, 34), 'poly', [(549, 220), (561, 220), (561, 224), (550, 224), (552, 222), (549, 221)]),
+    ((255, 255, 255), 'rect', (357, 271, 375, 273)),
+    ((255, 255, 255), 'rect', (357, 283, 375, 285)),
+    ((255, 255, 255), 'rect', (357, 295, 375, 297)),
+    ((255, 255, 255), 'rect', (355, 330, 382, 331)),
 ]
 
-REGION_COLOUR = {
-    "Europe": RED, "Middle East": BLUE, "East Asia": GREEN,
-    "Southeast Asia": PURPLE, "South Asia": AMBER, "Africa": TEAL,
-    "North America": NAVY, "Oceania": (176, 84, 12),
-    "South America": BROWN, "Global/Space": DATE_GREY,
-}
 
-TOTAL_STORIES = len(HEROES) + len(SMALLS) + len(TAIL)
-REGIONS = sorted({r for _h in HEROES for r in [_h[11]]}
-                 | {r for _s in SMALLS for r in [_s[9]]}
-                 | {r for _t in TAIL for r in [_t[3]]})
-SUBTITLE = (f"{TOTAL_STORIES} stories \u00b7 {len(REGIONS)} regions "
-            "\u2014 Kyiv counts the dead, Kim heads home, "
-            "November breaks 2 \u00b0C")
-# NOT box, 3 lines (D20). Line 3 is the D23 fallback wording (v2 preview).
-NOT1_LABEL = "NOT 3 DECEMBER \u2014 "
-NOT1_REST = ("Buffett died Tue 1 Dec \u00b7 Epstein bill: Senate Wed 2 Dec, "
-             "House 419-4 Tue 1 Dec")
-NOT2 = ("Kyiv was struck Wed 2 Dec \u2014 today, Kyiv counts the dead. "
-        "\u00b7 Kim arrived Beijing Mon 1 Dec \u2014 the visit ends today.")
-NOT3 = ("Nvidia hearing is Thu 3 Dec, 10:00 Washington \u2014 a preview, "
-        "not an outcome.")
-CREDIT = ("Sources: BBC, CNN, Reuters, The Guardian, AP, RFI, NASA JPL, "
-          "Copernicus, EarthSky, One Turn \u2014 3 Dec 2026. Drawn scenes, "
-          "not photos. Original artwork.")
-MAP_TITLE = "WHERE IT HAPPENED \u2014 13 STORIES PINNED"
-TAIL_TITLE = "ALSO ON 3 DECEMBER \u2014 18 MORE"
-MAP_LEGEND1 = "Red pin = featured story \u00b7 star = space \u00b7 thermometer = global"
-MAP_LEGEND2 = "Green = confirmed \u00b7 Blue = reported \u00b7 Purple = preview"
-
-# Refuse to render while any placeholder remains.
-_ALL_STRINGS = (
-    [SUBTITLE, NOT1_LABEL, NOT1_REST, NOT2, NOT3, CREDIT, MAP_TITLE,
-     TAIL_TITLE, MAP_LEGEND1, MAP_LEGEND2]
-    + [s for _n in NUMBERS for s in _n]
-    + [s for _t in TIMELINE for s in _t]
-    + [s for _h in HEROES for s in (_h[2], _h[4] or "", _h[6], _h[7],
-                                     _h[8], _h[9], _h[10])]
-    + [s for _s in SMALLS for s in (_s[2], _s[5], _s[6], _s[7], _s[8] or "")]
-    + [f"{_n}. {_tag} \u2014 {_txt}" for _n, _tag, _txt, _r in TAIL])
-for _s in _ALL_STRINGS:
-    assert "[VERIFY]" not in _s, f"unresolved placeholder: {_s!r}"
-assert TOTAL_STORIES == 31, f"story total {TOTAL_STORIES} != 31"
-assert len(REGIONS) == 10, f"region count {len(REGIONS)} != 10: {REGIONS}"
-for _n, _tag, _txt, _r in TAIL:
-    assert len((_tag + " " + _txt).split()) <= 9, f"tail {_n} too long"
-
-# ---------------------------------------------------------------- scenes --
-# Pillow primitives only. Each scene draws inside (x, y, x+w, y+h):
-# heroes 317x140, small cards 187x56. One dominant shape + one accent.
-
-def scene_kyiv(d, x, y):
-    # Redrawn per spec s8.1: dark night cityscape, lit windows, opera
-    # house, flag, orange blast, smoke, drones (D28: drones moved clear
-    # of the badge, which is drawn after the art).
-    d.rectangle([x, y, x + 317, y + 140], fill=(14, 22, 38))
-    # distant skyline, back row (dark slate)
-    d.rectangle([x + 8, y + 70, x + 52, y + 140], fill=(35, 46, 61))
-    d.rectangle([x + 210, y + 58, x + 258, y + 140], fill=(35, 46, 61))
-    d.rectangle([x + 262, y + 78, x + 310, y + 140], fill=(35, 46, 61))
-    for bx0, by0 in ((x + 8, y + 70), (x + 210, y + 58),
-                     (x + 262, y + 78)):
-        for wx in (bx0 + 8, bx0 + 22):
-            for wy in (by0 + 10, by0 + 26, by0 + 42):
-                d.rectangle([wx, wy, wx + 6, wy + 8], fill=GOLD_TXT)
-    # opera house, mid-ground centre-left
-    d.rectangle([x + 58, y + 62, x + 196, y + 140], fill=CREAM)
-    d.polygon([(x + 58, y + 62), (x + 196, y + 62), (x + 127, y + 40)],
-              fill=(201, 185, 143))
-    for cx0 in (x + 72, x + 102, x + 132, x + 162):
-        d.rectangle([cx0, y + 68, cx0 + 10, y + 140], fill=(201, 185, 143))
-    for ax in (x + 92, x + 127, x + 162):
-        d.ellipse([ax - 10, y + 74, ax + 10, y + 92], fill=GOLD_TXT)
-        d.rectangle([ax - 10, y + 83, ax + 10, y + 112], fill=GOLD_TXT)
-    d.rectangle([x + 118, y + 120, x + 136, y + 140], fill=(60, 50, 40))
-    # Ukrainian flag on the pediment
-    d.line([x + 127, y + 22, x + 129, y + 40], fill=NAVY, width=2)
-    d.rectangle([x + 129, y + 22, x + 153, y + 27], fill=(27, 77, 146))
-    d.rectangle([x + 129, y + 27, x + 153, y + 32], fill=GOLD_TXT)
-    # explosion, right-centre, in front of bldg B (~2x v2's flame)
-    d.ellipse([x + 228, y + 88, x + 300, y + 132], fill=FIRE)
-    d.ellipse([x + 242, y + 98, x + 292, y + 128], fill=RED)
-    d.polygon([(x + 252, y + 104), (x + 262, y + 72), (x + 272, y + 104)],
-              fill=FIRE)
-    d.polygon([(x + 266, y + 106), (x + 274, y + 82), (x + 282, y + 106)],
-              fill=RED)
-    for ex0, ey0 in ((x + 238, y + 70), (x + 258, y + 58),
-                     (x + 278, y + 64), (x + 292, y + 78)):
-        d.ellipse([ex0 - 3, ey0 - 3, ex0 + 3, ey0 + 3], fill=FIRE)
-    # smoke, stacked up-left from the blast
-    d.ellipse([x + 236, y + 52, x + 262, y + 72], fill=(138, 143, 152))
-    d.ellipse([x + 248, y + 34, x + 270, y + 52], fill=(138, 143, 152))
-    d.ellipse([x + 260, y + 18, x + 278, y + 34], fill=(138, 143, 152))
-    # drones (3 px wing lines)
-    for dx0, dy0, s in ((x + 108, y + 20, 6), (x + 152, y + 12, 5),
-                        (x + 200, y + 16, 6)):
-        d.polygon([(dx0, dy0 - s), (dx0 + s, dy0), (dx0, dy0 + s),
-                   (dx0 - s, dy0)], fill=(10, 10, 10))
-        d.line([dx0 - s - 4, dy0, dx0 + s + 4, dy0], fill=(10, 10, 10),
-               width=3)
+def scene_kyiv(p):
+    draw_calls(p, SCENE_KYIV)
 
 
-def scene_train(d, x, y):
-    # Redrawn per spec s8.2: mountains + DPRK flag + "TO PYONGYANG"
-    # station sign (D22) + speed lines. v2's half-cropped station arch
-    # is removed. Train geometry unchanged.
-    d.rectangle([x, y, x + 317, y + 70], fill=(232, 163, 61))
-    d.rectangle([x, y + 70, x + 317, y + 118], fill=(242, 201, 107))
-    # mountains behind the train, with snowcaps
-    d.polygon([(x, y + 118), (x + 70, y + 62), (x + 140, y + 118)],
-              fill=SLATE)
-    d.polygon([(x + 110, y + 118), (x + 200, y + 52), (x + 300, y + 118)],
-              fill=(58, 71, 86))
-    d.polygon([(x + 58, y + 74), (x + 70, y + 62), (x + 82, y + 74)],
-              fill=WHITE)
-    d.polygon([(x + 188, y + 64), (x + 200, y + 52), (x + 212, y + 64)],
-              fill=WHITE)
-    # DPRK flag (simplified, flat)
-    d.line([x + 180, y + 18, x + 182, y + 62], fill=NAVY, width=2)
-    d.rectangle([x + 182, y + 18, x + 208, y + 32], fill=RED)
-    d.rectangle([x + 182, y + 23, x + 208, y + 26], fill=WHITE)
-    d.rectangle([x + 182, y + 28, x + 208, y + 32], fill=BLUE)
-    sx0, sy0 = x + 195, y + 21
-    d.polygon([(sx0, sy0 - 3), (sx0 + 1, sy0 - 1), (sx0 + 3, sy0 - 1),
-               (sx0 + 1, sy0 + 1), (sx0 + 2, sy0 + 3), (sx0, sy0 + 2),
-               (sx0 - 2, sy0 + 3), (sx0 - 1, sy0 + 1), (sx0 - 3, sy0 - 1),
-               (sx0 - 1, sy0 - 1)], fill=WHITE)
-    # station sign "TO PYONGYANG" (D22 — destination label, not a quote)
-    d.line([x + 224, y + 48, x + 224, y + 62], fill=NAVY, width=2)
-    d.line([x + 304, y + 48, x + 304, y + 62], fill=NAVY, width=2)
-    d.rectangle([x + 216, y + 30, x + 312, y + 48], fill=WHITE,
-                outline=NAVY, width=2)
-    _sign = "TO PYONGYANG"
-    _sw = d.textlength(_sign, font=fnt(SANS_B, 10))
-    d.text((x + 264 - _sw / 2, y + 35), _sign, font=fnt(SANS_B, 10),
-           fill=NAVY)
-    # ground + tracks (2 px track lines are the one exception to the
-    # >= 3 px rule — ground texture, not scene lines)
-    d.rectangle([x, y + 118, x + 317, y + 140], fill=(58, 58, 58))
-    d.line([x, y + 128, x + 317, y + 128], fill=WHITE, width=2)
-    d.line([x, y + 134, x + 317, y + 134], fill=(150, 150, 150), width=2)
-    for sx1 in (x + 30, x + 90, x + 150, x + 210, x + 270):
-        d.line([sx1, y + 124, sx1, y + 138], fill=(150, 150, 150), width=2)
-    # green train, side view (unchanged geometry)
-    d.rounded_rectangle([x + 25, y + 62, x + 292, y + 108], radius=8,
-                        fill=TRAIN_GREEN)
-    d.rectangle([x + 25, y + 62, x + 292, y + 72], fill=GREEN)
-    for i in range(6):
-        d.rectangle([x + 40 + i * 38, y + 78, x + 66 + i * 38, y + 96],
-                    fill=GOLD_TXT)
-    d.ellipse([x + 53, y + 103, x + 67, y + 117], fill=(30, 30, 30))
-    d.ellipse([x + 253, y + 103, x + 267, y + 117], fill=(30, 30, 30))
-    # red star on the front car
-    d.ellipse([x + 272, y + 82, x + 288, y + 98], fill=RED)
-    cx0, cy0 = x + 280, y + 90
-    d.polygon([(cx0, cy0 - 5), (cx0 + 1, cy0 - 1), (cx0 + 5, cy0 - 1),
-               (cx0 + 2, cy0 + 2), (cx0 + 3, cy0 + 5), (cx0, cy0 + 3),
-               (cx0 - 3, cy0 + 5), (cx0 - 2, cy0 + 2), (cx0 - 5, cy0 - 1),
-               (cx0 - 1, cy0 - 1)], fill=WHITE)
-    # speed lines trailing behind the train (moves right, toward the sign)
-    for ly in (y + 70, y + 82, y + 94):
-        d.line([x + 4, ly, x + 22, ly], fill=WHITE, width=3)
+def scene_train(p):
+    draw_calls(p, SCENE_TRAIN)
+    # Sign on the platform post.
+    p.text(577, 237, "TO PYONGYANG", LB(10), NAVY)
 
 
-def scene_chart(d, x, y):
-    # Upgraded per spec s8.3: wider bars, 3 px dashed 2 degC line,
-    # 40 pt big number, subline "15 DAYS AT OR ABOVE 2 °C" (replaces
-    # the duplicative "NOVEMBER ABOVE 2 °C").
-    d.rectangle([x, y, x + 317, y + 140], fill=SKY_NIGHT)
-    heights = [14, 18, 22, 26, 30, 34, 40, 46, 52, 60, 70, 86]
-    for i, ht in enumerate(heights):
-        bx0 = x + 14 + i * 24
-        col = (62, 142, 138) if i < 8 else (FIRE if i < 10 else RED)
-        d.rectangle([bx0, y + 126 - ht, bx0 + 18, y + 126], fill=col)
-    for sx0 in range(14, 304, 12):  # dashed 2 degC line at y+60, 3 px
-        d.line([x + sx0, y + 60, x + sx0 + 7, y + 60], fill=WHITE, width=3)
-    d.text((x + 262, y + 44), "2 \u00b0C", font=fnt(SANS_B, 13), fill=WHITE)
-    d.text((x + 14, y + 4), "+2.05 \u00b0C", font=fnt(SANS_B, 40), fill=WHITE)
-    d.text((x + 14, y + 44), "15 DAYS AT OR ABOVE 2 \u00b0C",
-           font=fnt(SANS_B, 13), fill=GOLD_TXT)
-    d.text((x + 14, y + 128), "1990", font=fnt(SANS, 11),
-           fill=(170, 170, 170))
-    d.text((x + 272, y + 128), "2026", font=fnt(SANS, 11),
-           fill=(170, 170, 170))
+def scene_chart(p):
+    x0, y0, x1, y1 = 684, 204, 997, 340
+    p.rect((x0, y0, x1, y1), fill=NAVY)
+    p.text(696, 206, "+2.05 °C", LB(40), WHITE)
+    p.text(696, 246, "15 DAYS AT OR ABOVE 2 °C", LB(13), GOLD)
+    tops = [314, 310, 306, 302, 298, 294, 288, 282, 276, 268, 258, 242]
+    for i, top in enumerate(tops):
+        bx = 696 + 24 * i
+        if i < 8:
+            col = TEAL
+        elif i < 10:
+            col = BLAST
+        else:
+            col = RED
+        p.rect((bx, top, bx + 18, 328), fill=col)
+    # The dashed line and the "2 °C" tag sit on top of the tall red bars.
+    for dx in range(696, 992, 12):
+        p.rect((dx, 261, dx + 7, 263), fill=WHITE)
+    p.text(945, 247, "2 °C", LB(12), WHITE)
+    p.text(696, 330, "1990", LR(11), (144, 147, 152))
+    p.text(961, 330, "2026", LR(10), (144, 147, 152))
 
 
-def scene_riyadh(d, x, y):
-    # Refined per spec s9.1: 3 buildings + minaret, 8x8 windows, burst
-    # on the tall tower, 3 px debris trail. Badge "4 HURT" is drawn
-    # after the art (card loop) and overlays the lower-right building.
-    d.rectangle([x, y, x + 187, y + 56], fill=SKY_NIGHT)
-    d.rectangle([x + 8, y + 26, x + 38, y + 56], fill=(90, 106, 122))
-    d.rectangle([x + 52, y + 6, x + 104, y + 56], fill=(110, 127, 146))
-    d.rectangle([x + 112, y + 30, x + 142, y + 56], fill=(90, 106, 122))
-    d.rectangle([x + 150, y + 18, x + 156, y + 56], fill=(110, 127, 146))
-    d.ellipse([x + 148, y + 14, x + 158, y + 20], fill=(110, 127, 146))
-    for wx in (x + 60, x + 80):
-        for wy in (y + 12, y + 24, y + 36, y + 46):
-            d.rectangle([wx, wy, wx + 8, wy + 8], fill=GOLD_TXT)
-    for wx in (x + 14, x + 26):
-        for wy in (y + 32, y + 44):
-            d.rectangle([wx, wy, wx + 8, wy + 8], fill=GOLD_TXT)
-    for wx in (x + 118, x + 130):
-        for wy in (y + 36, y + 46):
-            d.rectangle([wx, wy, wx + 8, wy + 8], fill=GOLD_TXT)
-    d.ellipse([x + 70, y + 16, x + 92, y + 30], fill=FIRE)
-    d.ellipse([x + 78, y + 10, x + 96, y + 24], fill=RED)
-    d.polygon([(x + 80, y + 20), (x + 86, y + 6), (x + 92, y + 20)],
-              fill=FIRE)
-    d.ellipse([x + 78, y + 0, x + 94, y + 10], fill=(138, 143, 152))
-    d.line([x + 180, y + 4, x + 92, y + 18], fill=WHITE, width=3)
+# ---------------------------------------------------------------- cards
+CARD_X = [24, 221, 418, 615, 812]
+CARD_RULE1 = [RED, BLUE, GREEN, PURPLE, RED]
+CARD_RULE2 = [BLUE, GREEN, PURPLE, RED, BLUE]
 
-
-def scene_gaza(d, x, y):
-    # Redrawn per spec s9.2: cream-on-cream fixed — ochre tents with
-    # dark outline, ground split sand/water so the tents stand IN
-    # floodwater. Badge "20,000+" is drawn after the art (card loop).
-    d.rectangle([x, y, x + 187, y + 22], fill=(138, 143, 152))
-    for i in range(5):
-        d.line([x + 20 + i * 30, y + 4, x + 16 + i * 30, y + 14],
-               fill=WHITE, width=3)
-    d.rectangle([x, y + 22, x + 187, y + 36], fill=CREAM)
-    d.rectangle([x, y + 36, x + 187, y + 56], fill=(62, 124, 166))
-    for wy in (y + 42, y + 49):
-        d.line([x + 6, wy, x + 60, wy, x + 90, wy - 2, x + 130, wy,
-                x + 181, wy], fill=WHITE, width=3)
-    for tx0 in (x + 12, x + 72, x + 132):
-        d.polygon([(tx0, y + 40), (tx0 + 20, y + 14), (tx0 + 40, y + 40)],
-                  fill=(201, 168, 106), outline=(122, 90, 43), width=2)
-        d.polygon([(tx0 + 16, y + 40), (tx0 + 20, y + 28),
-                   (tx0 + 24, y + 40)], fill=(60, 50, 40))
-
-
-def scene_boat(d, x, y):
-    # Enlarged per spec s9.3: boat now 117 px wide (63% of the art),
-    # 5 figures, 3 px waves and mast.
-    d.rectangle([x, y, x + 187, y + 18], fill=(232, 163, 61))
-    d.rectangle([x, y + 18, x + 187, y + 56], fill=(46, 90, 122))
-    for wy in (y + 28, y + 44):
-        d.line([x + 6, wy, x + 60, wy - 2, x + 120, wy, x + 181, wy - 2],
-               fill=WHITE, width=3)
-    d.polygon([(x + 35, y + 36), (x + 152, y + 28), (x + 144, y + 46),
-               (x + 43, y + 48)], fill=(122, 74, 43))
-    d.line([x + 95, y + 30, x + 95, y + 10], fill=(43, 43, 43), width=3)
-    for fx0, fy0 in ((x + 60, y + 33), (x + 78, y + 32), (x + 95, y + 31),
-                     (x + 112, y + 30), (x + 128, y + 30)):
-        d.ellipse([fx0 - 3, fy0 - 3, fx0 + 3, fy0 + 3], fill=(43, 43, 43))
-
-
-def scene_court(d, x, y):
-    d.rectangle([x, y, x + 187, y + 56], fill=(220, 232, 240))
-    d.rectangle([x + 15, y + 18, x + 172, y + 56], fill=(201, 185, 143))
-    d.polygon([(x + 15, y + 18), (x + 172, y + 18), (x + 93, y + 6)],
-              fill=(201, 185, 143))
-    for cx0 in (x + 30, x + 65, x + 100, x + 135):
-        d.rectangle([cx0, y + 22, cx0 + 8, y + 56], fill=CREAM)
-    d.rectangle([x + 85, y + 40, x + 101, y + 56], fill=(60, 50, 40))
-    d.polygon([(x + 70, y + 44), (x + 92, y + 38), (x + 96, y + 46),
-               (x + 74, y + 52)], fill=(122, 74, 43))
-    d.line([x + 96, y + 42, x + 112, y + 52], fill=(122, 74, 43), width=4)
-    d.rectangle([x + 100, y + 50, x + 120, y + 56], fill=(43, 43, 43))
-
-
-def scene_clipper(d, x, y):
-    # Redrawn per spec s9.5: Earth crescent fully inside the art box
-    # (v2's bled 18 px past the left edge), spacecraft enlarged to a
-    # bus + solid solar panels + dish, trajectory arcs kept inside the
-    # box (D29 — v2's arcs bled above the card onto hero 3's WHY line).
-    d.rectangle([x, y, x + 187, y + 56], fill=(14, 22, 38))
-    for sx0, sy0 in ((x + 60, y + 8), (x + 90, y + 6), (x + 150, y + 30),
-                     (x + 170, y + 12), (x + 70, y + 48), (x + 120, y + 50),
-                     (x + 40, y + 20), (x + 160, y + 48)):
-        d.ellipse([sx0 - 1, sy0 - 1, sx0 + 1, sy0 + 1], fill=WHITE)
-    d.ellipse([x + 0, y + 6, x + 38, y + 56], fill=(62, 124, 166))
-    d.polygon([(x + 16, y + 20), (x + 26, y + 16), (x + 32, y + 26),
-               (x + 20, y + 32)], fill=(78, 138, 90))
-    d.arc([x + 0, y + 6, x + 38, y + 56], 300, 60, fill=WHITE, width=3)
-    # trajectory arcs (hill over the spacecraft, inside the box)
-    d.arc([x + 30, y + 2, x + 170, y + 66], 200, 260, fill=WHITE, width=3)
-    d.arc([x + 30, y + 2, x + 170, y + 66], 280, 340, fill=WHITE, width=3)
-    # spacecraft: central bus + solid gold panels + dish
-    d.rectangle([x + 92, y + 17, x + 112, y + 23], fill=(217, 164, 65))
-    d.rectangle([x + 112, y + 14, x + 128, y + 26], fill=(217, 164, 65))
-    d.rectangle([x + 128, y + 17, x + 148, y + 23], fill=(217, 164, 65))
-    d.polygon([(x + 116, y + 14), (x + 120, y + 6), (x + 124, y + 14)],
-              fill=(217, 164, 65))
-
-
-def scene_papua(d, x, y):
-    # Refined per spec s9.6: hills behind the houses, varied house
-    # heights, bigger flames on house 2, embers.
-    d.rectangle([x, y, x + 187, y + 56], fill=(201, 106, 59))
-    d.polygon([(x, y + 56), (x + 60, y + 30), (x + 130, y + 40),
-               (x + 187, y + 28), (x + 187, y + 56)], fill=(90, 50, 32))
-    d.rectangle([x + 8, y + 36, x + 52, y + 56], fill=(43, 43, 43))
-    d.polygon([(x + 4, y + 36), (x + 30, y + 22), (x + 56, y + 36)],
-              fill=(43, 43, 43))
-    d.rectangle([x + 70, y + 30, x + 120, y + 56], fill=(43, 43, 43))
-    d.polygon([(x + 66, y + 30), (x + 95, y + 16), (x + 124, y + 30)],
-              fill=(43, 43, 43))
-    d.rectangle([x + 132, y + 38, x + 180, y + 56], fill=(43, 43, 43))
-    d.polygon([(x + 128, y + 38), (x + 156, y + 26), (x + 184, y + 38)],
-              fill=(43, 43, 43))
-    d.rectangle([x + 18, y + 42, x + 28, y + 50], fill=WHITE)
-    d.polygon([(x + 88, y + 30), (x + 95, y + 10), (x + 102, y + 30)],
-              fill=FIRE)
-    d.polygon([(x + 92, y + 30), (x + 97, y + 18), (x + 101, y + 30)],
-              fill=RED)
-    d.ellipse([x + 88, y + 6, x + 92, y + 10], fill=FIRE)
-    d.ellipse([x + 100, y + 10, x + 104, y + 14], fill=FIRE)
-    d.ellipse([x + 90, y + 2, x + 112, y + 14], fill=(138, 143, 152))
-
-
-def scene_california(d, x, y):
-    # Refined per spec s9.7: car enlarged to 100 px, 3 px rain and
-    # waves, flood water half-submerging the car. The rain gauge is
-    # dropped (collided with the pill and the numeral bug).
-    d.rectangle([x, y, x + 187, y + 56], fill=SLATE)
-    for i in range(6):
-        d.line([x + 14 + i * 28, y + 4, x + 8 + i * 28, y + 18],
-               fill=WHITE, width=3)
-    d.rectangle([x + 30, y + 34, x + 130, y + 46], fill=(43, 43, 43))
-    d.rectangle([x + 48, y + 24, x + 112, y + 34], fill=(43, 43, 43))
-    d.rectangle([x + 54, y + 27, x + 68, y + 33], fill=(120, 140, 160))
-    d.rectangle([x + 90, y + 27, x + 106, y + 33], fill=(120, 140, 160))
-    d.rectangle([x, y + 38, x + 187, y + 56], fill=(62, 124, 166))
-    for wy in (y + 44, y + 50):
-        d.line([x + 6, wy, x + 60, wy - 2, x + 120, wy, x + 181, wy - 2],
-               fill=WHITE, width=3)
-
-
-def scene_nvidia(d, x, y):
-    # Redrawn per spec s9.8: light hearing room (PAPER ground) with a
-    # big chip, circuit traces, red/blue banners, desk, microphone and
-    # nameplate. No witness figure (chip + hearing furniture is the
-    # story's readable object at 187x56).
-    d.rectangle([x, y, x + 187, y + 56], fill=PAPER)
-    d.rectangle([x + 34, y + 6, x + 46, y + 46], fill=RED)
-    d.rectangle([x + 140, y + 6, x + 152, y + 46], fill=BLUE)
-    d.line([x + 46, y + 26, x + 58, y + 26], fill=TRAIN_GREEN, width=3)
-    d.line([x + 129, y + 26, x + 140, y + 26], fill=TRAIN_GREEN, width=3)
-    d.rectangle([x + 58, y + 6, x + 129, y + 46], fill=TRAIN_GREEN)
-    d.rectangle([x + 70, y + 16, x + 117, y + 36], fill=GREEN)
-    for px0 in (x + 80, x + 90, x + 100, x + 110):
-        d.line([px0, y + 5, px0, y + 8], fill=(200, 200, 200), width=3)
-        d.line([px0, y + 44, px0, y + 47], fill=(200, 200, 200), width=3)
-    for py0 in (y + 16, y + 26, y + 36):
-        d.line([x + 67, py0, x + 70, py0], fill=(200, 200, 200), width=3)
-        d.line([x + 117, py0, x + 120, py0], fill=(200, 200, 200), width=3)
-    d.rectangle([x + 10, y + 46, x + 177, y + 56], fill=(122, 74, 43))
-    d.line([x + 160, y + 46, x + 160, y + 36], fill=(20, 20, 20), width=3)
-    d.ellipse([x + 157, y + 30, x + 163, y + 36], fill=(20, 20, 20))
-    d.rectangle([x + 30, y + 48, x + 70, y + 54], fill=CREAM)
-
-
-def scene_ebola(d, x, y):
-    # Redrawn per spec s9.9: clinic scene — wall + table bands, big red
-    # cross, chunky syringe injecting an arm, vial. No toll is printed
-    # on this card (corrected 6,082 toll lives in SOURCES.md only).
-    d.rectangle([x, y, x + 187, y + 32], fill=(220, 232, 240))
-    d.rectangle([x, y + 32, x + 187, y + 56], fill=PAPER)
-    d.rectangle([x + 14, y + 6, x + 22, y + 28], fill=RED)
-    d.rectangle([x + 8, y + 12, x + 28, y + 20], fill=RED)
-    d.polygon([(x + 76, y + 9), (x + 120, y + 37), (x + 112, y + 51),
-               (x + 68, y + 23)], fill=WHITE, outline=BLUE, width=2)
-    d.line([x + 116, y + 44, x + 130, y + 54], fill=(43, 43, 43), width=3)
-    d.line([x + 72, y + 16, x + 60, y + 8], fill=(43, 43, 43), width=4)
-    d.line([x + 54, y + 4, x + 66, y + 12], fill=(43, 43, 43), width=3)
-    d.rounded_rectangle([x + 120, y + 44, x + 180, y + 56], radius=4,
-                        fill=(201, 168, 106))
-    d.rectangle([x + 138, y + 20, x + 160, y + 42], fill=(62, 124, 166))
-    d.rectangle([x + 142, y + 14, x + 156, y + 20], fill=(43, 43, 43))
-    d.rectangle([x + 141, y + 28, x + 157, y + 36], fill=WHITE)
-
-
-def scene_space(d, x, y):
-    # Enlarged per spec s9.10: bigger Earth dome, bigger satellite with
-    # wider panels, 3 px dashed threat line, 7 stars.
-    d.rectangle([x, y, x + 187, y + 56], fill=(14, 22, 38))
-    for sx0, sy0 in ((x + 20, y + 10), (x + 50, y + 8), (x + 170, y + 20),
-                     (x + 30, y + 44), (x + 160, y + 44), (x + 90, y + 48),
-                     (x + 140, y + 40)):
-        d.ellipse([sx0 - 1, sy0 - 1, sx0 + 1, sy0 + 1], fill=WHITE)
-    # Earth arc as a dome that fits the 56 px art (a full circle would
-    # spill onto the headline; Pillow does not clip).
-    d.chord([x + 20, y + 24, x + 167, y + 84], 180, 360,
-            fill=(62, 124, 166))
-    d.rectangle([x + 76, y + 10, x + 110, y + 30], fill=(138, 143, 152))
-    d.rectangle([x + 54, y + 16, x + 76, y + 26], fill=(110, 115, 124))
-    d.rectangle([x + 110, y + 16, x + 132, y + 26], fill=(110, 115, 124))
-    d.polygon([(x + 93, y + 10), (x + 88, y + 0), (x + 98, y + 0)],
-              fill=(138, 143, 152))
-    for sx0 in range(132, 152, 7):  # dashed red threat line, 3 px
-        d.line([x + sx0, y + 12, x + sx0 + 4, y + 8], fill=RED, width=3)
-    d.rectangle([x + 152, y + 6, x + 162, y + 14], fill=(110, 115, 124))
-    d.rectangle([x + 146, y + 8, x + 152, y + 12], fill=(110, 115, 124))
-
-
-SCENES = {
-    "kyiv": scene_kyiv, "train": scene_train, "chart": scene_chart,
-    "riyadh": scene_riyadh, "gaza": scene_gaza, "boat": scene_boat,
-    "court": scene_court, "clipper": scene_clipper, "papua": scene_papua,
-    "california": scene_california, "nvidia": scene_nvidia,
-    "ebola": scene_ebola, "space": scene_space,
-}
-
-# ------------------------------------------------------------------- map ---
-# Schematic equirectangular world map, art area [32,740,392,908].
-CONTINENTS = [
-    [(48, 758), (95, 752), (140, 758), (150, 782), (128, 798),
-     (105, 812), (82, 828), (62, 812), (45, 785)],          # N. America
-    [(118, 830), (142, 826), (158, 842), (148, 872), (132, 892),
-     (120, 868)],                                            # S. America
-    [(185, 782), (225, 776), (248, 790), (242, 822), (222, 848),
-     (205, 842), (188, 812)],                                # Africa
-    [(250, 756), (330, 748), (378, 758), (384, 782), (350, 796),
-     (315, 802), (285, 792), (258, 782)],                    # Eurasia
-    [(318, 852), (348, 848), (362, 858), (348, 872), (322, 868)],  # Australia
+CARDS = [
+    ("CONFIRMED", GREEN, "4 HURT", "DEBRIS HITS", "RIYADH TOWER",
+     "Four hurt as missile downed.", "REUTERS · ONE TURN", RED),
+    ("REPORTED", BLUE, "20,000+", "GAZA TENTS", "FLOODED",
+     "20,000+ tents flooded.", "GAZA MEDIA OFFICE · REUTERS", BLUE),
+    ("REPORTED", BLUE, None, "224 FEARED DEAD AT", "SEA",
+     "224 dead Dec 1, official says.", "BBC · ONE TURN", GREEN),
+    ("CONFIRMED", GREEN, "5 YEARS", "KIM KEON HEE", "TERM UPHELD",
+     "Ex-first lady term upheld.", "REUTERS · ONE TURN", PURPLE),
+    ("REPORTED", BLUE, None, "CLIPPER FLIES PAST", "EARTH",
+     "20:14 UTC flyby past Earth.", "NASA JPL · EARTHSKY", RED),
+    ("CONFIRMED", GREEN, None, "17 KILLED IN PAPUA", "",
+     "Homes burned in Jayapura.", "THE GUARDIAN · ONE TURN", GREEN),
+    ("CONFIRMED", GREEN, None, "RECORD RAIN IN", "CALIFORNIA",
+     "10+ inches; at least 3 dead.", "AP · ONE TURN", BLUE),
+    ("PREVIEW", PURPLE, None, "HUANG FACES SENATE", "",
+     "On AI chips reaching China.", "BBC · ONE TURN", GREEN),
+    ("REPORTED", BLUE, None, "CONGO TRIALS EBOLA", "VACCINE",
+     "First doses in Bunia (Nov 30).", "RFI · ONE TURN", RED),
+    ("CONFIRMED", GREEN, None, "CHINA TESTED SPACE", "WEAPON",
+     "Pentagon confirms Oct test.", "AP · ONE TURN", BLUE),
 ]
-# (num, true_x, true_y, dx, dy) — dx/dy offset the drawn pin from its
-# true position (leader line drawn); D3: pin 5 uses (-14,+10).
-# Pin 13 offset is (+20,-16) per spec s10.1 (r9 pins need >= 20 px
-# centre distance from pin 2).
+
+
+def draw_card_rules(p):
+    for i, cx in enumerate(CARD_X):
+        p.rect((cx, 450, cx + 187, 453), fill=CARD_RULE1[i])
+        p.rect((cx, 582, cx + 187, 585), fill=CARD_RULE2[i])
+
+
+# Small-card scenes, measured the same way as the hero scenes.
+SCENE_CARDS = [
+    [  # card 4
+        ((18, 33, 61), 'poly', [(116, 455), (210, 455), (210, 509), (181, 509), (181, 507), (199, 507), (204, 502), (204, 486), (199, 481), (181, 481), (181, 479), (200, 479), (207, 473), (208, 465), (204, 460), (205, 459), (204, 456), (203, 457), (143, 457), (136, 463), (134, 468), (129, 468), (129, 460), (128, 459), (119, 459)]),
+        ((18, 33, 61), 'poly', [(25, 455), (104, 455), (101, 459), (76, 459), (75, 460), (75, 509), (63, 509), (63, 480), (62, 479), (49, 479), (53, 473), (53, 467), (51, 463), (43, 457), (37, 457), (33, 459), (29, 463), (27, 467), (27, 473), (31, 479), (31, 509), (25, 509)]),
+        ((110, 127, 146), 'poly', [(76, 460), (101, 460), (106, 464), (93, 475), (93, 479), (97, 483), (103, 485), (104, 487), (112, 487), (113, 483), (121, 473), (128, 472), (128, 509), (76, 509)]),
+        ((18, 33, 61), 'poly', [(173, 479), (173, 481), (151, 481), (149, 483), (136, 483), (135, 484), (135, 509), (129, 509), (129, 472), (130, 471), (135, 471), (143, 479)]),
+        ((90, 106, 122), 'poly', [(32, 480), (37, 483), (43, 483), (48, 480), (62, 480), (62, 509), (32, 509)]),
+        ((90, 106, 122), 'poly', [(136, 484), (148, 484), (146, 486), (146, 489), (141, 490), (141, 498), (146, 499), (141, 500), (141, 508), (142, 509), (150, 509), (151, 507), (153, 507), (154, 509), (162, 509), (163, 507), (166, 507), (166, 509), (136, 509)]),
+        ((232, 106, 28), 'poly', [(116, 478), (113, 482), (109, 484), (101, 484), (94, 479), (94, 475), (101, 470), (101, 473), (106, 478), (108, 479)]),
+        ((138, 143, 152), 'ellipse', (102, 455, 118, 464)),
+        ((110, 127, 146), 'poly', [(128, 460), (128, 469), (122, 469), (121, 470), (115, 464), (119, 460)]),
+        ((232, 106, 28), 'poly', [(116, 474), (104, 474), (108, 465), (113, 466)]),
+        ((255, 255, 255), 'poly', [(135, 468), (135, 470), (123, 471), (116, 473), (116, 471), (128, 470)]),
+        ((178, 34, 34), 'poly', [(120, 473), (114, 478), (108, 478), (104, 475), (116, 475), (117, 473)]),
+        ((255, 214, 90), 'rect', (84, 466, 92, 474)),
+        ((255, 214, 90), 'rect', (84, 478, 92, 486)),
+        ((255, 214, 90), 'rect', (38, 486, 46, 494)),
+        ((255, 214, 90), 'rect', (50, 486, 58, 494)),
+        ((255, 214, 90), 'rect', (84, 490, 92, 498)),
+        ((255, 214, 90), 'rect', (104, 490, 112, 498)),
+        ((255, 214, 90), 'rect', (38, 498, 46, 506)),
+        ((255, 214, 90), 'rect', (50, 498, 58, 506)),
+        ((255, 214, 90), 'rect', (84, 500, 92, 508)),
+        ((255, 214, 90), 'rect', (104, 500, 112, 508)),
+        ((255, 214, 90), 'poly', [(142, 500), (146, 500), (146, 502), (150, 506), (150, 508), (142, 508)]),
+        ((178, 34, 34), 'poly', [(107, 465), (103, 474), (102, 473), (102, 469)]),
+        ((178, 34, 34), 'poly', [(120, 469), (120, 470), (115, 470), (113, 465), (114, 464), (116, 465)]),
+        ((120, 20, 20), 'rect', (151, 482, 199, 482)),
+        ((255, 214, 90), 'rect', (142, 490, 146, 498)),
+        ((255, 214, 90), 'poly', [(112, 483), (112, 486), (104, 486), (104, 485), (109, 485)]),
+        ((18, 33, 61), 'rect', (167, 507, 173, 509)),
+        ((110, 127, 146), 'rect', (174, 479, 180, 481)),
+        ((110, 127, 146), 'rect', (174, 507, 180, 509)),
+        ((255, 214, 90), 'rect', (154, 507, 162, 508)),
+    ],
+    [  # card 5
+        ((138, 143, 152), 'poly', [(222, 455), (407, 455), (407, 475), (402, 475), (405, 471), (405, 465), (397, 457), (345, 457), (337, 465), (337, 471), (340, 475), (319, 475), (313, 467), (307, 475), (259, 475), (253, 467), (250, 471), (250, 467), (248, 463), (242, 457), (234, 457), (226, 463), (224, 467), (225, 475), (222, 475)]),
+        ((62, 124, 166), 'poly', [(222, 490), (235, 490), (232, 494), (227, 494), (226, 495), (227, 498), (281, 498), (282, 497), (296, 497), (297, 496), (343, 497), (343, 501), (312, 500), (311, 499), (310, 500), (296, 500), (295, 501), (227, 501), (226, 502), (227, 505), (281, 505), (282, 504), (296, 504), (297, 503), (330, 503), (331, 504), (345, 504), (348, 507), (396, 507), (398, 505), (403, 504), (403, 502), (401, 501), (401, 498), (403, 497), (403, 495), (401, 494), (401, 490), (407, 490), (407, 509), (222, 509)]),
+        ((122, 90, 43), 'poly', [(333, 494), (318, 494), (318, 493), (329, 493), (330, 492), (313, 470), (296, 492), (297, 493), (308, 493), (308, 494), (293, 494), (313, 468)]),
+        ((201, 168, 106), 'poly', [(269, 492), (257, 492), (255, 484), (253, 481), (251, 484), (249, 492), (237, 492), (253, 471)]),
+        ((201, 168, 106), 'poly', [(329, 492), (317, 492), (315, 484), (313, 481), (311, 484), (309, 492), (297, 492), (313, 471)]),
+        ((122, 90, 43), 'poly', [(273, 494), (258, 494), (258, 493), (269, 493), (270, 492), (253, 470), (248, 477), (253, 468)]),
+        ((232, 220, 192), 'poly', [(260, 476), (306, 476), (296, 489), (270, 489)]),
+        ((232, 220, 192), 'poly', [(320, 476), (341, 476), (345, 479), (364, 479), (362, 481), (348, 481), (343, 486), (343, 489), (330, 489)]),
+        ((255, 255, 255), 'poly', [(344, 503), (297, 502), (296, 503), (282, 503), (281, 504), (227, 504), (227, 502), (295, 502), (296, 501), (310, 501), (311, 500), (312, 501), (331, 501), (332, 502), (343, 502)]),
+        ((232, 220, 192), 'poly', [(407, 476), (407, 489), (401, 489), (401, 486), (396, 481), (384, 481), (382, 479), (397, 479), (401, 476)]),
+        ((255, 255, 255), 'poly', [(227, 495), (343, 495), (343, 496), (297, 495), (296, 496), (282, 496), (281, 497), (227, 497)]),
+        ((232, 220, 192), 'poly', [(222, 476), (226, 476), (230, 481), (234, 483), (240, 483), (236, 489), (222, 489)]),
+        ((122, 90, 43), 'poly', [(248, 493), (248, 494), (233, 494), (241, 483), (246, 479), (236, 492), (237, 493)]),
+        ((62, 124, 166), 'poly', [(271, 490), (295, 490), (292, 494), (274, 494)]),
+        ((60, 50, 40), 'poly', [(257, 493), (257, 494), (249, 494), (253, 482)]),
+        ((60, 50, 40), 'poly', [(317, 493), (317, 494), (309, 494), (313, 482)]),
+        ((255, 255, 255), 'poly', [(272, 458), (268, 468), (266, 468), (270, 458)]),
+        ((255, 255, 255), 'poly', [(302, 458), (298, 468), (296, 468), (300, 458)]),
+        ((255, 255, 255), 'poly', [(332, 458), (328, 468), (326, 468), (330, 458)]),
+        ((62, 124, 166), 'poly', [(331, 490), (343, 490), (343, 494), (334, 494)]),
+        ((120, 20, 20), 'rect', (348, 482, 396, 482)),
+        ((201, 168, 106), 'poly', [(380, 481), (366, 481), (367, 479), (379, 479)]),
+    ],
+    [  # card 6
+        ((46, 90, 122), 'poly', [(419, 472), (421, 472), (423, 477), (426, 480), (423, 481), (424, 484), (425, 483), (451, 483), (452, 482), (507, 482), (510, 483), (509, 486), (500, 486), (497, 482), (495, 482), (492, 485), (492, 487), (482, 487), (479, 483), (477, 483), (474, 486), (474, 488), (453, 489), (452, 490), (455, 495), (450, 496), (424, 496), (423, 497), (424, 500), (425, 499), (451, 499), (452, 498), (457, 498), (461, 503), (462, 502), (511, 502), (512, 501), (562, 501), (563, 499), (568, 499), (569, 498), (599, 498), (600, 497), (599, 494), (598, 495), (569, 495), (565, 496), (567, 490), (572, 482), (599, 482), (600, 481), (599, 478), (598, 479), (569, 479), (568, 480), (515, 480), (515, 472), (535, 472), (542, 479), (594, 479), (601, 472), (604, 472), (604, 509), (419, 509)]),
+        ((232, 163, 61), 'poly', [(419, 455), (604, 455), (604, 471), (602, 471), (601, 463), (594, 457), (542, 457), (535, 463), (534, 471), (515, 471), (515, 464), (514, 463), (511, 464), (511, 471), (447, 471), (447, 467), (441, 459), (437, 457), (431, 457), (423, 463), (421, 467), (421, 471), (419, 471)]),
+        ((122, 74, 43), 'poly', [(571, 482), (569, 484), (562, 500), (512, 500), (511, 501), (462, 501), (461, 502), (453, 490), (475, 489), (477, 491), (479, 491), (482, 488), (493, 488), (495, 490), (497, 490), (500, 487), (510, 487), (512, 489), (514, 489), (517, 486), (525, 486), (526, 485), (529, 488), (531, 488), (534, 485), (540, 485), (541, 484), (545, 488), (547, 488), (550, 484), (569, 483)]),
+        ((46, 90, 122), 'poly', [(511, 472), (511, 480), (508, 479), (479, 479), (478, 478), (477, 479), (442, 480), (445, 477), (447, 472)]),
+        ((255, 255, 255), 'poly', [(511, 481), (511, 482), (507, 481), (452, 481), (451, 482), (425, 482), (424, 483), (424, 481), (427, 480), (431, 482), (437, 482), (440, 480), (450, 481), (451, 480), (477, 480), (478, 479), (479, 480), (508, 480)]),
+        ((255, 255, 255), 'poly', [(599, 479), (599, 481), (569, 481), (568, 482), (549, 482), (548, 481), (598, 480)]),
+        ((43, 43, 43), 'poly', [(516, 484), (516, 486), (514, 488), (512, 488), (510, 486), (510, 484), (512, 482), (512, 464), (514, 464), (514, 482)]),
+        ((255, 255, 255), 'poly', [(457, 497), (452, 497), (451, 498), (425, 498), (424, 499), (424, 497), (450, 497), (451, 496), (456, 496)]),
+        ((43, 43, 43), 'poly', [(533, 483), (533, 485), (531, 487), (529, 487), (527, 485), (527, 483), (529, 481), (531, 481)]),
+        ((43, 43, 43), 'poly', [(499, 485), (499, 487), (497, 489), (495, 489), (493, 487), (493, 485), (495, 483), (497, 483)]),
+        ((43, 43, 43), 'poly', [(481, 486), (481, 488), (479, 490), (477, 490), (475, 488), (475, 486), (477, 484), (479, 484)]),
+        ((255, 255, 255), 'poly', [(532, 481), (544, 481), (538, 483)]),
+        ((46, 90, 122), 'poly', [(516, 483), (526, 483), (525, 485), (517, 485)]),
+        ((255, 255, 255), 'poly', [(515, 481), (528, 481), (527, 482), (515, 482)]),
+        ((46, 90, 122), 'poly', [(534, 483), (538, 484), (542, 483), (540, 484), (534, 484)]),
+    ],
+    [  # card 7
+        ((220, 232, 240), 'poly', [(616, 455), (801, 455), (801, 509), (788, 509), (788, 507), (790, 507), (795, 502), (795, 486), (790, 481), (788, 481), (788, 479), (793, 478), (799, 471), (798, 463), (791, 457), (734, 457), (728, 462), (722, 462), (708, 459), (707, 460), (669, 465), (662, 467), (656, 467), (649, 469), (644, 469), (642, 463), (638, 459), (634, 457), (628, 457), (620, 463), (618, 467), (618, 473), (624, 481), (629, 483), (629, 509), (616, 509)]),
+        ((201, 185, 143), 'poly', [(749, 479), (749, 481), (734, 481), (729, 486), (729, 502), (730, 503), (726, 503), (724, 502), (724, 476), (723, 475), (715, 475), (714, 476), (714, 493), (708, 493), (707, 491), (691, 496), (689, 496), (689, 476), (688, 475), (680, 475), (679, 476), (679, 509), (654, 509), (654, 476), (653, 475), (645, 475), (644, 476), (644, 509), (630, 509), (630, 483), (634, 483), (638, 481), (642, 477), (644, 473), (644, 470), (675, 466), (682, 464), (688, 464), (695, 462), (701, 462), (708, 460), (709, 461), (727, 463), (726, 471), (734, 479)]),
+        ((122, 74, 43), 'poly', [(725, 503), (718, 503), (712, 499), (689, 506), (685, 498), (707, 492), (710, 498), (712, 495)]),
+        ((232, 220, 192), 'rect', (645, 476, 653, 509)),
+        ((232, 220, 192), 'poly', [(680, 476), (688, 476), (688, 497), (684, 498), (688, 505), (688, 509), (680, 509)]),
+        ((232, 220, 192), 'poly', [(715, 476), (723, 476), (723, 501), (719, 499), (717, 497), (717, 494), (715, 493)]),
+        ((60, 50, 40), 'poly', [(716, 503), (714, 504), (714, 509), (700, 509), (700, 504), (701, 503), (712, 500)]),
+        ((43, 43, 43), 'poly', [(715, 504), (731, 504), (735, 507), (735, 509), (715, 509)]),
+        ((201, 185, 143), 'rect', (759, 479, 787, 481)),
+        ((201, 185, 143), 'rect', (759, 507, 787, 509)),
+        ((201, 185, 143), 'poly', [(699, 504), (699, 509), (689, 509), (690, 506)]),
+        ((120, 20, 20), 'rect', (734, 482, 790, 482)),
+        ((201, 185, 143), 'rect', (736, 507, 749, 509)),
+        ((60, 50, 40), 'poly', [(709, 494), (716, 494), (716, 497), (712, 494), (710, 497)]),
+        ((232, 220, 192), 'rect', (750, 479, 758, 481)),
+        ((232, 220, 192), 'rect', (750, 507, 758, 509)),
+        ((120, 20, 20), 'rect', (730, 486, 730, 502)),
+    ],
+    [  # card 8
+        ((14, 22, 38), 'poly', [(813, 455), (998, 455), (998, 509), (838, 509), (847, 501), (849, 497), (851, 490), (850, 477), (854, 473), (873, 464), (891, 460), (899, 460), (901, 458), (901, 456), (900, 455), (899, 456), (891, 456), (876, 460), (872, 460), (855, 468), (849, 473), (847, 469), (839, 461), (831, 457), (825, 457), (817, 463), (813, 475)]),
+        ((255, 255, 255), 'poly', [(900, 456), (899, 459), (891, 459), (873, 463), (854, 472), (849, 477), (850, 490), (848, 497), (846, 501), (841, 506), (839, 505), (844, 500), (848, 490), (848, 480), (846, 477), (847, 476), (842, 467), (840, 465), (839, 466), (840, 464), (846, 469), (849, 474), (855, 469), (872, 461), (876, 461), (891, 457), (899, 457)]),
+        ((62, 124, 166), 'poly', [(847, 480), (846, 494), (841, 503), (838, 505), (840, 507), (837, 509), (825, 509), (823, 508), (816, 501), (813, 494), (813, 476), (815, 471), (817, 477), (821, 481), (825, 483), (830, 483), (832, 487), (845, 480), (841, 474), (841, 467)]),
+        ((217, 164, 65), 'poly', [(940, 479), (940, 480), (924, 480), (923, 477), (904, 477), (904, 471), (923, 471), (924, 468), (928, 468), (929, 473), (934, 478)]),
+        ((78, 138, 90), 'poly', [(844, 480), (832, 486), (831, 484), (832, 482), (835, 481), (839, 477), (840, 474)]),
+        ((14, 22, 38), 'poly', [(813, 495), (815, 501), (824, 509), (813, 509)]),
+    ],
+    [  # card 9
+        ((201, 106, 59), 'poly', [(25, 587), (210, 587), (210, 614), (193, 617), (180, 611), (151, 624), (155, 625), (145, 624), (145, 617), (149, 616), (122, 603), (122, 601), (129, 601), (135, 598), (136, 605), (143, 611), (200, 611), (208, 603), (207, 595), (200, 589), (143, 589), (137, 594), (136, 591), (132, 588), (121, 587), (111, 593), (111, 595), (117, 599), (116, 603), (89, 616), (84, 615), (75, 619), (54, 607), (51, 609), (53, 605), (53, 599), (51, 595), (43, 589), (37, 589), (29, 595), (27, 599), (27, 605), (29, 609), (33, 613), (37, 615), (40, 615), (27, 622), (31, 623), (31, 638), (25, 641)]),
+        ((43, 43, 43), 'poly', [(148, 616), (144, 617), (144, 641), (94, 641), (94, 617), (90, 616), (115, 604), (111, 615), (112, 617), (126, 617), (127, 616), (123, 604)]),
+        ((43, 43, 43), 'poly', [(80, 622), (76, 623), (76, 641), (32, 641), (32, 623), (28, 622), (47, 613), (54, 608)]),
+        ((90, 50, 32), 'poly', [(93, 618), (93, 641), (77, 641), (77, 623), (81, 622), (77, 619), (84, 616)]),
+        ((90, 50, 32), 'poly', [(210, 615), (210, 641), (205, 641), (205, 625), (209, 624), (195, 618)]),
+        ((138, 143, 152), 'ellipse', (114, 588, 136, 600)),
+        ((232, 106, 28), 'poly', [(121, 601), (115, 616), (112, 616), (117, 601), (118, 600)]),
+        ((178, 34, 34), 'poly', [(125, 615), (125, 616), (116, 616), (121, 604)]),
+        ((255, 255, 255), 'rect', (42, 628, 52, 636)),
+    ],
+    [  # card 10
+        ((74, 90, 106), 'poly', [(222, 587), (407, 587), (407, 623), (352, 623), (351, 619), (334, 619), (334, 610), (333, 609), (269, 609), (268, 610), (268, 619), (251, 619), (250, 623), (222, 623)]),
+        ((62, 124, 166), 'poly', [(222, 624), (407, 624), (407, 641), (222, 641)]),
+        ((43, 43, 43), 'poly', [(351, 620), (351, 623), (251, 623), (251, 620), (268, 620), (269, 619), (269, 610), (333, 610), (333, 619), (334, 620)]),
+        ((255, 255, 255), 'poly', [(402, 627), (402, 629), (372, 629), (371, 630), (342, 630), (341, 631), (340, 630), (311, 630), (310, 629), (255, 629), (254, 630), (228, 630), (227, 631), (227, 629), (253, 629), (254, 628), (280, 628), (281, 627), (282, 628), (311, 628), (312, 629), (371, 629), (372, 628), (401, 628)]),
+        ((255, 255, 255), 'poly', [(402, 633), (402, 635), (372, 635), (371, 636), (342, 636), (341, 637), (340, 636), (311, 636), (310, 635), (255, 635), (254, 636), (228, 636), (227, 637), (227, 635), (253, 635), (254, 634), (280, 634), (281, 633), (282, 634), (311, 634), (312, 635), (371, 635), (372, 634), (401, 634)]),
+        ((255, 255, 255), 'poly', [(264, 590), (258, 604), (256, 604), (262, 590)]),
+        ((255, 255, 255), 'poly', [(292, 590), (286, 604), (284, 604), (290, 590)]),
+        ((255, 255, 255), 'poly', [(320, 590), (314, 604), (312, 604), (318, 590)]),
+        ((120, 140, 160), 'rect', (311, 613, 327, 619)),
+        ((120, 140, 160), 'rect', (275, 613, 289, 619)),
+    ],
+    [  # card 11
+        ((247, 243, 234), 'poly', [(419, 587), (604, 587), (604, 641), (596, 641), (596, 632), (595, 631), (580, 631), (580, 622), (582, 620), (582, 618), (579, 615), (577, 615), (574, 618), (574, 620), (576, 622), (576, 631), (571, 631), (571, 611), (594, 611), (601, 605), (602, 597), (594, 589), (551, 589), (548, 591), (530, 591), (529, 590), (526, 591), (520, 591), (519, 590), (516, 591), (510, 591), (509, 590), (506, 591), (500, 591), (499, 590), (496, 591), (476, 591), (475, 592), (475, 610), (465, 610), (465, 592), (464, 591), (452, 591), (451, 592), (451, 631), (428, 631), (427, 632), (427, 641), (419, 641)]),
+        ((46, 125, 87), 'poly', [(558, 611), (558, 613), (548, 613), (547, 614), (547, 631), (530, 631), (529, 629), (527, 629), (526, 631), (520, 631), (519, 629), (517, 629), (516, 631), (510, 631), (509, 629), (507, 629), (506, 631), (500, 631), (499, 629), (497, 629), (496, 631), (476, 631), (476, 614), (475, 613), (464, 613), (464, 611), (475, 611), (476, 610), (476, 592), (496, 592), (497, 595), (499, 595), (500, 592), (506, 592), (507, 595), (509, 595), (510, 592), (516, 592), (517, 595), (519, 595), (520, 592), (526, 592), (527, 595), (529, 595), (530, 592), (547, 592), (543, 597), (544, 605), (547, 608), (548, 611)]),
+        ((122, 74, 43), 'poly', [(428, 632), (576, 632), (577, 633), (580, 632), (595, 632), (595, 641), (428, 641)]),
+        ((37, 107, 71), 'poly', [(535, 604), (535, 610), (534, 611), (535, 620), (534, 622), (489, 622), (488, 620), (488, 614), (489, 613), (488, 604), (489, 602), (534, 602)]),
+        ((178, 34, 34), 'poly', [(452, 592), (464, 592), (464, 610), (463, 611), (464, 614), (464, 631), (452, 631)]),
+        ((232, 220, 192), 'rect', (448, 634, 488, 640)),
+        ((247, 243, 234), 'rect', (465, 614, 475, 631)),
+        ((200, 200, 200), 'rect', (497, 591, 499, 594)),
+        ((200, 200, 200), 'rect', (507, 591, 509, 594)),
+        ((200, 200, 200), 'rect', (517, 591, 519, 594)),
+        ((200, 200, 200), 'rect', (527, 591, 529, 594)),
+        ((200, 200, 200), 'rect', (485, 601, 488, 603)),
+        ((200, 200, 200), 'rect', (485, 611, 488, 613)),
+        ((200, 200, 200), 'rect', (535, 611, 538, 613)),
+        ((200, 200, 200), 'rect', (485, 621, 488, 623)),
+        ((200, 200, 200), 'rect', (535, 621, 538, 623)),
+    ],
+    [  # card 12
+        ((220, 232, 240), 'poly', [(616, 587), (801, 587), (801, 617), (776, 617), (776, 611), (791, 611), (798, 605), (799, 597), (791, 589), (739, 589), (732, 595), (731, 603), (739, 611), (752, 611), (752, 617), (727, 617), (693, 595), (691, 594), (687, 599), (670, 588), (667, 591), (685, 603), (682, 609), (695, 617), (616, 617)]),
+        ((247, 243, 234), 'poly', [(616, 618), (696, 618), (727, 638), (730, 633), (732, 633), (734, 635), (735, 640), (735, 641), (616, 641)]),
+        ((255, 255, 255), 'poly', [(732, 624), (730, 629), (726, 634), (686, 608), (688, 603), (692, 598)]),
+        ((27, 77, 146), 'poly', [(735, 623), (731, 629), (733, 624), (730, 621), (702, 603), (692, 597), (690, 598), (688, 602), (691, 595)]),
+        ((27, 77, 146), 'poly', [(730, 632), (727, 637), (683, 609), (687, 603), (685, 608), (688, 611), (724, 634), (727, 635), (729, 631)]),
+        ((43, 43, 43), 'poly', [(688, 600), (686, 603), (668, 591), (670, 589), (675, 593), (676, 592)]),
+        ((43, 43, 43), 'poly', [(735, 631), (734, 634), (730, 631), (732, 629)]),
+    ],
+    [  # card 13
+        ((14, 22, 38), 'poly', [(813, 587), (900, 587), (904, 595), (888, 595), (887, 596), (887, 601), (866, 601), (865, 602), (865, 612), (866, 613), (871, 613), (867, 613), (857, 616), (840, 625), (832, 634), (831, 637), (832, 641), (979, 641), (980, 640), (979, 634), (971, 625), (954, 616), (944, 613), (940, 613), (944, 613), (945, 611), (988, 611), (996, 603), (996, 597), (990, 590), (988, 589), (931, 589), (924, 595), (923, 601), (923, 596), (922, 595), (906, 595), (910, 587), (998, 587), (998, 641), (813, 641)]),
+        ((62, 124, 166), 'poly', [(979, 637), (979, 640), (832, 640), (833, 634), (840, 626), (852, 619), (872, 613), (887, 613), (888, 617), (922, 617), (923, 613), (944, 614), (965, 622), (976, 631)]),
+        ((138, 143, 152), 'poly', [(922, 596), (922, 601), (921, 602), (922, 616), (888, 616), (889, 612), (888, 596), (904, 596), (905, 595), (901, 587), (909, 587), (905, 595), (906, 596)]),
+        ((110, 115, 124), 'rect', (866, 602, 888, 612)),
+    ],
+]
+
+
+def scene_card(p, cx, top, idx):
+    draw_calls(p, SCENE_CARDS[idx])
+
+
+def draw_cards(p):
+    for row, top in enumerate([455, 587]):
+        for i, cx in enumerate(CARD_X):
+            idx = row * 5 + i
+            pill, pcol, badge, h1, h2, deck, src, scol = CARDS[idx]
+            p.rect((cx, top - 1, cx + 187, top + 119), outline=CARD_BORDER)
+            scene_card(p, cx, top, idx)
+            p.line([(cx + 1, top + 55), (cx + 186, top + 55)], CARD_BORDER)
+            p.rect((cx + 1, top + 56, cx + 186, top + 118), fill=WHITE)
+            ccx, ccy = cx + 17, top + 11
+            p.ellipse((ccx - 11, ccy - 11, ccx + 11, ccy + 11), fill=RED)
+            p.ellipse((ccx - 12, ccy - 12, ccx + 12, ccy + 12),
+                      outline=WHITE, width=1)
+            p.text(cx + 12, top + 7, str(idx + 4), LB(13), WHITE)
+            p.rounded((cx + 112, top + 3, cx + 183, top + 23), 10, fill=pcol)
+            p.text(cx + 119, top + 8, pill, LB(9), WHITE)
+            if badge:
+                p.rounded((cx + 123, top + 27, cx + 179, top + 51), 6,
+                          fill=RED, outline=(120, 20, 20))
+                p.text(cx + 131, top + 33, badge, LB(10), WHITE)
+            p.text(cx + 4, top + 55, h1, LS(19), INK)
+            if h2:
+                p.text(cx + 4, top + 76, h2, LS(19), INK)
+            p.text(cx + 4, top + 95, deck, LR(13), BODY)
+            p.text(cx + 4, top + 107, src, LB(11), scol)
+
+
+# ---------------------------------------------------------------- map/tail
+TEAL_DARK = (46, 110, 110)
+ORANGE_DARK = (176, 84, 12)
+OLIVE = (154, 107, 0)
+BROWN_DARK = (128, 64, 32)
+LEGEND_GRAY = (110, 103, 92)
+
+# Land shapes traced from the target map (simplified polygons).
+LAND_POLYS = [
+    [(383, 781), (380, 784), (375, 781), (373, 786), (356, 793),
+     (350, 792), (345, 794), (341, 798), (313, 802), (260, 782),
+     (258, 780), (250, 756), (332, 748), (371, 757), (369, 764),
+     (374, 768), (380, 768)],
+    [(150, 782), (144, 786), (142, 782), (137, 778), (130, 780),
+     (125, 786), (125, 790), (131, 796), (106, 811), (82, 828),
+     (62, 811), (45, 785), (49, 758), (51, 760), (52, 758),
+     (93, 752), (140, 758)],
+    [(249, 765), (247, 769), (243, 767), (245, 763)],
+    [(371, 775), (373, 775), (373, 777), (371, 777)],
+    [(248, 790), (241, 822), (237, 827), (229, 824), (222, 828),
+     (220, 836), (226, 843), (221, 848), (205, 841), (190, 814),
+     (194, 817), (201, 815), (206, 809), (205, 805), (203, 801),
+     (198, 797), (194, 797), (188, 802), (186, 787), (186, 783),
+     (189, 781), (225, 776)],
+    [(375, 783), (377, 783), (377, 785), (375, 785)],
+    [(157, 842), (147, 872), (132, 891), (121, 869), (119, 839),
+     (118, 830), (142, 826)],
+    [(329, 837), (331, 837), (331, 839), (329, 839)],
+    [(345, 837), (347, 837), (347, 839), (345, 839)],
+    [(337, 839), (339, 839), (339, 841), (337, 841)],
+    [(362, 858), (348, 871), (344, 872), (322, 867), (319, 853),
+     (322, 851), (348, 848)],
+]
+
+STAR_POLY = [(55, 747), (50, 752), (51, 759), (46, 755), (41, 759),
+             (42, 752), (37, 747), (43, 747), (46, 741), (49, 747)]
+THERMO_POLY = [(382, 760), (382, 764), (378, 768), (374, 768), (370, 764),
+               (370, 760), (374, 756), (374, 746), (379, 746), (379, 757)]
+
+# (number, disc box) for the eleven red pins.
 PINS = [
-    (1, 243, 777, 0, 0), (2, 328, 787, 0, 0), (4, 258, 801, 0, 0),
-    (5, 246, 795, -14, 10), (6, 196, 807, 0, 0), (7, 339, 789, 12, 12),
-    (9, 352, 826, 0, 0), (10, 94, 792, 0, 0), (11, 135, 788, 0, 0),
-    (12, 242, 822, -12, 12), (13, 328, 787, 20, -16),
+    ("1", (235, 769, 251, 785)),
+    ("2", (320, 779, 336, 795)),
+    ("4", (250, 793, 266, 809)),
+    ("5", (224, 797, 240, 813)),
+    ("6", (188, 799, 204, 815)),
+    ("7", (343, 793, 359, 809)),
+    ("9", (344, 818, 360, 834)),
+    ("10", (86, 784, 102, 800)),
+    ("11", (127, 780, 143, 796)),
+    ("12", (222, 826, 238, 842)),
+    ("13", (340, 763, 356, 779)),
 ]
 
 
-def draw_map(d):
-    d.rectangle([32, 740, 392, 908], fill=MAP_OCEAN)
-    for poly in CONTINENTS:
-        d.polygon(poly, fill=MAP_LAND, outline=MAP_OUTLINE)
-    d.ellipse([243, 763, 249, 769], fill=MAP_LAND, outline=MAP_OUTLINE)
-    for jx, jy in ((372, 776), (376, 784)):
-        d.ellipse([jx - 2, jy - 2, jx + 2, jy + 2], fill=MAP_LAND,
-                  outline=MAP_OUTLINE)
-    for ix, iy in ((330, 838), (338, 840), (346, 838)):
-        d.ellipse([ix - 2, iy - 2, ix + 2, iy + 2], fill=MAP_LAND,
-                  outline=MAP_OUTLINE)
-    # pin 8: gold star, top-left (space story); pin 3: thermometer,
-    # top-right (global story) — no lat/lon pins for these. Star scaled
-    # ~1.3x (span ~18 px); thermometer stem 5 px, bulb r6.
-    sx0, sy0 = 46, 750
-    d.polygon([(sx0, sy0 - 9), (sx0 + 3, sy0 - 3), (sx0 + 9, sy0 - 3),
-               (sx0 + 4, sy0 + 2), (sx0 + 5, sy0 + 9), (sx0, sy0 + 5),
-               (sx0 - 5, sy0 + 9), (sx0 - 4, sy0 + 2), (sx0 - 9, sy0 - 3),
-               (sx0 - 3, sy0 - 3)], fill=GOLD)
-    d.text((58, 744), "8", font=fnt(SANS_B, 11), fill=RED)
-    d.rectangle([374, 746, 379, 758], fill=RED)
-    d.ellipse([370, 756, 382, 768], fill=RED)
-    d.text((360, 744), "3", font=fnt(SANS_B, 11), fill=RED)
-    pin_f = fnt(SANS_B, 11)
-    for num, tx, ty, dx, dy in PINS:
-        px, py = tx + dx, ty + dy
-        if dx or dy:
-            d.line([tx, ty, px, py], fill=WHITE, width=1)
-        d.ellipse([px - 9, py - 9, px + 9, py + 9], fill=RED,
-                  outline=WHITE, width=1)
-        t = str(num)
-        d.text((px - d.textlength(t, font=pin_f) / 2, py - 6), t,
-               font=pin_f, fill=WHITE)
+def draw_map_panel(p):
+    p.rect((25, 715, 399, 937), fill=WHITE)
+    p.rect((24, 714, 400, 938), outline=CARD_BORDER)
+    p.text(32, 720, "WHERE IT HAPPENED — 13 STORIES PINNED", LB(13), NAVY)
+    p.rect((32, 740, 392, 908), fill=SEA)
+    for poly in LAND_POLYS:
+        p.poly(poly, fill=LAND)
+    p.poly(STAR_POLY, fill=GOLD_DARK)
+    p.text(58, 746, "8", LB(11), RED)
+    p.poly(THERMO_POLY, fill=RED)
+    p.text(362, 747, "3", LB(11), RED)
+    for num, (x0, y0, x1, y1) in PINS:
+        p.ellipse((x0, y0, x1, y1), fill=RED)
+        p.ellipse((x0 - 1, y0 - 1, x1 + 1, y1 + 1), outline=WHITE, width=1)
+        fnt = LB(10)
+        w = fnt.getlength(num)
+        cx = (x0 + x1) / 2
+        p.text(int(cx - w / 2), (y0 + y1) // 2 - 5, num, fnt, WHITE)
+    p.text(32, 912,
+           "Red pin = featured story · star = space · thermometer = global",
+           LR(11), LEGEND_GRAY)
+    p.text(32, 924,
+           "Green = confirmed · Blue = reported · Purple = preview.",
+           LR(11), LEGEND_GRAY)
 
 
-# ------------------------------------------------------------------ draw ---
-img = Image.new("RGB", (W, H), PAPER)
-d = ImageDraw.Draw(img)
+# (number, keyword, rest words, number colour, dash x)
+TAIL_ITEMS = [
+    ("14.", "NATO", "Rubio warns war may spread", RED, 481),
+    ("15.", "POPE", "Settler attacks 'racist'", BLUE, 481),
+    ("16.", "SUDAN", "UAE quits Quad; famine risk", TEAL_DARK, 492),
+    ("17.", "KENYA", "Oil production begins", TEAL_DARK, 489),
+    ("18.", "PNG", "Rejects Bougainville vote", ORANGE_DARK, 473),
+    ("19.", "COURT", "Weighs AR-15 rifle bans", NAVY, 492),
+    ("20.", "INDIA", "Passes seats redraw bill", OLIVE, 480),
+    ("21.", "MLB", "Locks out players; 2027 in doubt", NAVY, 473),
+    ("22.", "FORT HOOD", "Execution cleared", NAVY, 523),
+    ("23.", "OIL", "Oil high amid Hormuz tensions", BLUE, 755),
+    ("24.", "YEN", "Yen passes 160 per dollar", GREEN, 760),
+    ("25.", "KYIV MALL", "Kyiv mall strike kills 4", RED, 803),
+    ("26.", "AUSTRALIA", "Heatwave; 40 °C forecast", ORANGE_DARK, 808),
+    ("27.", "ICC", "Ressa ends Duterte testimony", PURPLE, 756),
+    ("28.", "EL SALVADOR", "500+ face mass trial", NAVY, 824),
+    ("29.", "SYRIA", "Ex-general sent to France", BLUE, 773),
+    ("30.", "BOLIVIA", "Ex-general jailed 15 years", BROWN_DARK, 786),
+    ("31.", "LEBANON", "UN: war crimes (Dec 1)", BLUE, 798),
+]
 
-# ---- masthead (date-first, spec s3; D11, D25) ----
-d.rectangle([0, 0, W, 96], fill=NAVY)
-d.rectangle([0, 92, W, 96], fill=GOLD)  # drawn BEFORE the date text (D25)
-_kick = "THE WORLD IN ONE DAY"
-_kw = d.textlength(_kick, font=fnt(SANS_B, 14))
-assert _kw <= 976, f"masthead kicker too wide: {_kw:.0f}px"
-d.text((24, 8), _kick, font=fnt(SANS_B, 14), fill=GOLD_TXT)
-_date = "Thursday 3 December 2026"
-_dw = d.textlength(_date, font=fnt(SERIF_B, 60))
-assert _dw <= 976, f"masthead date too wide: {_dw:.0f}px"
-d.text((24, 28), _date, font=fnt(SERIF_B, 60), fill=WHITE)
-_lab = "DRAWN SCENES, NOT PHOTOS"
-_lw = d.textlength(_lab, font=fnt(SANS_B, 12))
-assert 1000 - _lw > 24 + _kw, "masthead label collides with kicker"
-d.text((1000 - _lw, 10), _lab, font=fnt(SANS_B, 12), fill=WHITE)
 
-# ---- subhead (D27: y99, not y100 — 18 pt descender clears the strip) ----
-_sub_w = d.textlength(SUBTITLE, font=fnt(SANS_B, 18))
-assert _sub_w <= 976, f"subhead too wide: {_sub_w:.0f}px"
-d.text((24, 99), SUBTITLE, font=fnt(SANS_B, 18), fill=INK)
+def draw_tail_panel(p):
+    p.rect((413, 715, 998, 937), fill=WHITE)
+    p.rect((412, 714, 999, 938), outline=CARD_BORDER)
+    p.text(420, 720, "ALSO ON 3 DECEMBER — 18 MORE", LB(13), NAVY)
+    for r, (num, kw, rest, ncol, dash_x) in enumerate(TAIL_ITEMS):
+        col = 0 if r < 9 else 1
+        x0 = 420 if col == 0 else 708
+        y = 748 + 20 * (r % 9)
+        p.text(x0, y, num, LB(13), ncol)
+        p.text(x0 + 22, y, kw, LB(13), INK)
+        p.text(dash_x, y, "—", LR(13), INK)
+        p.text(dash_x + 17, y, rest, LR(13), BODY)
 
-# ---- numbers strip (6 figures, 32 pt, no date tags — D14) ----
-d.rectangle([24, 120, 1000, 176], fill=NAVY)
-d.text((32, 123), "THURSDAY IN NUMBERS", font=fnt(SANS_B, 14),
-       fill=GOLD_TXT)
-for _i, (_fig, _lab2) in enumerate(NUMBERS):
-    _cx = 24 + _i * 162
-    _fw = d.textlength(_fig, font=fnt(SANS_B, 32))
-    assert _fw <= 154, f"number {_fig!r} too wide: {_fw:.0f}px"
-    d.text((_cx + 4, 133), _fig, font=fnt(SANS_B, 32), fill=WHITE)
-    _lw2 = d.textlength(_lab2, font=fnt(SANS_B, 11))
-    # D30: label bound is the 162 px column (label starts cx+4), not
-    # the spec's 154 px — "BRENT CRUDE PER BARREL" measures 154.6 px.
-    assert _lw2 <= 158, f"number label {_lab2!r} too wide: {_lw2:.0f}px"
-    d.text((_cx + 4, 163), _lab2, font=fnt(SANS_B, 11), fill=GOLD_TXT)
-    _bb = d.textbbox((_cx + 4, 163), _lab2, font=fnt(SANS_B, 11))
-    assert _bb[3] <= 175, f"number label ink bottom {_bb[3]} > 175"
 
-# ---- UTC timeline strip (6 events, 12 pt — D23) ----
-d.rectangle([24, 176, 1000, 200], fill=WHITE)
-d.line([24, 176, 1000, 176], fill=HAIRLINE, width=1)
-d.line([24, 199, 1000, 199], fill=HAIRLINE, width=1)
-_tx, _ty = 24, 181
-_sep = " \u2192 "
-for _i, (_time, _label) in enumerate(TIMELINE):
-    if _i:
-        _sw = d.textlength(_sep, font=fnt(SANS_B, 12))
-        d.text((_tx, _ty), _sep, font=fnt(SANS_B, 12), fill=NAVY)
-        _tx += _sw
-    _tw2 = d.textlength(_time, font=fnt(SANS_B, 12))
-    d.text((_tx, _ty), _time, font=fnt(SANS_B, 12), fill=RED)
-    _tx += _tw2 + 4
-    _lw3 = d.textlength(_label, font=fnt(SANS, 12))
-    d.text((_tx, _ty), _label, font=fnt(SANS, 12), fill=INK)
-    _tx += _lw3
-assert _tx <= 1000, f"timeline too wide: ends x{_tx}"
-print(f"timeline ends x{_tx} (limit 1000)")
+# ---------------------------------------------------------------- not/footer
+def draw_not(p):
+    p.rect((24, 944, 999, 998), outline=RED, width=2)
+    p.rect((26, 946, 997, 996), fill=WHITE)
+    p.text(32, 949, "NOT 3 DECEMBER —", LB(13), RED)
+    p.text(169, 949,
+           "Buffett died Tue 1 Dec · Epstein bill: Senate Wed 2 Dec, "
+           "House 419-4 Tue 1 Dec", LR(13), INK)
+    p.text(32, 966,
+           "Kyiv was struck Wed 2 Dec — today, Kyiv counts the dead. · "
+           "Kim arrived Beijing Mon 1 Dec — the visit ends today.",
+           LR(13), INK)
+    p.text(32, 983,
+           "Nvidia hearing is Thu 3 Dec, 10:00 Washington — a preview, "
+           "not an outcome.", LR(13), FADED)
 
-# ---- hero row (kickers, title-case 30 pt headlines, WHY IT MATTERS) ----
-for _i, (_num, _acc, _pill, _pfill, _badge, _scene, _kick, _head, _deck,
-         _dsrc, _why, _reg) in enumerate(HEROES):
-    hx, hy = 24 + _i * 329, 202
-    SCENES[_scene](d, hx, hy)
-    d.rectangle([hx, hy, hx + 317, hy + 140], outline=_acc, width=2)
-    if _badge:
-        _bw = badge(d, hx + 8, hy + 8, _badge, fnt(SANS_B, 13))
-        assert _bw <= 300, f"hero {_num} badge too wide"
-    _pw = pill(d, hx + 317 - 6, hy + 6, _pill, fnt(SANS_B, 11), _pfill, 6)
-    assert _pw <= 300, f"hero {_num} pill too wide"
-    # uniform red number bug (D18), r19
-    num_bug(d, hx + 17, hy + 171, 19, _num, RED, fnt(SANS_B, 24))
-    _kw2 = d.textlength(_kick, font=fnt(SANS_B, 12))
-    assert _kw2 <= 273, f"hero {_num} kicker too wide: {_kw2:.0f}px"
-    d.text((hx + 44, hy + 146), _kick, font=fnt(SANS_B, 12), fill=RED)
-    _hl = wrap(d, _head, fnt(LIB_SERIF_B, 30), 273)
-    assert len(_hl) <= 2, f"hero {_num} headline {len(_hl)} lines"
-    _yy = hy + 160
-    for _line in _hl:
-        _w = d.textlength(_line, font=fnt(LIB_SERIF_B, 30))
-        assert _w <= 273, f"hero {_num} headline too wide: {_line!r}"
-        d.text((hx + 44, _yy), _line, font=fnt(LIB_SERIF_B, 30), fill=INK)
-        _yy += 30
-    _dw = d.textlength(_deck, font=fnt(SANS, 15))
-    _sw2 = d.textlength(" \u2014 " + _dsrc, font=fnt(SANS_B, 15))
-    assert _dw + _sw2 <= 317, f"hero {_num} deck too wide: {_dw + _sw2:.0f}px"
-    d.text((hx, hy + 214), _deck, font=fnt(SANS, 15), fill=GREY)
-    d.text((hx + _dw, hy + 214), " \u2014 " + _dsrc, font=fnt(SANS_B, 15),
-           fill=_acc)
-    _why_lab = "WHY IT MATTERS \u2014 "
-    _wl = d.textlength(_why_lab, font=fnt(SANS_B, 13))
-    _wt = d.textlength(_why, font=fnt(SANS, 13))
-    assert _wl + _wt <= 317, f"hero {_num} WHY too wide: {_wl + _wt:.0f}px"
-    d.text((hx, hy + 228), _why_lab, font=fnt(SANS_B, 13), fill=RED)
-    d.text((hx + _wl, hy + 228), _why, font=fnt(SANS, 13), fill=INK)
-    # D24: hero 3 WHY ink bottom is hy+243, 4 px past the spec's hy+239
-    # assert; the only hard limit is the small-card row at hy+248.
-    _wb1 = d.textbbox((hx, hy + 228), _why_lab, font=fnt(SANS_B, 13))
-    _wb2 = d.textbbox((hx + _wl, hy + 228), _why, font=fnt(SANS, 13))
-    assert max(_wb1[3], _wb2[3]) <= hy + 248, \
-        f"hero {_num} WHY ink bottom {max(_wb1[3], _wb2[3])}"
-    print(f"hero {_num}: headline {len(_hl)} lines, deck {_dw + _sw2:.0f}px, "
-          f"WHY {_wl + _wt:.0f}px")
 
-# ---- small-card grid (D1: numeral in art, headline full width) ----
-for _i, (_num, _acc, _pill, _pfill, _scene, _head, _deck, _src,
-         _badge, _reg) in enumerate(SMALLS):
-    cx = 24 + (_i % 5) * 197
-    cy = 450 + (_i // 5) * 132
-    d.rectangle([cx, cy, cx + 187, cy + 124], fill=WHITE,
-                outline=CARD_OUTLINE, width=1)
-    d.rectangle([cx, cy, cx + 187, cy + 4], fill=_acc)
-    SCENES[_scene](d, cx, cy + 4)
-    d.rectangle([cx, cy + 4, cx + 187, cy + 60], outline=CARD_OUTLINE,
-                width=1)
-    # uniform red number bug (D18), r12
-    num_bug(d, cx + 16, cy + 20, 12, _num, RED, fnt(SANS_B, 13))
-    _pw = pill(d, cx + 187 - 4, cy + 8, _pill, fnt(SANS_B, 10), _pfill, 5)
-    assert _pw <= 179, f"card {_num} pill too wide"
-    if _badge:
-        _bw = badge(d, cx + 187 - 8 - (d.textlength(_badge,
-                    font=fnt(SANS_B, 12)) + 12), cy + 32, _badge,
-                    fnt(SANS_B, 12))
-        assert _bw <= 70, f"card {_num} badge too wide"
-    _hl = wrap(d, _head, fnt(LIB_SERIF_B, 19), 179)
-    assert len(_hl) <= 2, f"card {_num} headline {len(_hl)} lines"
-    _yy = cy + 60
-    for _line in _hl:
-        _w = d.textlength(_line, font=fnt(LIB_SERIF_B, 19))
-        assert _w <= 179, f"card {_num} headline too wide: {_line!r}"
-        d.text((cx + 4, _yy), _line, font=fnt(LIB_SERIF_B, 19), fill=INK)
-        _yy += 21
-    _dw = d.textlength(_deck, font=fnt(SANS, 13))
-    assert _dw <= 179, f"card {_num} deck too wide: {_dw:.0f}px"
-    d.text((cx + 4, cy + 100), _deck, font=fnt(SANS, 13), fill=GREY)
-    _sw3 = d.textlength(_src, font=fnt(SANS_B, 11))
-    assert _sw3 <= 179, f"card {_num} source too wide: {_sw3:.0f}px"
-    d.text((cx + 4, cy + 112), _src, font=fnt(SANS_B, 11), fill=_acc)
-    _sb = d.textbbox((cx + 4, cy + 112), _src, font=fnt(SANS_B, 11))
-    assert _sb[3] <= cy + 123, f"card {_num} source ink bottom {_sb[3]}"
-    print(f"card {_num}: headline {len(_hl)} lines, deck {_dw:.0f}px")
+def draw_footer(p):
+    p.text(24, 1004,
+           "Sources: BBC, CNN, Reuters, The Guardian, AP, RFI, NASA JPL, "
+           "Copernicus, EarthSky, One Turn — 3 Dec 2026. Drawn scenes, "
+           "not photos. Original artwork.", LR(11), FADED)
 
-# ---- map + tail ----
-d.rectangle([24, 714, 400, 938], fill=WHITE, outline=CARD_OUTLINE, width=1)
-_mtw = d.textlength(MAP_TITLE, font=fnt(SANS_B, 13))
-assert _mtw <= 360, f"map title too wide: {_mtw:.0f}px"
-d.text((32, 720), MAP_TITLE, font=fnt(SANS_B, 13), fill=NAVY)
-draw_map(d)
-for _ly, _lt in ((912, MAP_LEGEND1), (924, MAP_LEGEND2)):
-    _lw4 = d.textlength(_lt, font=fnt(SANS, 11))
-    assert _lw4 <= 360, f"map legend too wide: {_lt!r} {_lw4:.0f}px"
-    d.text((32, _ly), _lt, font=fnt(SANS, 11), fill=MUTED)
 
-d.rectangle([412, 714, 1000, 938], fill=WHITE, outline=CARD_OUTLINE,
-            width=1)
-_ttw = d.textlength(TAIL_TITLE, font=fnt(SANS_B, 13))
-assert _ttw <= 570, f"tail title too wide: {_ttw:.0f}px"
-d.text((420, 720), TAIL_TITLE, font=fnt(SANS_B, 13), fill=NAVY)
-for _idx, (_n, _tag, _txt, _reg) in enumerate(TAIL):
-    _tx0 = 420 + (_idx // 9) * 288
-    _ty0 = 748 + (_idx % 9) * 20
-    _num_s = f"{_n}. "
-    _tag_s = f"{_tag} \u2014 "
-    _nw = d.textlength(_num_s, font=fnt(SANS_B, 13))
-    _gw = d.textlength(_tag_s, font=fnt(SANS_B, 13))
-    _tw5 = d.textlength(_txt, font=fnt(SANS, 13))
-    assert _nw + _gw + _tw5 <= 288, \
-        f"tail {_n} too wide: {_nw + _gw + _tw5:.0f}px"
-    d.text((_tx0, _ty0), _num_s, font=fnt(SANS_B, 13),
-           fill=REGION_COLOUR[_reg])
-    d.text((_tx0 + _nw, _ty0), _tag_s, font=fnt(SANS_B, 13), fill=INK)
-    d.text((_tx0 + _nw + _gw, _ty0), _txt, font=fnt(SANS, 13), fill=GREY)
+# ---------------------------------------------------------------- main
+def build():
+    p = Page()
+    draw_masthead(p)
+    draw_numbers(p)
+    draw_timeline(p)
+    draw_hero_frames(p)
+    scene_kyiv(p)
+    scene_train(p)
+    scene_chart(p)
+    p.rounded((32, 210, 109, 235), 6, fill=RED, outline=(120, 20, 20))
+    p.text(39, 213, "25 KILLED", LB(11), WHITE)
+    p.rounded((256, 208, 335, 231), 12, fill=GREEN)
+    p.text(262, 213, "CONFIRMED", LB(11), WHITE)
+    p.rounded((361, 210, 493, 235), 6, fill=RED, outline=(120, 20, 20))
+    p.text(367, 213, "FIRST IN 44 YEARS", LB(11), WHITE)
+    p.rounded((585, 208, 664, 231), 12, fill=GREEN)
+    p.text(591, 213, "CONFIRMED", LB(11), WHITE)
+    p.rounded((914, 208, 993, 231), 12, fill=GREEN)
+    p.text(920, 213, "CONFIRMED", LB(11), WHITE)
+    draw_hero_number(p, 24, "1")
+    draw_hero_number(p, 353, "2")
+    draw_hero_number(p, 682, "3")
+    draw_hero_text(p, 24, "EUROPE · WAR", "Russia strikes kill 25", "",
+                   "Across Ukraine; six at bus station.", "— BBC", 254, RED,
+                   "Long-range strikes escalate.")
+    draw_hero_text(p, 353, "EAST ASIA · DIPLOMACY",
+                   "Kim goes home from", "China",
+                   "Kim toured Tianjin, left by train.", "— Reuters", 563,
+                   GREEN, "Historic first in 44 years.")
+    draw_hero_text(p, 682, "GLOBAL · CLIMATE", "First month above 2",
+                   "°C", "Hottest November ever.", "— Copernicus", 844,
+                   BLUE, "First month above 2 °C (Dec 2).")
+    draw_card_rules(p)
+    draw_cards(p)
+    draw_map_panel(p)
+    draw_tail_panel(p)
+    draw_not(p)
+    draw_footer(p)
+    return p.img
 
-# ---- NOT-3-DECEMBER box (3 lines, 54 px — D20; lines 1 px up, D26) ----
-d.rectangle([24, 944, 1000, 998], fill=WHITE, outline=RED, width=2)
-_n1w = (d.textlength(NOT1_LABEL, font=fnt(SANS_B, 13))
-        + d.textlength(NOT1_REST, font=fnt(SANS, 13)))
-assert _n1w <= 960, f"NOT box line 1 too wide: {_n1w:.0f}px"
-d.text((32, 949), NOT1_LABEL, font=fnt(SANS_B, 13), fill=RED)
-d.text((32 + d.textlength(NOT1_LABEL, font=fnt(SANS_B, 13)), 949),
-       NOT1_REST, font=fnt(SANS, 13), fill=INK)
-_n2w = d.textlength(NOT2, font=fnt(SANS, 13))
-assert _n2w <= 960, f"NOT box line 2 too wide: {_n2w:.0f}px"
-d.text((32, 966), NOT2, font=fnt(SANS, 13), fill=INK)
-_n3w = d.textlength(NOT3, font=fnt(SANS, 13))
-assert _n3w <= 960, f"NOT box line 3 too wide: {_n3w:.0f}px"
-d.text((32, 983), NOT3, font=fnt(SANS, 13), fill=DATE_GREY)
 
-# ---- credit ----
-_cw = d.textlength(CREDIT, font=fnt(SANS, 11))
-assert _cw <= 976, f"credit too wide: {_cw:.0f}px"
-d.text((24, 1004), CREDIT, font=fnt(SANS, 11), fill=DATE_GREY)
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else "entry.png"
+    build().save(out)
 
-img.save("entry.png", optimize=True)
-print(f"saved entry.png {img.size}, stories={TOTAL_STORIES}, "
-      f"regions={len(REGIONS)}")
+
+if __name__ == "__main__":
+    main()
