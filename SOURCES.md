@@ -10,8 +10,8 @@ checked before the image was drawn.
 
 ## How the checking was done
 
-The day page for 3 December on One Turn is the backbone of the
-entry. Every lead story in the image was also checked against a
+The backbone of the entry is the day page for 3 December on One
+Turn. Every lead story in the image was also checked against a
 second named outlet, named beside it. "The day's news" here means
 events that took place on 3 December 2026, or that were first
 reported on that day somewhere in the world.
@@ -37,10 +37,9 @@ actually happened on Wednesday 2 December in the place where
 they occurred, reaching the rest of the world only overnight or
 during 3 December in Asia. The bounty rule still lets them into
 a 3 December round-up — they were first reported on 3 December
-somewhere, or they appear on the 3 December day summary — but
-the page must not present them as though they happened locally
-on 3 December. Where the local date is known, it is pinned down
-below.
+somewhere, or they appear in the day summary — but the page must
+not present them as though they happened locally on 3 December.
+Where the local date is known, it is pinned down below.
 
 ### 30 November
 
@@ -93,8 +92,8 @@ below.
   Kyiv city and region according to the Interior Minister. A
   different strike, on the morning of Thursday 3 December, hit
   the Oasis shopping centre in Kyiv's Obolon district and killed
-  4. That is a tail item, separate from the 25, and it injured 7
-  or more.
+  4. That is a separate strike from the 25, and it injured 7
+  or more. It is the second lead story.
 - **Epstein vote.** The Senate vote happened on Wednesday
   2 December in Washington — Wednesday morning there — while
   the House had already voted
@@ -131,8 +130,8 @@ below.
   four-year term upheld on 19 November, her total is now 9 years;
   the page never shows "9 years" on its own as if it were the
   3 December ruling.
-- **Europa Clipper.** Closest approach came on Thursday
-  3 December at 20:14 UTC. A gravity-assist milestone, not a
+- **Europa Clipper.** Closest approach came that Thursday
+  at 20:14 UTC. A gravity-assist milestone, not a
   discovery.
 - **Nvidia hearing.** The hearing took place on Thursday
   3 December at 10:00
@@ -190,7 +189,7 @@ departure were Wednesday 2 December, reported Thursday 3 December
 state visit, and the first by a North Korean leader to China in
 44 years.
 
-On the page: hero headline "Kim goes home from China", deck "Kim
+On the page: card headline "Kim goes home from China", deck "Kim
 toured Tianjin, left by train", pill CONFIRMED, source line
 Reuters, with a "FIRST IN 44 YEARS" badge on the train artwork.
 
@@ -356,8 +355,8 @@ magnetic field. A navigation milestone, not a discovery — no
 new science finding was announced, and the page claims none.
 
 On the page: card headline "CLIPPER FLIES PAST EARTH", deck
-"20:14 UTC flyby past Earth", pill REPORTED, source line
-"NASA JPL · EARTHSKY".
+"20:14 UTC flyby past Earth", pill OFFICIAL (NASA JPL agency
+sourcing), source line "NASA JPL · EARTHSKY".
 
 Sources: NASA JPL, 3 Dec 2026, via EarthSky
 (https://earthsky.org/space/europa-clipper-jupiters-icy-ocean-moon/)
@@ -430,9 +429,9 @@ preview. Huang was reinstated as CEO on 23 November after
 stepping down on 12 November.
 
 On the page: card headline "HUANG: CHIPS WERE SMUGGLED", deck
-"Tells Senate some chips reached China", pill REPORTED, source
-line "ONE TURN". The timeline strip reads "10:00 EST Huang
-testifies".
+"Tells Senate some chips reached China", second line "Hearing
+Thu 3 Dec, 10:00. — One Turn", pill REPORTED, source
+line "ONE TURN".
 
 Sources: One Turn, 3 Dec 2026
 (https://oneturn.news/day/2026-12-03/); Finwire, 3 Dec 2026
@@ -470,9 +469,10 @@ Sources said the test left no debris field. The Pentagon's
 confirmation came on 2 December in Washington, while Reuters
 had first reported the test on 1 December.
 
-On the page: card headline "CHINA TESTED SPACE WEAPON", deck
-"Pentagon confirms Oct test", pill CONFIRMED, source line
-"AP · ONE TURN".
+On the page: brief 25 — "Pentagon confirms China tested one in
+late Oct.", source line "AP (Dec 2)". The story moved from a card to the
+briefs so the Kyiv mall strike could take a featured slot; no
+story was dropped.
 
 Sources: Fox News, 3 Dec 2026
 (https://foxnews.com/politics/pentagon-confirms-china-tested-weapon-orbit-warns-beijing-advances-threaten-us-security);
@@ -546,8 +546,7 @@ Russia's defence ministry claims 918 Ukrainian drones were shot
 down overnight into Thursday 3 December across more than 20
 regions and Crimea, 66 of them near Moscow. This is a Russian
 claim, attributed as such and not independently confirmed. It
-appears only in the tail and in the UTC timeline strip
-("OVERNIGHT 918 drones claimed"). In v5 it replaced the
+appears only in the tail. In v5 it replaced the
 Court/AR-15 item below.
 
 Sources: Reuters via Kamu Medya, 3 Dec 2026
@@ -631,9 +630,14 @@ CNBC and Asharq Al-Awsat; Reuters, 3 Dec 2026
 
 Second sitting, about 18:30 WIB. On the morning of Thursday
 3 December a Russian drone/missile hit the roof of the Oasis
-shopping centre in Kyiv's Obolon district, killing 4 people and
-injuring 7 or more (Mayor Klitschko). This is separate from the
-25 killed in the Wednesday 2 December wave.
+shopping centre in Kyiv's Obolon district, killing four people
+and injuring seven or more (Mayor Klitschko). This is separate
+from the 25 killed in the Wednesday 2 December wave.
+
+On the page: hero headline about the Kyiv mall strike, deck
+"Oasis centre, Obolon, Thursday morning", pill REPORTED, source
+line REUTERS. The toll is event-specific, never a day-wide
+Kyiv toll.
 
 Sources: Reuters, 3 Dec 2026
 (https://www.reuters.com/world/europe/russian-strike-kyiv-shopping-mall-kills-four-after-days-deadly-attacks-2026-12-03/).
@@ -712,10 +716,11 @@ One Turn, 3 Dec 2026 (https://oneturn.news/day/2026-12-03/).
 ## The numbers strip
 
 Every figure in the "Thursday in Numbers" strip carries a date
-tag under it in v4: 25 (Dec 2), 224 (Dec 1), +2.05 °C (Dec 2,
-preliminary), 20,000+ (Dec 2), 38+ (Dec 3), $95.53 (Dec 3, 0205
-GMT). The dates are the reporting dates established in the
-dossiers above, not the dates the underlying events happened.
+tag under it, as in v4: 38+ (Dec 3), 4 (morning, Dec 3),
++2.05 °C (Dec 2, preliminary), 224 (Dec 1), 20,000+ (Dec 2),
+$95.53 (Dec 3, 0205 GMT). The dates are the reporting dates
+established in the dossiers above, not the dates the underlying
+events happened.
 
 ## The NOT-3-DECEMBER box
 
@@ -734,8 +739,8 @@ from another day is mistaken for 3 December news:
 - The Epstein bill: the Senate voted on Wednesday 2 December
   and the House voted 419–4 on Tuesday 1 December (see the
   Epstein section below).
-- Kyiv was struck on Wednesday 2 December — today, Kyiv counts
-  the dead (see card 9 above).
+- Kyiv wave struck on Wednesday 2 December — the mall strike
+  today is separate; the wave itself is card 9.
 - Kim arrived on Tuesday 1 December — the visit ends today (his
   state visit ran 1–3 December; see lead 2 above).
 
@@ -787,6 +792,9 @@ Wording that must never be printed:
 - "9 years" on its own as the Kim Keon Hee 3 December ruling —
   9 years is the total including a separate four-year term upheld
   on 19 November.
+- India lower-house seat figures — no seat figures appear in
+  this file, so none may be printed.
+- Any region count — no region total is verifiable in this file.
 
 ## Version notes
 
@@ -804,3 +812,10 @@ Wording that must never be printed:
   strikes moved to card 9; the Russia drones claim took tail
   slot 19 from the AR-15 item, whose facts are kept above so
   nothing checked is lost.
+- In v7 Papua stays the first lead story and the Kyiv mall
+  strike becomes the second lead; the Ukraine wave and Kim's
+  return move to the cards; the space-weapon story moves to the
+  briefs; the 918-drones claim stays in the tail; the numbers
+  strip carries the Kyiv mall toll in place of the Ukraine wave
+  toll; the NOT box corrects Kim's arrival to Tuesday; India
+  stays a brief with no seat figures; no region count is printed.
