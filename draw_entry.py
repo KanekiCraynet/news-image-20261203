@@ -16,6 +16,33 @@ with zero changes. Never printed: "Kyiv 24 dead", India
 "9 years" alone for Kim Keon Hee, "Paris goal passed".
 Kim arrived Tue 1 Dec. Climate is REPORTED . PRELIMINARY (Dec 2).
 
+v7 QA fixes (this revision, layout/typography/scene only):
+- Map legend: the false "Green = confirmed . Blue = official .
+  Red = reported" line deleted (every pin is red); the true
+  legend line kept at 11pt.
+- Card 12 scene: big red cross on the tent, oversized saturated
+  teal syringe + red-capped vial, dark tent outline.
+- Card 13 sign: "TO PYONGYANG" as 9pt white bold on a dark
+  backing plate slung below the train body between the wheels
+  (the on-body plate sat under the value pill).
+- Hero 3 headline breaks after "record" so "°C" never strands
+  alone on line 2 at 24pt.
+- Hero 1 scene: three different burnt houses (varied widths,
+  heights, flame shapes; one collapsed roof).
+- Card 4 pill: explosion burst moved onto the tower so the
+  "4 HURT" pill sits top-right over plain sky.
+- Map: pins r7 -> r10 with 10pt numbers; star and thermometer
+  markers enlarged 1.5x.
+- 300px legibility: strip captions 12pt bold condensed with
+  single short date tags; hero scenes 90px funding 24pt
+  headlines and 14pt decks; card headlines 15pt bold; card
+  sources 11pt condensed bold; status pills 11pt.
+- Briefs 14/15: Dec-2 datelines restored (source-carried, as
+  in briefs 25/31). Brief 19: "not independently confirmed"
+  restored. No story cut, no fact changed.
+- Space scene: the Earth arc no longer bleeds into the
+  headline zone; senate dome clipped to the scene box.
+
 Scene code adapts the v4 renderer (cf7f8731): same motifs and
 compositions, re-laid-out for the rank-1 card sizes. Pillow only,
 no network, no randomness, no timestamps. Two runs produce
@@ -26,6 +53,7 @@ Run from the repo root:  python3 draw_entry.py  ->  output/entry.png
 """
 
 import hashlib
+import math
 import os
 
 from PIL import Image, ImageDraw, ImageFont
@@ -72,17 +100,20 @@ def width(draw, text, fnt):
 
 
 def wrap(draw, text, fnt, max_width):
-    """Greedy word wrap; every returned line fits max_width."""
-    lines, current = [], ""
-    for word in text.split():
-        trial = word if not current else current + " " + word
-        if width(draw, trial, fnt) <= max_width or not current:
-            current = trial
-        else:
+    """Greedy word wrap; every returned line fits max_width.
+    An explicit newline in text forces a line break."""
+    lines = []
+    for chunk in text.split("\n"):
+        current = ""
+        for word in chunk.split():
+            trial = word if not current else current + " " + word
+            if width(draw, trial, fnt) <= max_width or not current:
+                current = trial
+            else:
+                lines.append(current)
+                current = word
+        if current:
             lines.append(current)
-            current = word
-    if current:
-        lines.append(current)
     return lines
 
 
@@ -175,66 +206,95 @@ STATUS_COLORS = {"CONFIRMED": GREEN, "REPORTED": RED, "OFFICIAL": BLUE}
 # =====================================================================
 # SCENES — flat-vector editorial drawings, adapted from the v4
 # renderer. No photos, no gore, no bodies, no real faces.
-# Hero scenes are 326x100; card scenes are 194x44.
+# Hero scenes are 326x90; card scenes are 194x38. Every element
+# stays inside its scene box.
 # =====================================================================
 
 def scene_hero_papua(draw, x, y, w, h):
-    """Night street in Jayapura: burnt house frames, orange flames,
-    a small crowd silhouette in the distance, smoke columns
-    against a deep-blue sky."""
+    """Night street in Jayapura, 326x90: three DIFFERENT burnt
+    house frames (varied widths/heights, distinct flame shapes,
+    one collapsed roof), a small crowd silhouette in the
+    distance, smoke columns against a deep-blue sky."""
     draw.rectangle([x, y, x + w, y + h], fill=NAVY2)
-    for sx, sy in [(x + 18, y + 10), (x + 90, y + 18), (x + 170, y + 8),
-                   (x + 250, y + 14), (x + 310, y + 22)]:
+    for sx, sy in [(x + 18, y + 8), (x + 90, y + 14), (x + 170, y + 6),
+                   (x + 250, y + 10), (x + 310, y + 16)]:
         draw.ellipse([sx, sy, sx + 3, sy + 3], fill=WHITE)
     # smoke columns
     for sx, sw in [(x + 52, 16), (x + 168, 20), (x + 268, 14)]:
-        draw.rectangle([sx, y + 6, sx + sw, y + 58], fill=(52, 62, 78))
-        draw.ellipse([sx - 3, y + 2, sx + sw + 3, y + 16], fill=(52, 62, 78))
+        draw.rectangle([sx, y + 4, sx + sw, y + 48], fill=(52, 62, 78))
+        draw.ellipse([sx - 3, y + 2, sx + sw + 3, y + 14], fill=(52, 62, 78))
     # ground
-    draw.rectangle([x, y + 78, x + w, y + h], fill=(12, 18, 34))
-    # burnt house frames: charred walls, broken rooflines
-    for hx, hw in [(x + 22, 74), (x + 132, 84), (x + 244, 66)]:
-        draw.rectangle([hx, y + 52, hx + hw, y + 82], fill=(74, 48, 32))
-        draw.polygon([(hx - 6, y + 52), (hx + hw // 2, y + 36),
-                      (hx + hw + 6, y + 52)], fill=(52, 34, 24))
-        draw.rectangle([hx + 10, y + 62, hx + 26, y + 82], fill=(20, 12, 8))
-        draw.rectangle([hx + hw - 26, y + 62, hx + hw - 10, y + 82],
-                       fill=(20, 12, 8))
-        # flames at the base
-        fx = hx + hw // 2 - 14
-        draw.polygon([(fx, y + 84), (fx + 8, y + 66), (fx + 14, y + 78),
-                      (fx + 22, y + 64), (fx + 28, y + 84)], fill=ORANGE)
-        draw.polygon([(fx + 8, y + 84), (fx + 14, y + 72),
-                      (fx + 20, y + 84)], fill=(255, 220, 80))
-    # distant crowd silhouettes
-    for cx in range(x + 108, x + 128, 5):
-        draw.ellipse([cx, y + 70, cx + 3, y + 73], fill=(8, 12, 24))
-        draw.rectangle([cx, y + 73, cx + 3, y + 79], fill=(8, 12, 24))
-    for cx in range(x + 218, x + 236, 5):
-        draw.ellipse([cx, y + 70, cx + 3, y + 73], fill=(8, 12, 24))
-        draw.rectangle([cx, y + 73, cx + 3, y + 79], fill=(8, 12, 24))
+    draw.rectangle([x, y + 68, x + w, y + h], fill=(12, 18, 34))
+    # house 1: wide, low roof
+    hx, hw = x + 18, 70
+    draw.rectangle([hx, y + 44, hx + hw, y + 70], fill=(74, 48, 32))
+    draw.polygon([(hx - 6, y + 44), (hx + hw // 2, y + 28),
+                  (hx + hw + 6, y + 44)], fill=(52, 34, 24))
+    draw.rectangle([hx + 10, y + 54, hx + 24, y + 70], fill=(20, 12, 8))
+    draw.rectangle([hx + hw - 24, y + 54, hx + hw - 10, y + 70],
+                   fill=(20, 12, 8))
+    # flame A: wide, low, double-peaked
+    draw.polygon([(hx + 24, y + 70), (hx + 30, y + 52), (hx + 36, y + 62),
+                  (hx + 42, y + 50), (hx + 48, y + 60), (hx + 54, y + 70)],
+                 fill=ORANGE)
+    draw.polygon([(hx + 32, y + 70), (hx + 38, y + 58), (hx + 44, y + 70)],
+                 fill=(255, 220, 80))
+    # house 2: tall, narrow, steep roof
+    hx, hw = x + 128, 92
+    draw.rectangle([hx, y + 38, hx + hw, y + 70], fill=(74, 48, 32))
+    draw.polygon([(hx - 6, y + 38), (hx + hw // 2, y + 20),
+                  (hx + hw + 6, y + 38)], fill=(52, 34, 24))
+    draw.rectangle([hx + 12, y + 50, hx + 28, y + 70], fill=(20, 12, 8))
+    draw.rectangle([hx + hw - 28, y + 50, hx + hw - 12, y + 70],
+                   fill=(20, 12, 8))
+    # flame B: tall, thin, single spike
+    draw.polygon([(hx + 34, y + 70), (hx + 40, y + 42), (hx + 44, y + 56),
+                  (hx + 48, y + 40), (hx + 54, y + 70)], fill=ORANGE)
+    draw.polygon([(hx + 40, y + 70), (hx + 44, y + 52), (hx + 48, y + 70)],
+                 fill=(255, 220, 80))
+    # house 3: short, COLLAPSED roof (sagging middle)
+    hx, hw = x + 248, 60
+    draw.rectangle([hx, y + 48, hx + hw, y + 70], fill=(74, 48, 32))
+    draw.polygon([(hx - 6, y + 48), (hx + 18, y + 36), (hx + 28, y + 44),
+                  (hx + 40, y + 38), (hx + hw + 6, y + 48)],
+                 fill=(52, 34, 24))
+    draw.rectangle([hx + 8, y + 58, hx + 20, y + 70], fill=(20, 12, 8))
+    draw.rectangle([hx + hw - 20, y + 58, hx + hw - 8, y + 70],
+                   fill=(20, 12, 8))
+    # flame C: medium, forked, leaning right
+    draw.polygon([(hx + 14, y + 70), (hx + 20, y + 54), (hx + 24, y + 64),
+                  (hx + 30, y + 52), (hx + 36, y + 62), (hx + 42, y + 70)],
+                 fill=ORANGE)
+    draw.polygon([(hx + 22, y + 70), (hx + 28, y + 60), (hx + 34, y + 70)],
+                 fill=(255, 220, 80))
+    # distant crowd silhouettes between the houses
+    for cx in range(x + 98, x + 118, 5):
+        draw.ellipse([cx, y + 60, cx + 3, y + 63], fill=(8, 12, 24))
+        draw.rectangle([cx, y + 63, cx + 3, y + 69], fill=(8, 12, 24))
+    for cx in range(x + 226, x + 242, 5):
+        draw.ellipse([cx, y + 60, cx + 3, y + 63], fill=(8, 12, 24))
+        draw.rectangle([cx, y + 63, cx + 3, y + 69], fill=(8, 12, 24))
 
 
 def scene_hero_mall(draw, x, y, w, h):
-    """Daytime shopping centre: flat roof, a smoke trail arcing
-    down to the roof, orange fire and grey smoke from the roof,
-    shopfront awnings below, a blue-and-yellow flag detail."""
+    """Daytime shopping centre, 326x90: flat roof, a smoke trail
+    arcing down to the roof, orange fire and grey smoke from the
+    roof, shopfront awnings below, a blue-and-yellow flag detail."""
     draw.rectangle([x, y, x + w, y + h], fill=(168, 198, 224))
-    draw.ellipse([x + 268, y + 8, x + 296, y + 30], fill=(255, 240, 170))
+    draw.ellipse([x + 268, y + 6, x + 296, y + 26], fill=(255, 240, 170))
     # smoke trail arcing down from top-right to the roof
-    for i, (tx, ty, tr) in enumerate(
-            [(x + 300, y + 6, 5), (x + 288, y + 16, 7), (x + 272, y + 28, 9),
-             (x + 252, y + 40, 10), (x + 228, y + 50, 11),
-             (x + 204, y + 56, 11)]):
+    for tx, ty, tr in [(x + 300, y + 4, 5), (x + 288, y + 12, 7),
+                       (x + 272, y + 22, 9), (x + 252, y + 32, 10),
+                       (x + 228, y + 40, 11), (x + 204, y + 46, 11)]:
         draw.ellipse([tx - tr, ty - tr, tx + tr, ty + tr],
                      fill=(120, 120, 125))
     # shopping centre: long cream block, flat roof, window band
-    bx, by, bw, bh = x + 24, y + 58, w - 48, h - 58
+    bx, by, bw = x + 24, y + 50, w - 48
     draw.rectangle([bx, by, bx + bw, y + h], fill=(240, 232, 210))
     draw.rectangle([bx - 4, by - 4, bx + bw + 4, by + 2], fill=(200, 190, 165))
     for i in range(7):
         wx = bx + 12 + i * 38
-        draw.rectangle([wx, by + 8, wx + 24, by + 22], fill=(90, 140, 190))
+        draw.rectangle([wx, by + 8, wx + 24, by + 20], fill=(90, 140, 190))
     # shopfront awnings
     for i in range(4):
         ax = bx + 10 + i * 72
@@ -244,53 +304,57 @@ def scene_hero_mall(draw, x, y, w, h):
                             y + h - 2], fill=col)
         draw.rectangle([ax, y + h - 16, ax + 60, y + h - 14], fill=INK)
     # fire + smoke from the roof
-    fx, fy = x + 190, y + 58
+    fx, fy = x + 190, y + 50
     draw.polygon([(fx, fy), (fx + 10, fy - 16), (fx + 18, fy - 4),
                   (fx + 28, fy - 18), (fx + 36, fy)], fill=ORANGE)
     draw.polygon([(fx + 10, fy), (fx + 18, fy - 10), (fx + 26, fy)],
                  fill=(255, 220, 80))
-    for sx, sy, sr in [(x + 216, y + 34, 10), (x + 232, y + 24, 12),
-                       (x + 250, y + 16, 9)]:
+    for sx, sy, sr in [(x + 216, y + 30, 10), (x + 232, y + 22, 12),
+                       (x + 250, y + 14, 9)]:
         draw.ellipse([sx - sr, sy - sr, sx + sr, sy + sr],
                      fill=(110, 110, 115))
     # Ukrainian flag on a pole at the left
-    draw.rectangle([x + 10, y + 62, x + 12, y + h - 2], fill=INK)
-    draw.rectangle([x + 12, y + 62, x + 36, y + 70], fill=(0, 87, 183))
-    draw.rectangle([x + 12, y + 70, x + 36, y + 78], fill=(255, 215, 0))
+    draw.rectangle([x + 10, y + 54, x + 12, y + h - 2], fill=INK)
+    draw.rectangle([x + 12, y + 54, x + 36, y + 62], fill=(0, 87, 183))
+    draw.rectangle([x + 12, y + 62, x + 36, y + 70], fill=(255, 215, 0))
 
 
 def scene_hero_climate(draw, x, y, w, h):
-    """Dark-navy chart panel: ascending bars 1990 -> 2026 in teal
-    to red, dashed white 2 C line, big white value, gold sub-line.
-    A bar chart, not a paragraph. (v4 scene_climate, widened.)"""
+    """Dark-navy chart panel, 326x90: ascending bars 1990 -> 2026
+    in teal to red, dashed white 2 C line, big white value, gold
+    sub-line. A bar chart, not a paragraph. (v4 scene_climate,
+    re-laid-out for 90px height.)"""
     draw.rectangle([x, y, x + w, y + h], fill=NAVY)
-    draw.text((x + 12, y + 2), "+2.05 \u00b0C", font=font(SANS_B, 38),
+    # value starts at x+28 so the number disc in the corner
+    # never covers the leading "+"
+    draw.text((x + 28, y + 2), "+2.05 \u00b0C", font=font(SANS_B, 34),
               fill=WHITE)
-    draw.text((x + 12, y + 42), "15 DAYS AT OR ABOVE 2 \u00b0C \u00b7 PRELIMINARY",
+    draw.text((x + 12, y + 38), "15 DAYS AT OR ABOVE 2 \u00b0C \u00b7 PRELIMINARY",
               font=font(SANS_B, 11), fill=GOLD)
     # dashed 2 C line with its label clear of the bars
-    ly = y + 66
+    ly = y + 56
     for dx in range(x + 12, x + w - 12, 14):
         draw.line([dx, ly, dx + 8, ly], fill=WHITE, width=2)
-    draw.text((x + w - 52, y + 52), "2 \u00b0C", font=font(SANS_B, 11),
+    draw.text((x + w - 52, y + 44), "2 \u00b0C", font=font(SANS_B, 11),
               fill=WHITE)
-    # ascending bars 1990 -> 2026, baseline y+92
-    base = y + 92
+    # ascending bars 1990 -> 2026, baseline y+80
+    base = y + 80
     bw = 26
     cols = [TEAL, TEAL, (80, 170, 120), (200, 170, 60), (220, 140, 40),
             ORANGE, (220, 90, 40), RED, RED]
     for i in range(9):
-        bh = 6 + i * 3
+        bh = 5 + i * 2
         bx = x + 12 + i * (bw + 6)
         draw.rectangle([bx, base - bh, bx + bw, base], fill=cols[i])
-    draw.text((x + 12, y + 94), "1990", font=font(SANS_B, 10), fill=WHITE)
-    draw.text((x + w - 40, y + 94), "2026", font=font(SANS_B, 10),
+    draw.text((x + 12, y + 80), "1990", font=font(SANS_B, 9), fill=WHITE)
+    draw.text((x + w - 40, y + 80), "2026", font=font(SANS_B, 9),
               fill=WHITE)
 
 
 def card_scene(draw, kind, x, y, w, h):
-    """Small flat scene for a story card (194x44). Motifs from the
-    v4 card_scene, re-laid-out for this size."""
+    """Small flat scene for a story card (194x38). Motifs from the
+    v4 card_scene, re-laid-out for this size. Every element stays
+    inside the scene box."""
     if kind == "riyadh":
         draw.rectangle([x, y, x + w, y + h], fill=(30, 50, 90))
         for bx, bh in [(8, 26), (34, 34), (66, 22), (96, 30)]:
@@ -298,8 +362,10 @@ def card_scene(draw, kind, x, y, w, h):
                            fill=(200, 200, 190))
             draw.rectangle([x + bx + 4, y + h - bh + 4, x + bx + 8,
                             y + h - bh + 8], fill=(255, 220, 90))
-        draw.ellipse([x + 140, y + 2, x + 176, y + 38], fill=ORANGE)
-        draw.ellipse([x + 150, y + 12, x + 166, y + 28],
+        # explosion burst on the tower's upper floors; the
+        # top-right sky stays clear for the value pill
+        draw.ellipse([x + 92, y + 2, x + 128, y + 34], fill=ORANGE)
+        draw.ellipse([x + 102, y + 10, x + 118, y + 26],
                      fill=(255, 220, 80))
     elif kind == "gaza":
         draw.rectangle([x, y, x + w, y + h], fill=(120, 150, 180))
@@ -337,15 +403,22 @@ def card_scene(draw, kind, x, y, w, h):
         draw.rectangle([x + 166, y + 18, x + 176, y + 38], fill=(90, 60, 25))
     elif kind == "space":
         draw.rectangle([x, y, x + w, y + h], fill=(10, 16, 40))
-        draw.ellipse([x + 4, y + 22, x + 64, y + 66], fill=(40, 110, 200))
-        draw.ellipse([x + 18, y + 30, x + 44, y + 52], fill=(60, 160, 90))
+        # Earth arc rising from the bottom edge (clipped to the
+        # scene box; the v7 arc bled into the headline zone)
+        cx, cy, rx, ry = x + 32, y + 36, 30, 16
+        pts = [(cx + rx * math.cos(math.radians(a)),
+                cy + ry * math.sin(math.radians(a)))
+               for a in range(180, 361, 6)]
+        pts += [(cx + rx, y + h), (cx - rx, y + h)]
+        draw.polygon(pts, fill=(40, 110, 200))
+        draw.ellipse([x + 20, y + 28, x + 36, y + 36], fill=(60, 160, 90))
         draw.rectangle([x + 130, y + 16, x + 150, y + 26],
                        fill=(200, 200, 200))
         draw.line([x + 110, y + 21, x + 130, y + 21], fill=GOLD, width=3)
         draw.line([x + 150, y + 21, x + 170, y + 21], fill=GOLD, width=3)
         for dx, dy in [(x + 84, y + 8), (x + 100, y + 34), (x + 176, y + 8)]:
             draw.ellipse([dx, dy, dx + 2, dy + 2], fill=WHITE)
-        draw.arc([x + 96, y - 6, x + 186, y + 44], start=200, end=340,
+        draw.arc([x + 96, y, x + 186, y + 44], start=200, end=340,
                  fill=GOLD, width=2)
     elif kind == "kyiv":
         # night Kyiv cityscape, opera-house-like building (v4 scene_kyiv)
@@ -387,7 +460,7 @@ def card_scene(draw, kind, x, y, w, h):
                      fill=(200, 90, 60))
     elif kind == "senate":
         draw.rectangle([x, y, x + w, y + h], fill=(200, 195, 185))
-        draw.ellipse([x + 76, y - 6, x + 116, y + 18], fill=(240, 235, 220))
+        draw.ellipse([x + 76, y, x + 116, y + 18], fill=(240, 235, 220))
         draw.rectangle([x + 30, y + 16, x + w - 30, y + h],
                        fill=(245, 240, 225))
         for i in range(5):
@@ -397,19 +470,31 @@ def card_scene(draw, kind, x, y, w, h):
         draw.line([x + 168, y + 30, x + 168, y + 22], fill=INK, width=2)
         draw.ellipse([x + 165, y + 19, x + 171, y + 25], fill=INK)
     elif kind == "syringe":
+        # clinic tent + oversized syringe and vial, flat teal/white.
+        # Bolder than v7: big red cross on the tent, saturated
+        # teal syringe, dark tent outline — must read as medical.
         draw.rectangle([x, y, x + w, y + h], fill=(230, 240, 245))
-        draw.polygon([(x + 12, y + h), (x + 38, y + 8), (x + 64, y + h)],
-                     fill=(245, 245, 240))
-        draw.rectangle([x + 34, y + 22, x + 42, y + 30], fill=RED)
-        draw.rectangle([x + 30, y + 26, x + 46, y + 30], fill=RED)
-        draw.rectangle([x + 84, y + 16, x + 104, y + 30],
-                       fill=(180, 200, 220))
-        draw.rectangle([x + 90, y + 10, x + 98, y + 16],
-                       fill=(120, 140, 170))
-        draw.line([x + 116, y + 26, x + 168, y + 12], fill=(150, 150, 150),
-                  width=4)
-        draw.polygon([(x + 168, y + 8), (x + 182, y + 12), (x + 168, y + 16)],
-                     fill=(150, 150, 150))
+        # tent with a dark outline
+        draw.polygon([(x + 8, y + h), (x + 38, y + 6), (x + 68, y + h)],
+                     fill=(245, 245, 240), outline=(16, 90, 90), width=3)
+        # large red cross on the tent
+        draw.rectangle([x + 32, y + 14, x + 44, y + 32], fill=RED)
+        draw.rectangle([x + 26, y + 20, x + 50, y + 26], fill=RED)
+        # oversized syringe: saturated teal barrel, red plunger
+        draw.line([x + 58, y + 26, x + 76, y + 26], fill=(120, 120, 120),
+                  width=2)
+        draw.rectangle([x + 76, y + 20, x + 118, y + 32],
+                       fill=(0, 150, 140), outline=(10, 90, 90), width=2)
+        for tx in (88, 98, 108):
+            draw.line([x + tx, y + 22, x + tx, y + 30], fill=WHITE, width=1)
+        draw.rectangle([x + 118, y + 24, x + 132, y + 28], fill=RED)
+        draw.rectangle([x + 132, y + 20, x + 136, y + 32], fill=RED)
+        # vial: red cap, glass body, teal liquid
+        draw.rectangle([x + 152, y + 24, x + 166, y + 28], fill=RED)
+        draw.rectangle([x + 150, y + 28, x + 168, y + h],
+                       fill=(180, 200, 220), outline=(120, 140, 170), width=1)
+        draw.rectangle([x + 152, y + 31, x + 166, y + 36],
+                       fill=(0, 150, 140))
     elif kind == "train":
         # green train crossing a flat landscape (v4 scene_train)
         draw.rectangle([x, y, x + w, y + h], fill=(238, 164, 66))
@@ -417,21 +502,33 @@ def card_scene(draw, kind, x, y, w, h):
                      fill=(122, 82, 48))
         draw.polygon([(x + 90, y + h), (x + 150, y + 18), (x + w, y + h)],
                      fill=(96, 64, 38))
-        tx, ty, tw, th = x + 16, y + 16, w - 32, 20
+        tx, ty, tw, th = x + 16, y + 8, w - 32, 16
         draw.rectangle([tx, ty, tx + tw, ty + th], fill=(34, 120, 60))
         draw.rectangle([tx, ty, tx + tw, ty + 4], fill=(24, 90, 44))
-        for i in range(5):
-            wx = tx + 10 + i * 30
-            draw.rectangle([wx, ty + 7, wx + 18, ty + 15],
-                           fill=(255, 220, 90))
-        draw.ellipse([tx + 10, ty + th - 1, tx + 24, ty + th + 7],
+        # end windows only; the middle below the body carries the sign
+        draw.rectangle([tx + 8, ty + 5, tx + 26, ty + 13],
+                       fill=(255, 220, 90))
+        draw.rectangle([tx + tw - 26, ty + 5, tx + tw - 8, ty + 13],
+                       fill=(255, 220, 90))
+        draw.ellipse([tx + 6, ty + th, tx + 20, ty + th + 12],
                      fill=(30, 30, 30))
-        draw.ellipse([tx + tw - 24, ty + th - 1, tx + tw - 10, ty + th + 7],
+        draw.ellipse([tx + tw - 20, ty + th, tx + tw - 6, ty + th + 12],
                      fill=(30, 30, 30))
-        # sign board between the wheels, below the train body
-        draw.rectangle([x + 60, y + 36, x + 114, y + 44], fill=WHITE)
-        draw.text((x + 87, y + 37), "TO PYONGYANG",
-                  font=font(SANS_B, 6), fill=INK, anchor="ma")
+        # destination sign: dark backing plate slung below the
+        # train body between the wheels, white 9pt bold text
+        # (was 6pt on white, cramped — and hidden by the pill)
+        draw.rectangle([x + 62, y + 24, x + 154, y + 36], fill=NAVY)
+        draw.text((x + 108, y + 25), "TO PYONGYANG",
+                  font=font(SANS_B, 9), fill=WHITE, anchor="ma")
+        # small red star badge
+        sx, sy = x + 184, y + 32
+        pts = []
+        for k in range(10):
+            ang = -math.pi / 2 + k * math.pi / 5
+            r = 5 if k % 2 == 0 else 2
+            pts.append((sx + r * math.cos(ang),
+                        sy + r * math.sin(ang)))
+        draw.polygon(pts, fill=RED)
 
 
 HERO_SCENES = {"papua": scene_hero_papua, "mall": scene_hero_mall,
@@ -448,14 +545,15 @@ MASTHEAD_DECK = ("31 stories \u2014 Papua toll rises to 38, Kyiv mall hit, "
                  "November breaks 2 \u00b0C")
 MASTHEAD_RIGHT = "31 SOURCED STORIES \u00b7 13 DRAWN SCENES \u00b7 18 IN BRIEF"
 
-# (value, caption line 1, caption line 2)
+# (value, caption line 1, caption line 2) — caption line 2 is a
+# single short date tag so the 12pt caption stays one line.
 NUMBERS = [
-    ("38+", "KILLED IN PAPUA", "(DEC 3, MINISTRY TOLL)"),
-    ("4", "KILLED AT KYIV MALL", "(DEC 3, MORNING)"),
-    ("+2.05 \u00b0C", "NOVEMBER OVER 2 \u00b0C", "(DEC 2, PRELIMINARY ERA5)"),
-    ("224", "FEARED DEAD AT SEA", "(DEC 1, LOCAL OFFICIAL)"),
-    ("20,000+", "GAZA TENTS FLOODED", "(DEC 2, MEDIA OFFICE)"),
-    ("$95.53", "BRENT CRUDE PER BARREL", "(DEC 3, 0205 GMT)"),
+    ("38+", "KILLED IN PAPUA", "(DEC 3)"),
+    ("4", "KILLED AT KYIV MALL", "(DEC 3)"),
+    ("+2.05 \u00b0C", "NOVEMBER OVER 2 \u00b0C", "(DEC 2)"),
+    ("224", "FEARED DEAD AT SEA", "(DEC 1)"),
+    ("20,000+", "GAZA TENTS FLOODED", "(DEC 2)"),
+    ("$95.53", "BRENT CRUDE PER BARREL", "(DEC 3)"),
 ]
 
 HEROES = [
@@ -475,7 +573,7 @@ HEROES = [
          source="REUTERS", status="REPORTED"),
     dict(num=3, scene="climate", pill="+2.05 \u00b0C",
          kicker="GLOBAL \u00b7 CLIMATE",
-         headline="First month on record above 2 \u00b0C",
+         headline="First month on record\nabove 2 \u00b0C",
          deck=["November 2026, preliminary ERA5.",
                "Reported Dec 2. \u2014 Copernicus"],
          why="Preliminary data; one month is not the Paris goal.",
@@ -530,19 +628,21 @@ CARDS = [
 ]
 
 # (number, kicker, body, source) — rendered "N KICKER — body — source",
-# tightened for fit; facts unchanged from the spec.
+# tightened for fit; facts unchanged from the spec. Briefs 14/15
+# carry their Dec-2 dateline in the source (as briefs 25/31 do);
+# brief 19 restores "not independently confirmed".
 BRIEFS = [
     (14, "NATO", "Rubio: war may spread; Poland: intercept over Ukraine.",
-     "Reuters"),
+     "Reuters (Dec 2)"),
     (15, "POPE", "Church attacks \u2018racist\u2019; six outposts dismantled, 13 held.",
-     "Al Jazeera"),
+     "Al Jazeera (Dec 2)"),
     (16, "SUDAN", "UAE quits the Quad; UN: famine warnings \u2018flashing red\u2019.",
      "One Turn"),
     (17, "KENYA", "Oil flows; Turkana\u2013Mombasa, target 20,000 a day.",
      "Africanews / AFP"),
     (18, "PNG", "Bougainville vote lost 81\u201325; PM: 15-year self-rule.",
      "Guardian"),
-    (19, "RUSSIA CLAIM", "Moscow: 918 drones downed, 66 near Moscow.",
+    (19, "RUSSIA CLAIM", "918 drones downed, 66 near Moscow; not independently confirmed.",
      "Reuters"),
     (20, "INDIA", "Seats-redraw bill, women\u2019s reservation pass; opposition warns.",
      "NPR"),
@@ -622,39 +722,41 @@ def section_masthead(draw, y):
 
 
 def section_numbers(draw, y):
-    """Navy band, 84px: 'THURSDAY IN NUMBERS' label at the left,
-    then six centred columns: 26pt value, 10pt caption, 10pt date."""
-    height = 84
+    """Navy band, 78px: 'THURSDAY IN NUMBERS' label at the left,
+    then six centred columns: 26pt value, 12pt bold condensed
+    caption, 12pt bold condensed date tag."""
+    height = 78
     draw.rectangle([0, y, W, y + height], fill=NAVY)
     draw.text((12, y + 24), "THURSDAY", font=font(SANS_B, 12), fill=GOLD)
     draw.text((12, y + 40), "IN NUMBERS", font=font(SANS_B, 12), fill=GOLD)
+    cap_fnt = font(SANS_CB, 12)
     x0, col_w = 112, 150
     for i, (value, cap1, cap2) in enumerate(NUMBERS):
         cx = x0 + i * col_w + col_w // 2
         one_line(draw, value, font(SANS_B, 26), col_w - 4,
                  f"numbers value {value!r}")
-        one_line(draw, cap1, font(SANS_B, 10), col_w - 4,
+        one_line(draw, cap1, cap_fnt, col_w - 4,
                  f"numbers caption {cap1!r}")
-        one_line(draw, cap2, font(SANS_B, 10), col_w - 4,
+        one_line(draw, cap2, cap_fnt, col_w - 4,
                  f"numbers caption {cap2!r}")
         draw.text((cx, y + 4), value, font=font(SANS_B, 26), fill=WHITE,
                   anchor="ma")
-        draw.text((cx, y + 38), cap1, font=font(SANS_B, 10), fill=GOLD,
+        draw.text((cx, y + 38), cap1, font=cap_fnt, fill=GOLD,
                   anchor="ma")
-        draw.text((cx, y + 52), cap2, font=font(SANS_B, 10), fill=GOLD,
+        draw.text((cx, y + 54), cap2, font=cap_fnt, fill=GOLD,
                   anchor="ma")
     return y + height
 
 
 def section_heroes(draw, y):
-    """Three hero cards, 326px wide, gap 11, left 12. Scene 100px,
-    kicker, serif headline (max 2 lines), 2-line deck, WHY IT
-    MATTERS label + why text (max 2 lines), source + status pill.
-    Section height is the tallest hero."""
+    """Three hero cards, 326px wide, gap 11, left 12. Scene 90px,
+    kicker, serif headline 24pt (max 2 lines), 2-line deck 14pt,
+    WHY IT MATTERS label + why text (max 2 lines), source +
+    status pill. Section height is the tallest hero."""
     col_w, gap, left = 326, 11, 12
-    scene_h = 106
-    head_fnt = font(SERIF, 22)
-    deck_fnt = font(SANS_R, 13)
+    scene_h = 90
+    head_fnt = font(SERIF, 24)
+    deck_fnt = font(SANS_R, 14)
     why_fnt = font(SANS_R, 12)
     label_fnt = font(SANS_B, 11)
     kicker_fnt = font(SANS_B, 12)
@@ -672,11 +774,11 @@ def section_heroes(draw, y):
         yy += 16
         head = wrapped(draw, hero["headline"], head_fnt, col_w, 2,
                        "hero headline")
-        yy = stack(draw, x, yy, head, head_fnt, INK, 27)
+        yy = stack(draw, x, yy, head, head_fnt, INK, 28)
         yy += 4
         for line in hero["deck"]:
             one_line(draw, line, deck_fnt, col_w, "hero deck")
-        yy = stack(draw, x, yy, hero["deck"], deck_fnt, INK, 16)
+        yy = stack(draw, x, yy, hero["deck"], deck_fnt, INK, 17)
         yy += 4
         draw.text((x, yy), "WHY IT MATTERS:", font=label_fnt, fill=RED)
         yy += 14
@@ -700,18 +802,19 @@ def section_heroes(draw, y):
 
 def section_cards(draw, y):
     """Two rows of five cards, 196px wide, gap 5, left 12, row
-    height 159, row gap 4. Scene 44px with number disc and red
-    value pill; headline 14pt max 2 lines; deck 10pt 2 lines;
-    WHY 10pt max 2 lines with a bold red prefix; source +
-    status pill pinned at the bottom."""
+    height 159, row gap 4. Scene 38px with number disc and red
+    value pill; headline 15pt bold max 2 lines; deck 10pt 2 lines;
+    WHY 10pt max 2 lines with a bold red prefix; source 11pt
+    condensed bold on its own line; status pill 11pt pinned at
+    the bottom."""
     card_w, gap, left = 196, 5, 12
     inner = card_w - 12
     row_h, row_gap = 159, 4
-    head_fnt = font(SANS_B, 14)
+    head_fnt = font(SANS_B, 15)
     deck_fnt = font(SANS_R, 10)
     why_fnt = font(SANS_R, 10)
     why_b_fnt = font(SANS_B, 10)
-    src_fnt = font(SANS_CB, 9)
+    src_fnt = font(SANS_CB, 11)
     max_head = 0
     for row in range(2):
         for col in range(5):
@@ -721,37 +824,35 @@ def section_cards(draw, y):
             t = y + row * (row_h + row_gap)
             draw.rectangle([x, t, x + card_w, t + row_h], fill=WHITE,
                            outline=(200, 190, 170), width=1)
-            card_scene(draw, kind, x + 1, t + 1, card_w - 2, 44)
+            card_scene(draw, kind, x + 1, t + 1, card_w - 2, 38)
             disc(draw, x + 13, t + 13, str(num), r=9, size=9)
             pill(draw, 0, t + 6, value, RED, size=10,
                  right=x + card_w - 6)
             head_lines = wrapped(draw, head, head_fnt, inner, 2,
                                  f"card headline {head!r}")
             max_head = max(max_head, len(head_lines))
-            stack(draw, x + 6, t + 48, head_lines, head_fnt, INK, 17)
+            stack(draw, x + 6, t + 42, head_lines, head_fnt, INK, 17)
             for line in deck:
                 one_line(draw, line, deck_fnt, inner, "card deck")
-            stack(draw, x + 6, t + 84, deck, deck_fnt, INK, 13)
+            stack(draw, x + 6, t + 76, deck, deck_fnt, INK, 12)
             why_lines = rich_wrap(
                 draw, [("WHY: ", why_b_fnt, RED), (why, why_fnt, INK)],
                 inner, 2, f"card why {num}")
-            draw_rich(draw, x + 6, t + 112, why_lines, 12)
-            pill_w = width(draw, status, font(SANS_B, 9)) + 12
+            draw_rich(draw, x + 6, t + 100, why_lines, 11)
             src_w = width(draw, src, src_fnt)
-            assert src_w + 6 + pill_w <= inner, (
-                f"card {num} source+status too wide: "
-                f"{src_w}+{pill_w} > {inner}")
-            draw.text((x + 6, t + 140), src, font=src_fnt, fill=GREY)
-            pill(draw, 0, t + 138, status, STATUS_COLORS[status], size=9,
+            assert src_w <= inner, (
+                f"card {num} source too wide: {src_w} > {inner}")
+            draw.text((x + 6, t + 123), src, font=src_fnt, fill=GREY)
+            pill(draw, 0, t + 139, status, STATUS_COLORS[status], size=11,
                  right=x + card_w - 6)
     USAGE["card_headline_lines"] = max_head
     return y + 2 * row_h + row_gap
 
 
 def section_bottom(draw, y):
-    """Bottom band: world map with numbered pins 1-13 on the left,
-    18 briefs in three columns of six on the right."""
-    height = 184
+    """Bottom band, 197px: world map with numbered pins 1-13 on
+    the left, 18 briefs in three columns of six on the right."""
+    height = 197
     head_fnt = font(SANS_B, 12)
     one_line(draw, "WHERE IT HAPPENED \u2014 13 STORIES PINNED", head_fnt,
              380, "map header")
@@ -772,43 +873,37 @@ def section_bottom(draw, y):
                            (310, 82, 22, 8), (322, 108, 18, 9)]:
         draw.ellipse([mx + ex - rx, my + ey - ry, mx + ex + rx,
                       my + ey + ry], fill=BEIGE)
-    pin_fnt = font(SANS_B, 8)
+    pin_fnt = font(SANS_B, 10)
     for num, px, py in MAP_PINS:
-        draw.ellipse([mx + px - 7, my + py - 7, mx + px + 7, my + py + 7],
-                     fill=RED, outline=WHITE, width=1)
+        draw.ellipse([mx + px - 10, my + py - 10, mx + px + 10,
+                      my + py + 10], fill=RED, outline=WHITE, width=1)
         draw.text((mx + px, my + py), str(num), font=pin_fnt, fill=WHITE,
                   anchor="mm")
-    # star marker 8: Clipper, Atlantic flyby
-    import math
+    # star marker 8: Clipper, Atlantic flyby (1.5x)
     sx, sy = MAP_STAR
     pts = []
     for k in range(10):
         ang = -math.pi / 2 + k * math.pi / 5
-        r = 8 if k % 2 == 0 else 3.5
+        r = 12 if k % 2 == 0 else 5
         pts.append((mx + sx + r * math.cos(ang),
                     my + sy + r * math.sin(ang)))
     draw.polygon(pts, fill=GOLD, outline=WHITE)
-    draw.text((mx + sx + 11, my + sy), "8", font=font(SANS_B, 9),
+    draw.text((mx + sx + 16, my + sy), "8", font=font(SANS_B, 10),
               fill=NAVY, anchor="lm")
-    # thermometer marker 3: climate, global
+    # thermometer marker 3: climate, global (1.5x)
     tx, ty = MAP_THERMO
-    draw.rectangle([mx + tx - 2, my + ty - 12, mx + tx + 2, my + ty - 2],
+    draw.rectangle([mx + tx - 3, my + ty - 18, mx + tx + 3, my + ty - 3],
                    fill=RED)
-    draw.ellipse([mx + tx - 5, my + ty - 6, mx + tx + 5, my + ty + 4],
+    draw.ellipse([mx + tx - 8, my + ty - 9, mx + tx + 8, my + ty + 6],
                  fill=RED, outline=WHITE, width=1)
-    draw.text((mx + tx + 9, my + ty - 4), "3", font=font(SANS_B, 9),
+    draw.text((mx + tx + 13, my + ty - 6), "3", font=font(SANS_B, 10),
               fill=RED, anchor="lm")
-    leg_fnt = font(SANS_R, 10)
+    leg_fnt = font(SANS_R, 11)
     one_line(draw, "Red pin = featured story \u00b7 star = space \u00b7 "
                    "thermometer = global", leg_fnt, 360, "map legend 1")
-    one_line(draw, "Green = confirmed \u00b7 Blue = official \u00b7 "
-                   "Red = reported", leg_fnt, 360, "map legend 2")
     draw.text((12, my + mh + 4),
               "Red pin = featured story \u00b7 star = space \u00b7 "
               "thermometer = global", font=leg_fnt, fill=INK)
-    draw.text((12, my + mh + 17),
-              "Green = confirmed \u00b7 Blue = official \u00b7 Red = reported",
-              font=leg_fnt, fill=INK)
     # --- briefs, three columns of six
     brief_fnt = font(SANS_R, 10)
     brief_b_fnt = font(SANS_B, 10)
@@ -823,17 +918,17 @@ def section_bottom(draw, y):
                  (body + " \u2014 ", brief_fnt, INK),
                  (src, brief_fnt, GREY)],
                 200, 3, f"brief {num}")
-            yy = draw_rich(draw, bx, yy, lines, 12)
+            yy = draw_rich(draw, bx, yy, lines, 11)
             yy += 2
         col_h.append(yy - (y + 18))
     USAGE["brief_col_heights"] = col_h
-    assert max(col_h) <= 162, f"briefs too tall: {col_h}"
+    assert max(col_h) <= 177, f"briefs too tall: {col_h}"
     return y + height
 
 
 def section_not(draw, y):
-    """Red 2px border box, 38px. Text 12pt red bold, max 2 lines."""
-    height = 38
+    """Red 2px border box, 36px. Text 12pt red bold, max 2 lines."""
+    height = 36
     lines = wrapped(draw, NOT_TEXT, font(SANS_B, 12), 980, 2, "NOT box")
     USAGE["not_lines"] = len(lines)
     draw.rectangle([12, y, 1012, y + height], outline=RED, width=2)
@@ -859,15 +954,15 @@ def main():
     y = 0
     y = section_masthead(draw, y)          # 96
     y += 2
-    y = section_numbers(draw, y)           # 84
+    y = section_numbers(draw, y)           # 78
     y += 2
     y = section_heroes(draw, y)            # tallest hero
-    y += 4
+    y += 3
     y = section_cards(draw, y)             # 322
-    y += 4
-    y = section_bottom(draw, y)            # 184
+    y += 3
+    y = section_bottom(draw, y)            # 197
     y += 2
-    y = section_not(draw, y)               # 38
+    y = section_not(draw, y)               # 36
     y += 2
     y = section_footer(draw, y)            # 22
     assert y <= H, f"layout overflow: footer ends at y={y}, page is {H}"
