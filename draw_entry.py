@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Render entry.png for 'The World in One Day - 3 December 2026' (v6).
+"""Render entry.png for 'The World in One Day - 3 December 2026' (v6.1).
+
+v6.1: footer bold dark ink; tail items 22pt -> 24pt and card
+datelines 20pt -> 22pt, both in Noto Sans Condensed Bold (Liberation
+Bold overflows their fixed slots at those sizes — see the SANS_CB
+note); the +16px the tail needs is found by tightening hero
+leading (36/32 -> 34/30), hero padding, the NOT box (64 -> 62),
+the numbers band (114 -> 112), and the two 1px section gaps.
+No wording changed anywhere.
 
 Fresh renderer written from the prose v6 layout spec. Text only:
 no scenes, no photos, no pills, no kickers, no number discs. Every
@@ -43,6 +51,12 @@ BORDER = (216, 208, 190)
 # ---- fonts ----
 SERIF_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 SANS_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+# Condensed bold, used ONLY for the tail items (24pt) and card
+# datelines (22pt): in Liberation Bold those sizes overflow their
+# fixed slots (widest tail line 544px vs 500px column; widest
+# dateline 199px vs 183px card inner width), while Noto Condensed
+# Bold fits (467px / 161px) with wording and layout unchanged.
+SANS_CB = "/usr/share/fonts/truetype/noto/NotoSans-CondensedBold.ttf"
 SANS_R = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
 
@@ -183,8 +197,8 @@ USAGE = {}
 
 # =====================================================================
 # SECTIONS — each takes the current y, draws, and returns the y
-# below it. Gaps between sections are 0–1px: the specified section
-# heights already sum to 1022 of the 1024 available.
+# below it. No gaps between sections: the section heights sum to
+# exactly 1024 (68 + 112 + 134 + 318 + 300 + 62 + 30).
 # =====================================================================
 
 def section_masthead(draw, y):
@@ -197,9 +211,10 @@ def section_masthead(draw, y):
 
 
 def section_numbers(draw, y):
-    """Navy band, 114px. Six centred columns: 34pt value, then two
-    26pt gold label lines (place, date). No header."""
-    height = 114
+    """Navy band, 112px. Six centred columns: 34pt value, then two
+    26pt gold label lines (place, date). No header.
+    (v6.1: 114 -> 112 to fund the tail bump; date glyphs end ~107px.)"""
+    height = 112
     draw.rectangle([0, y, W, y + height], fill=NAVY)
     col_w = W / 6
     for i, (value, place, date) in enumerate(NUMBERS):
@@ -221,8 +236,9 @@ def section_numbers(draw, y):
 
 def section_heroes(draw, y):
     """Three text-only columns, 326px wide, gap 11, left 12.
-    Headline 30pt serif, max 2 lines, leading 36; deck 26pt bold,
-    max 2 lines, leading 32. Row height is the tallest column."""
+    Headline 30pt serif, max 2 lines, leading 34; deck 26pt bold,
+    max 2 lines, leading 30. Row height is the tallest column.
+    (v6.1: leading tightened from 36/32 to fund the tail bump.)"""
     col_w, gap, left = 326, 11, 12
     head_fnt = font(SERIF, 30)
     deck_fnt = font(SANS_B, 26)
@@ -234,28 +250,30 @@ def section_heroes(draw, y):
         wrapped_heroes.append((head, deck_lines))
         max_lines_used = max(max_lines_used, len(head) + len(deck_lines))
     # Tallest column: 2 headline lines + 4px gap + 2 deck lines.
-    row_h = 2 * 36 + 4 + 2 * 32
-    top = y + 2
+    row_h = 2 * 34 + 4 + 2 * 30
+    top = y + 1
     for i, (head, deck_lines) in enumerate(wrapped_heroes):
         x = left + i * (col_w + gap)
-        yy = stack(draw, x, top, head, head_fnt, INK, 36)
-        stack(draw, x, yy + 4, deck_lines, deck_fnt, INK, 32)
+        yy = stack(draw, x, top, head, head_fnt, INK, 34)
+        stack(draw, x, yy + 4, deck_lines, deck_fnt, INK, 30)
     USAGE["hero_lines"] = max_lines_used
-    return y + 2 + row_h + 2
+    return y + 1 + row_h + 1
 
 
 def section_cards(draw, y):
     """Two rows of five cards, 195px wide, gap 6, left 12, row
     height 158, row gap 2. White bg, 1px border, 6px status top
     bar. Status word 24pt, headline 24pt max 3 lines leading 30,
-    dateline 20pt one line, pinned near the card bottom so rows
-    align whatever the headline length."""
+    dateline 22pt condensed bold one line, pinned near the card
+    bottom so rows align whatever the headline length.
+    (v6.1: dateline 20pt -> 22pt; condensed bold so the widest
+    dateline fits the 183px inner width.)"""
     card_w, gap, left = 195, 6, 12
     inner = card_w - 12
     row_h, row_gap = 158, 2
     status_fnt = font(SANS_B, 24)
     head_fnt = font(SANS_B, 24)
-    date_fnt = font(SANS_B, 20)
+    date_fnt = font(SANS_CB, 22)
     max_head_lines = 0
     for row in range(2):
         for col in range(5):
@@ -282,25 +300,28 @@ def section_cards(draw, y):
 
 def section_tail(draw, y):
     """Header 26pt one line, then 18 items in two columns of nine,
-    22pt one line each, leading 28. Column x: 12 and 512, width 500."""
-    height = 284
+    24pt condensed bold one line each, leading 30. Column x: 12 and
+    512, width 500. (v6.1: items 22pt -> 24pt; condensed bold so the
+    widest line fits 500px; leading 28 -> 30.)"""
+    height = 300
     one_line(draw, TAIL_HEADER, font(SANS_B, 26), 1000, "tail header")
     draw.text((12, y), TAIL_HEADER, font=font(SANS_B, 26), fill=INK)
-    item_fnt = font(SANS_B, 22)
+    item_fnt = font(SANS_CB, 24)
     for col_i in range(2):
         x = 12 if col_i == 0 else 512
-        yy = y + 32
+        yy = y + 30
         for number, text in TAIL_ITEMS[col_i * 9:(col_i + 1) * 9]:
             line = f"{number} {text}"
             one_line(draw, line, item_fnt, 500, f"tail item {number}")
             draw.text((x, yy), line, font=item_fnt, fill=INK)
-            yy += 28
+            yy += 30
     return y + height
 
 
 def section_not(draw, y):
-    """Red 2px border box, 64px. Text 24pt red, max 2 lines, 980 wide."""
-    height = 64
+    """Red 2px border box, 62px. Text 24pt red, max 2 lines, 980 wide.
+    (v6.1: 64 -> 62 to fund the tail bump; text ends ~60px in.)"""
+    height = 62
     lines = wrapped(draw, NOT_TEXT, font(SANS_B, 24), 980, 2, "NOT box")
     USAGE["not_lines"] = len(lines)
     draw.rectangle([12, y, 1012, y + height], outline=RED, width=2)
@@ -309,11 +330,11 @@ def section_not(draw, y):
 
 
 def section_footer(draw, y):
-    """30px. One centred line, 24pt regular, grey."""
+    """30px. One centred line, 24pt bold, dark ink."""
     height = 30
-    one_line(draw, FOOTER_TEXT, font(SANS_R, 24), W, "footer")
+    one_line(draw, FOOTER_TEXT, font(SANS_B, 24), W, "footer")
     draw.text((W // 2, y + height // 2), FOOTER_TEXT,
-              font=font(SANS_R, 24), fill=GREY, anchor="mm")
+              font=font(SANS_B, 24), fill=INK, anchor="mm")
     return y + height
 
 
@@ -322,13 +343,11 @@ def main():
     draw = ImageDraw.Draw(image)
     y = 0
     y = section_masthead(draw, y)          # 68
-    y = section_numbers(draw, y)           # 114, gap 0 (both navy)
-    y += 1
-    y = section_heroes(draw, y)            # 144
+    y = section_numbers(draw, y)           # 112
+    y = section_heroes(draw, y)            # 134
     y = section_cards(draw, y)             # 318
-    y += 1
-    y = section_tail(draw, y)              # 284
-    y = section_not(draw, y)               # 64
+    y = section_tail(draw, y)              # 300
+    y = section_not(draw, y)               # 62
     y = section_footer(draw, y)            # 30
     assert y <= H, f"layout overflow: footer ends at y={y}, page is {H}"
     assert len(HEROES) + len(CARDS) + len(TAIL_ITEMS) == 31, \
