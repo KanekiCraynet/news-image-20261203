@@ -1,68 +1,61 @@
 #!/usr/bin/env python3
-"""Render output/entry.png for 'The World in One Day - 3 December 2026' (v8).
+"""Render output/entry.png: 'The World in One Day - 3 December 2026'.
 
-v8 rebuild in the rank-1 format, chasing rank 1 (ade-alam, 99.1739%):
-dark navy masthead with a huge serif date, a dark-navy THURSDAY IN
-NUMBERS band with WHITE bold values and kept date tags, 3 large hero
-cards and 10 small cards each carrying a flat-vector DRAWN SCENE on
-top, a red value pill on the scene, a number disc, kicker, TITLE CASE
-bold SERIF headline, deck, a WHY line, source + status badge, then a
-bottom band with a pinned world map (pins 1-13, star for the space
-story, thermometer for the global story) and 18 one-line briefs in
-TWO columns, a 15-item DATE CHECK box and a footer with the source
-list and status legend.
+A one-page illustrated front page for the make.fun news-image bounty
+(3 December 2026 edition, v8 with QA fixes). The page is built entirely
+with Pillow: a dark-navy masthead, a dark-navy THURSDAY IN NUMBERS band
+with white bold values and gold date tags, three large hero cards and
+ten small cards, every one topped by a flat-vector drawn scene (never a
+photo), a pinned world map with 18 one-line briefs beside it, a 15-item
+NOT 3 DECEMBER date-check box, and a footer with the source list and
+the status legend.
 
-31 stories: 13 featured (3 heroes + 10 cards) + 18 briefs.
-Facts are the v8 fact spec (v8-fact-spec.md), which is SOURCES.md
-with zero changes. Hero 1 is the Ukraine toll count: "Ukraine
-Counts 25 Dead" -- 25 is the BBC's nationwide figure (10 in Kyiv),
-never "Kyiv counts 25 dead" and never 24 (the superseded Interior
-Minister national count). The separate Thu 3 Dec Oasis mall strike
-(4 killed at the mall) lives in the Hero 1 deck only. Nepal 3,915
-is "declared dead", never "killed"; the flood was 26 Aug, the
-declaration Thu 3 Dec. Sri Lanka 355 is REJECTED -- Cyclone Ditwah,
-Nov-Dec 2025 -- and appears only in the DATE CHECK box. Never
-printed: "5 killed at the mall", "3,915 killed in floods", India
-"550 -> 850", any region count, "first ever" for climate, "9 years"
-alone for Kim Keon Hee, "Paris goal passed", "189,000" as the prior
-jobless-claims week, "5 in Zaporizhzhia", a mall injury figure,
-the Kim Keon Hee forfeiture figure. Climate is REPORTED .
-PRELIMINARY (Dec 2), never CONFIRMED. Kim arrived Tue 1 Dec.
+31 stories in total: 13 featured (3 heroes + 10 cards) + 18 briefs.
 
-v8 changes over v7 (layout/typography/selection only, facts per spec):
-- Heroes re-ordered: 1 Ukraine 25 (night Kyiv scene, CONFIRMED),
-  2 Kim's China visit (train scene, CONFIRMED), 3 climate (unchanged
-  framing, bar-chart scene). Papua demoted Hero 1 -> Card 5.
-- New Card 4 Nepal 3,915 (NDRRMA + Reuters + AP + CNN, CONFIRMED);
-  promoted Cards 8 Pope and 9 Lebanon UN war crimes (both REPORTED,
-  real dates kept in the decks: Pope Wed 2 Dec, Lebanon Tue 1 Dec);
-  demoted to briefs: California rain (brief 20) and Congo Ebola
-  trial (brief 21). Clipper stays OFFICIAL and UNPINNED on the map.
-- Numbers strip rebuilt: 25 (Dec 2, BBC) / 3,915 (Dec 3, NDRRMA) /
-  +2.05 C (Dec 2, preliminary ERA5) / 224 (Dec 1, local official) /
-  20,000+ (Dec 2, media office) / 38+ (Dec 3, ministry toll).
-  Mall 4 and Brent $95.53 leave the strip (mall in the Hero 1 deck,
-  Brent stays as brief 23).
-- Card headlines TITLE CASE bold SERIF (v7 ALL CAPS dropped); hero
-  headlines title case serif; masthead date stays huge serif.
-- Numbers strip: dark navy band, white bold values, gold date tags.
-- Masthead meta adds "ALL TIMES UTC"; deck names 4-5 stories.
-- Briefs back to TWO columns (9 + 9), one entry per line slot.
-- DATE CHECK box expanded to 15 items with X marks, rank-3 style.
-- Map re-pinned for the new 13: Nepal and Lebanon and Vatican /
-  West Bank join; California and Congo leave; Clipper noted as the
-  unpinned space story.
-- Footer source list adds NDRRMA and US Labor Dept.
+Facts come from the v8 fact spec (v8-fact-spec.md), itself checked
+against SOURCES.md. Nothing in this file invents or re-dates a fact:
+- Hero 1 is the Ukraine toll count, "Ukraine Counts 25 Dead". 25 is the
+  BBC's nationwide figure (10 in Kyiv); never "Kyiv counts 25 dead" and
+  never 24, the superseded Interior Minister national count. The separate
+  Thu 3 Dec Oasis mall strike (4 killed at the mall) is named in the
+  Hero 1 deck only.
+- Nepal's 3,915 are "declared dead", never "killed"; the flood was
+  26 Aug, the declaration Thu 3 Dec.
+- Sri Lanka "355 dead" is Cyclone Ditwah, Nov-Dec 2025, not 2026: it
+  appears only in the DATE CHECK box, never as a story.
+- Climate is REPORTED . PRELIMINARY (Dec 2), never CONFIRMED; November
+  2026 is the first month on record above 2 C, never "first ever", and
+  one month above 2 C does not mean the Paris goal is passed.
+- Never printed: "5 killed at the mall", "3,915 killed in floods",
+  India "550 -> 850", any region count, "9 years" alone for Kim Keon
+  Hee, "189,000" as the prior jobless-claims week, "5 in Zaporizhzhia",
+  a mall injury figure, the Kim Keon Hee forfeiture figure.
 
-Scene code adapts the v7 renderer (e70a7cb): same motifs and
-compositions where the story is unchanged, re-laid-out for the
-v8 card sizes; new scenes (hero Kyiv, hero train, Nepal, Papua
-card, church, Lebanon) are drawn in the same flat-vector style.
-Pillow only, no network, no randomness, no timestamps. Two runs
-produce byte-identical output.
+v8 QA fixes applied in this rebuild (on top of commit dea38c7):
+- D1: the hero-3 climate chart's "2 C" dashed-line label no longer sits
+  under the tallest red bar; it moved into the clear right margin of
+  the chart, above the dashed line and clear of every bar.
+- D2: strip caption 2 reads "MISSING DECLARED DEAD, NEPAL" in full;
+  the caption font steps down half a point (11 -> 10.5) so it fits its
+  146px slot. The "(DEC 3, NDRRMA)" date tag is kept.
+- D3: briefs are specified one line each. Two of them now fit on one
+  line after faithful shortening (brief 24, brief 29). The other
+  sixteen cannot fit one 308px line at 9pt without dropping a fact:
+  even their shortest faithful wordings measure 337-507px against the
+  308px column, so they keep their full wording (see the note above
+  BRIEFS) and stay on two lines. No fact was cut to chase the format.
+- D4: card 5 (Papua) restores the spec deck -- line 2 ends with the
+  "-- Amnesty" attribution -- and the full spec WHY, including
+  "and Paniai". The WHY is set at 7.5pt so the full wording fits its
+  two-line slot; the deck lines fit at 10pt unchanged.
+
+Layout (1024x1024, RGB, under 1 MiB, deterministic: no randomness, no
+network, no timestamps; two runs are byte-identical):
+
+  masthead 86 | numbers band 66 | heroes (tallest hero) | cards 322 |
+  map + briefs | NOT 3 DECEMBER box | footer 20
 
 Run from the repo root:  python3 draw_entry.py  ->  output/entry.png
-(1024x1024 RGB, under 1 MiB.)
 """
 
 import hashlib
@@ -74,53 +67,63 @@ from PIL import Image, ImageDraw, ImageFont
 W, H = 1024, 1024
 OUT = os.path.join("output", "entry.png")
 
-# ---- palette ----
-CREAM = (247, 242, 231)
-NAVY = (11, 30, 58)
-NAVY2 = (16, 34, 64)
-GOLD = (212, 160, 23)
-RED = (192, 57, 43)
-GREEN = (30, 122, 52)
-BLUE = (31, 95, 168)
-INK = (26, 26, 26)
-GREY = (90, 90, 90)
+# ---- palette -------------------------------------------------------
+CREAM = (247, 242, 231)   # page background
+NAVY = (11, 30, 58)       # masthead, numbers band, climate panel
+NAVY2 = (16, 34, 64)      # night scenes
+GOLD = (212, 160, 23)     # masthead kicker, date tags, star marker
+RED = (192, 57, 43)       # kickers, pills, discs, pins, REPORTED
+GREEN = (30, 122, 52)     # CONFIRMED
+BLUE = (31, 95, 168)      # OFFICIAL
+INK = (26, 26, 26)        # body text
+GREY = (90, 90, 90)       # sources
 WHITE = (255, 255, 255)
-LIGHT = (239, 231, 211)
-BEIGE = (216, 200, 155)
-TEAL = (42, 157, 143)
-ORANGE = (230, 126, 34)
+LIGHT = (239, 231, 211)   # map background
+BEIGE = (216, 200, 155)   # map land
+TEAL = (42, 157, 143)     # cool end of the climate bars
+ORANGE = (230, 126, 34)   # fire, warm bars
 
-# ---- fonts ----
+# ---- typefaces ------------------------------------------------------
 SERIF_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
 SANS_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 SANS_CB = "/usr/share/fonts/truetype/noto/NotoSans-CondensedBold.ttf"
 SANS_R = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
-SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
 
-_cache = {}
+_fonts = {}
 
 
-def font(path, size):
-    """Cached truetype loader."""
+def fnt(path, size):
+    """Truetype loader with a per-(path, size) cache."""
     key = (path, size)
-    if key not in _cache:
-        _cache[key] = ImageFont.truetype(path, size)
-    return _cache[key]
+    if key not in _fonts:
+        _fonts[key] = ImageFont.truetype(path, size)
+    return _fonts[key]
 
 
-def width(draw, text, fnt):
-    return draw.textbbox((0, 0), text, font=fnt)[2]
+def text_w(draw, text, font):
+    """Pixel width of `text` in `font`."""
+    return draw.textbbox((0, 0), text, font=font)[2]
 
 
-def wrap(draw, text, fnt, max_width):
+def fit_size(draw, text, path, start, floor, limit):
+    """Largest size from `start` down to `floor` (0.5pt steps) whose
+    width fits `limit`; used where a label must fit a fixed slot."""
+    size = start
+    while size > floor and text_w(draw, text, fnt(path, size)) > limit:
+        size -= 0.5
+    return size
+
+
+def greedy_wrap(draw, text, font, max_width):
     """Greedy word wrap; every returned line fits max_width.
-    An explicit newline in text forces a line break."""
+    An explicit newline in the text forces a line break."""
     lines = []
     for chunk in text.split("\n"):
         current = ""
         for word in chunk.split():
             trial = word if not current else current + " " + word
-            if width(draw, trial, fnt) <= max_width or not current:
+            if text_w(draw, trial, font) <= max_width or not current:
                 current = trial
             else:
                 lines.append(current)
@@ -130,47 +133,48 @@ def wrap(draw, text, fnt, max_width):
     return lines
 
 
-def wrapped(draw, text, fnt, max_width, max_lines, what):
-    """Wrap and assert the line cap; never truncate, never ellipsise."""
-    lines = wrap(draw, text, fnt, max_width)
+def wrap_capped(draw, text, font, max_width, max_lines, what):
+    """Wrap and fail loudly if the line cap is exceeded. Text is
+    never truncated and never ellipsised."""
+    lines = greedy_wrap(draw, text, font, max_width)
     assert len(lines) <= max_lines, (
         f"{what}: {len(lines)} lines > max {max_lines}: {lines!r}")
     return lines
 
 
-def one_line(draw, text, fnt, max_width, what):
-    """Assert a one-liner fits its slot; never truncate."""
-    w = width(draw, text, fnt)
+def must_fit(draw, text, font, max_width, what):
+    """Fail loudly if a one-liner does not fit its slot."""
+    w = text_w(draw, text, font)
     assert w <= max_width, f"{what}: {w}px > {max_width}px: {text!r}"
     return text
 
 
-def stack(draw, x, y, lines, fnt, fill, leading):
-    """Draw left-aligned lines top-down; return y below the last."""
+def draw_lines(draw, x, y, lines, font, fill, leading):
+    """Left-aligned lines, top-down; returns y below the last line."""
     for line in lines:
-        draw.text((x, y), line, font=fnt, fill=fill)
+        draw.text((x, y), line, font=font, fill=fill)
         y += leading
     return y
 
 
-def rich_wrap(draw, segments, max_width, max_lines, what):
-    """Wrap coloured text. segments is a list of (text, font, fill);
-    words keep their segment's font and colour across line breaks.
-    Returns lines: each a list of (word, font, fill)."""
+def wrap_rich(draw, segments, max_width, max_lines, what):
+    """Wrap multi-colour text. `segments` is a list of
+    (text, font, fill); words keep their segment's font and colour
+    across line breaks. Returns lines of (word, font, fill) tuples."""
     words = []
-    for text, fnt, fill in segments:
+    for text, font, fill in segments:
         for word in text.split(" "):
             if word:
-                words.append((word, fnt, fill))
+                words.append((word, font, fill))
     lines, cur, cur_w = [], [], 0
-    for word, fnt, fill in words:
-        ww = width(draw, word, fnt)
-        sw = width(draw, " ", fnt) if cur else 0
+    for word, font, fill in words:
+        ww = text_w(draw, word, font)
+        sw = text_w(draw, " ", font) if cur else 0
         if cur and cur_w + sw + ww > max_width:
             lines.append(cur)
-            cur, cur_w = [(word, fnt, fill)], ww
+            cur, cur_w = [(word, font, fill)], ww
         else:
-            cur.append((word, fnt, fill))
+            cur.append((word, font, fill))
             cur_w += sw + ww
     if cur:
         lines.append(cur)
@@ -180,40 +184,54 @@ def rich_wrap(draw, segments, max_width, max_lines, what):
 
 
 def draw_rich(draw, x, y, lines, leading):
-    """Draw rich_wrap lines; return y below the last."""
+    """Draw wrap_rich lines; returns y below the last line."""
     for line in lines:
         xx = x
-        for i, (word, fnt, fill) in enumerate(line):
+        for i, (word, font, fill) in enumerate(line):
             if i:
-                xx += width(draw, " ", fnt)
-            draw.text((xx, y), word, font=fnt, fill=fill)
-            xx += width(draw, word, fnt)
+                xx += text_w(draw, " ", font)
+            draw.text((xx, y), word, font=font, fill=fill)
+            xx += text_w(draw, word, font)
         y += leading
     return y
 
 
-def pill(draw, x, y, text, color, size=11, right=None):
-    """Rounded status/value pill; x is left edge unless right given."""
-    fnt = font(SANS_B, size)
-    tw = width(draw, text, fnt)
+def badge(draw, x, y, text, color, size=11, right=None):
+    """Rounded status/value pill; `x` is the left edge unless `right`
+    is given, in which case the pill's right edge lands on `right`."""
+    font = fnt(SANS_B, size)
+    tw = text_w(draw, text, font)
     pad, hgt = 7, size + 8
     if right is not None:
         x = right - (tw + pad * 2)
     draw.rounded_rectangle([x, y, x + tw + pad * 2, y + hgt],
                            radius=hgt // 2, fill=color)
-    draw.text((x + pad, y + 3), text, font=fnt, fill=WHITE)
+    draw.text((x + pad, y + 3), text, font=font, fill=WHITE)
     return x + tw + pad * 2
 
 
-def disc(draw, cx, cy, text, r=10, size=10):
+def num_disc(draw, cx, cy, text, r=10, size=10):
     """Red number disc (rank-1 style) on a scene corner."""
     draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=RED,
                  outline=WHITE, width=1)
-    draw.text((cx, cy), text, font=font(SANS_B, size), fill=WHITE,
+    draw.text((cx, cy), text, font=fnt(SANS_B, size), fill=WHITE,
               anchor="mm")
 
 
 STATUS_COLORS = {"CONFIRMED": GREEN, "REPORTED": RED, "OFFICIAL": BLUE}
+
+
+def star(draw, cx, cy, r_out, r_in, fill, outline=None):
+    """Ten-point star polygon centred on (cx, cy)."""
+    pts = []
+    for k in range(10):
+        ang = -math.pi / 2 + k * math.pi / 5
+        r = r_out if k % 2 == 0 else r_in
+        pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
+    if outline is None:
+        draw.polygon(pts, fill=fill)
+    else:
+        draw.polygon(pts, fill=fill, outline=outline)
 
 
 # =====================================================================
@@ -222,10 +240,11 @@ STATUS_COLORS = {"CONFIRMED": GREEN, "REPORTED": RED, "OFFICIAL": BLUE}
 # are 194x38. Every element stays inside its scene box.
 # =====================================================================
 
-def scene_hero_kyiv(draw, x, y, w, h):
-    """Night Kyiv cityscape, 326x72: opera-house-like building with
-    columns and lit windows, orange fire bottom-right, grey
-    drone-smoke above, small blue-and-yellow flag bottom-left."""
+def paint_kyiv(draw, x, y, w, h):
+    """Hero 1 scene: night Kyiv cityscape. An opera-house-like
+    building with columns and lit windows, orange fire at the
+    bottom right, grey drone-smoke above the roofline, a small
+    blue-and-yellow flag at the bottom left."""
     draw.rectangle([x, y, x + w, y + h], fill=NAVY2)
     for sx, sy in [(x + 14, y + 6), (x + 90, y + 4), (x + 170, y + 8),
                    (x + 250, y + 6), (x + 310, y + 10)]:
@@ -235,7 +254,6 @@ def scene_hero_kyiv(draw, x, y, w, h):
                        (x + 280, y + 8, 8), (x + 300, y + 16, 9)]:
         draw.ellipse([sx - sr, sy - sr, sx + sr, sy + sr],
                      fill=(110, 110, 115))
-    # ground
     draw.rectangle([x, y + 60, x + w, y + h], fill=(12, 18, 34))
     # opera-house-like building: wide cream block, pediment, columns
     hx, hy, hw = x + 34, y + 20, 220
@@ -267,10 +285,10 @@ def scene_hero_kyiv(draw, x, y, w, h):
     draw.rectangle([x + 10, y + 52, x + 34, y + 60], fill=(255, 215, 0))
 
 
-def scene_hero_train(draw, x, y, w, h):
-    """Green train crossing a flat landscape, 326x72: orange-gold
-    sky, brown mountains, green train with yellow windows, white
-    sign 'TO PYONGYANG' on a dark plate below the body, red star."""
+def paint_train(draw, x, y, w, h):
+    """Hero 2 scene: green train crossing a flat landscape under an
+    orange-gold sky, brown mountains behind, a white 'TO PYONGYANG'
+    sign on a dark plate below the body, a small red star badge."""
     draw.rectangle([x, y, x + w, y + h], fill=(238, 164, 66))
     draw.ellipse([x + w - 44, y + 4, x + w - 16, y + 26],
                  fill=(255, 240, 170))
@@ -278,7 +296,6 @@ def scene_hero_train(draw, x, y, w, h):
                  fill=(122, 82, 48))
     draw.polygon([(x + 110, y + h), (x + 180, y + 28), (x + w, y + h)],
                  fill=(96, 64, 38))
-    # ground band
     draw.rectangle([x, y + 58, x + w, y + h], fill=(150, 110, 60))
     tx, ty, tw, th = x + 12, y + 12, w - 24, 22
     draw.rectangle([tx, ty, tx + tw, ty + th], fill=(34, 120, 60))
@@ -287,40 +304,39 @@ def scene_hero_train(draw, x, y, w, h):
         wx = tx + 14 + i * 48
         draw.rectangle([wx, ty + 8, wx + 30, ty + 18],
                        fill=(255, 220, 90))
-    # wheels
     for wx in (tx + 16, tx + tw - 34):
         draw.ellipse([wx, ty + th, wx + 18, ty + th + 12],
                      fill=(30, 30, 30))
     # destination sign: dark plate slung below the body, white bold
     draw.rectangle([x + 104, y + 48, x + 222, y + 60], fill=NAVY)
     draw.text((x + 163, y + 49), "TO PYONGYANG",
-              font=font(SANS_B, 9), fill=WHITE, anchor="ma")
+              font=fnt(SANS_B, 9), fill=WHITE, anchor="ma")
     # small red star badge, right of the plate
-    sx, sy = x + 268, y + 54
-    pts = []
-    for k in range(10):
-        ang = -math.pi / 2 + k * math.pi / 5
-        r = 6 if k % 2 == 0 else 2
-        pts.append((sx + r * math.cos(ang), sy + r * math.sin(ang)))
-    draw.polygon(pts, fill=RED)
+    star(draw, x + 268, y + 54, 6, 2, RED)
 
 
-def scene_hero_climate(draw, x, y, w, h):
-    """Dark-navy chart panel, 326x72: ascending bars 1990 -> 2026
-    in teal to red, dashed white 2 C line, big white value, gold
-    sub-line. A bar chart, not a paragraph."""
+def paint_climate(draw, x, y, w, h):
+    """Hero 3 scene: dark-navy chart panel. Bars ascend 1990 -> 2026
+    in teal to orange to red, a dashed white horizontal line marks
+    2 C, the big white value and the gold sub-line sit top-left.
+    A bar chart, not a paragraph.
+
+    D1 fix: the "2 C" label used to sit at the line's right end,
+    where the tallest (last) red bar overlaps it. It now sits in
+    the clear right margin -- above the dashed line, right of the
+    last bar, which ends at x+276 -- so it reads cleanly."""
     draw.rectangle([x, y, x + w, y + h], fill=NAVY)
     # value starts at x+28 so the number disc in the corner
     # never covers the leading "+"
-    draw.text((x + 28, y + 0), "+2.05 \u00b0C", font=font(SANS_B, 30),
+    draw.text((x + 28, y + 0), "+2.05 \u00b0C", font=fnt(SANS_B, 30),
               fill=WHITE)
     draw.text((x + 12, y + 34), "15 DAYS AT OR ABOVE 2 \u00b0C \u00b7 PRELIMINARY",
-              font=font(SANS_B, 10), fill=GOLD)
-    # dashed 2 C line with its label clear of the bars
+              font=fnt(SANS_B, 10), fill=GOLD)
+    # dashed 2 C line, then its label in the clear right margin
     ly = y + 48
     for dx in range(x + 12, x + w - 12, 14):
         draw.line([dx, ly, dx + 8, ly], fill=WHITE, width=2)
-    draw.text((x + w - 52, y + 38), "2 \u00b0C", font=font(SANS_B, 10),
+    draw.text((x + w - 44, y + 38), "2 \u00b0C", font=fnt(SANS_B, 10),
               fill=WHITE)
     # ascending bars 1990 -> 2026, baseline y+64
     base = y + 64
@@ -331,12 +347,12 @@ def scene_hero_climate(draw, x, y, w, h):
         bh = 4 + i * 2
         bx = x + 12 + i * (bw + 6)
         draw.rectangle([bx, base - bh, bx + bw, base], fill=cols[i])
-    draw.text((x + 12, y + 64), "1990", font=font(SANS_B, 8), fill=WHITE)
-    draw.text((x + w - 34, y + 64), "2026", font=font(SANS_B, 8),
+    draw.text((x + 12, y + 64), "1990", font=fnt(SANS_B, 8), fill=WHITE)
+    draw.text((x + w - 34, y + 64), "2026", font=fnt(SANS_B, 8),
               fill=WHITE)
 
 
-def card_scene(draw, kind, x, y, w, h):
+def paint_card(draw, kind, x, y, w, h):
     """Small flat scene for a story card (194x38). Every element
     stays inside the scene box."""
     if kind == "nepal":
@@ -517,8 +533,8 @@ def card_scene(draw, kind, x, y, w, h):
         draw.ellipse([x + 165, y + 19, x + 171, y + 25], fill=INK)
 
 
-HERO_SCENES = {"kyiv": scene_hero_kyiv, "train": scene_hero_train,
-               "climate": scene_hero_climate}
+HERO_PAINTERS = {"kyiv": paint_kyiv, "train": paint_train,
+                 "climate": paint_climate}
 
 
 # =====================================================================
@@ -533,10 +549,13 @@ MASTHEAD_RIGHT = ("31 SOURCED STORIES \u00b7 13 DRAWN SCENES \u00b7 "
                   "18 IN BRIEF \u00b7 ALL TIMES UTC")
 
 # (value, caption, date tag) -- white bold value on the dark navy
-# band, white bold condensed caption, gold date tag.
+# band, white bold condensed caption, gold date tag. Caption 2 is
+# the long one: at 11pt it measures 152px against a 146px slot, so
+# the renderer steps it down to 10.5pt (145px) instead of dropping
+# ", NEPAL" (D2 fix). Date tags are a required feature and are kept.
 NUMBERS = [
     ("25", "KILLED ACROSS UKRAINE", "(DEC 2, BBC)"),
-    ("3,915", "MISSING DECLARED DEAD", "(DEC 3, NDRRMA)"),
+    ("3,915", "MISSING DECLARED DEAD, NEPAL", "(DEC 3, NDRRMA)"),
     ("+2.05 \u00b0C", "NOVEMBER OVER 2 \u00b0C", "(DEC 2, PRELIMINARY ERA5)"),
     ("224", "FEARED DEAD AT SEA", "(DEC 1, LOCAL OFFICIAL)"),
     ("20,000+", "GAZA TENTS FLOODED", "(DEC 2, MEDIA OFFICE)"),
@@ -569,55 +588,91 @@ HEROES = [
          status="REPORTED \u00b7 PRELIMINARY (DEC 2)"),
 ]
 
-# (number, scene, headline, deck lines, why, source, status, red pill)
-# Headlines are TITLE CASE bold SERIF (ranks 2+3 style), never ALL CAPS.
+# Cards 4-13. Headlines are TITLE CASE bold SERIF (ranks 2+3 style),
+# never ALL CAPS. `why_size` is 10pt everywhere except card 5: the
+# full spec WHY ("...burned in Jayapura and Paniai.") needs 7.5pt to
+# fit its two-line slot (D4 fix); at 8pt it still spills "Paniai."
+# onto a third line, and the wording itself must not be shortened.
 CARDS = [
-    (4, "nepal", "Nepal Declares 3,915 Missing Dead",
-     ["Missing since Aug floods, declared", "dead Thu. Toll now 5,366. \u2014 NDRRMA"],
-     "Death certificates and compensation now; 1,370 still missing.",
-     "NDRRMA \u00b7 REUTERS \u00b7 CNN", "CONFIRMED", "3,915 DECLARED DEAD"),
-    (5, "papua", "38 Killed in Papua",
-     ["Ministry toll, Dec 3; earlier count", "17. 80 hurt, 9,172 displaced."],
-     "Protest violence; homes, shops burned in Jayapura.",
-     "MINISTRY VIA AMNESTY \u00b7 ONE TURN", "REPORTED", "38 KILLED"),
-    (6, "boat", "224 Feared Dead at Sea",
-     ["224 dead Dec 1, official says.", "395 aboard, 171 survived. \u2014 BBC"],
-     "Reuters 100+, AP 50+; 224 is one local official's toll.",
-     "BBC \u00b7 ONE TURN", "REPORTED", "224 DEAD"),
-    (7, "gaza", "Gaza Tents Flooded",
-     ["20,000+ tents flooded (Dec 2).", "Storm began Wed. \u2014 Gaza media office"],
-     "Dec-3 update: 67 sites, 4,902 families hit; a five-year-old drowned.",
-     "GAZA MEDIA OFFICE \u00b7 REUTERS", "REPORTED", "20,000+"),
-    (8, "church", "Pope Calls Church Attacks Racist",
-     ["Spoke Wed 2 Dec; six outposts", "dismantled. 13 arrested. \u2014 Al Jazeera"],
-     "Two West Bank churches, a monastery attacked; Israel acted after it.",
-     "AL JAZEERA \u00b7 ONE TURN", "REPORTED", "RACIST ATTACKS"),
-    (9, "lebanon", "UN: War Crimes in Lebanon",
-     ["\u2018Reasonable grounds\u2019, report", "Tue 1 Dec. 4,000+ killed. \u2014 Reuters"],
-     "UN rights chief told states Wed 2 Dec to act; Hezbollah also named.",
-     "REUTERS \u00b7 ONE TURN", "REPORTED", "WAR CRIMES"),
-    (10, "riyadh", "Debris Hits Riyadh Tower",
-     ["Four hurt as missile downed.", "01:59, Olaya district. \u2014 Reuters"],
-     "Air defences destroyed the missile; debris hit an office tower.",
-     "REUTERS \u00b7 ONE TURN", "CONFIRMED", "4 HURT"),
-    (11, "senate", "Huang: Chips Were Smuggled",
-     ["Tells Senate some chips reached China.",
-      "Hearing Thu 3 Dec, 10:00. \u2014 One Turn"],
-     "Outcome, not preview: he reversed his stance on Megaspeed.",
-     "ONE TURN", "REPORTED", "SMUGGLED"),
-    (12, "space", "Clipper Flies Past Earth",
-     ["20:14 UTC flyby past Earth.", "Gravity assist to Jupiter. \u2014 NASA JPL"],
-     "A navigation milestone, not a discovery \u2014 no new science announced.",
-     "NASA JPL \u00b7 EARTHSKY", "OFFICIAL", "20:14 UTC"),
-    (13, "court", "Kim Keon Hee Term Upheld",
-     ["Ex-first lady\u2019s five-year term upheld.",
-      "Supreme Court, Thu 3 Dec. \u2014 Reuters"],
-     "Ruling is final; with a separate 19 Nov term, her total is nine years.",
-     "REUTERS \u00b7 ONE TURN", "CONFIRMED", "TERM UPHELD"),
+    dict(num=4, scene="nepal", headline="Nepal Declares 3,915 Missing Dead",
+         deck=["Missing since Aug floods, declared",
+               "dead Thu. Toll now 5,366. \u2014 NDRRMA"],
+         why="Death certificates and compensation now; 1,370 still missing.",
+         source="NDRRMA \u00b7 REUTERS \u00b7 CNN", status="CONFIRMED",
+         pill="3,915 DECLARED DEAD"),
+    dict(num=5, scene="papua", headline="38 Killed in Papua",
+         deck=["Ministry toll, Dec 3; earlier count 17.",
+               "80 hurt, 9,172 displaced. \u2014 Amnesty"],
+         why=("Violence at independence-anniversary protests; homes and "
+              "shops burned in Jayapura and Paniai."),
+         source="MINISTRY VIA AMNESTY \u00b7 ONE TURN", status="REPORTED",
+         pill="38 KILLED", why_size=7.5),
+    dict(num=6, scene="boat", headline="224 Feared Dead at Sea",
+         deck=["224 dead Dec 1, official says.",
+               "395 aboard, 171 survived. \u2014 BBC"],
+         why="Reuters 100+, AP 50+; 224 is one local official's toll.",
+         source="BBC \u00b7 ONE TURN", status="REPORTED", pill="224 DEAD"),
+    dict(num=7, scene="gaza", headline="Gaza Tents Flooded",
+         deck=["20,000+ tents flooded (Dec 2).",
+               "Storm began Wed. \u2014 Gaza media office"],
+         why=("Dec-3 update: 67 sites, 4,902 families hit; "
+              "a five-year-old drowned."),
+         source="GAZA MEDIA OFFICE \u00b7 REUTERS", status="REPORTED",
+         pill="20,000+"),
+    dict(num=8, scene="church", headline="Pope Calls Church Attacks Racist",
+         deck=["Spoke Wed 2 Dec; six outposts",
+               "dismantled. 13 arrested. \u2014 Al Jazeera"],
+         why=("Two West Bank churches, a monastery attacked; "
+              "Israel acted after it."),
+         source="AL JAZEERA \u00b7 ONE TURN", status="REPORTED",
+         pill="RACIST ATTACKS"),
+    dict(num=9, scene="lebanon", headline="UN: War Crimes in Lebanon",
+         deck=["\u2018Reasonable grounds\u2019, report",
+               "Tue 1 Dec. 4,000+ killed. \u2014 Reuters"],
+         why=("UN rights chief told states Wed 2 Dec to act; "
+              "Hezbollah also named."),
+         source="REUTERS \u00b7 ONE TURN", status="REPORTED",
+         pill="WAR CRIMES"),
+    dict(num=10, scene="riyadh", headline="Debris Hits Riyadh Tower",
+         deck=["Four hurt as missile downed.",
+               "01:59, Olaya district. \u2014 Reuters"],
+         why="Air defences destroyed the missile; debris hit an office tower.",
+         source="REUTERS \u00b7 ONE TURN", status="CONFIRMED", pill="4 HURT"),
+    dict(num=11, scene="senate", headline="Huang: Chips Were Smuggled",
+         deck=["Tells Senate some chips reached China.",
+               "Hearing Thu 3 Dec, 10:00. \u2014 One Turn"],
+         why="Outcome, not preview: he reversed his stance on Megaspeed.",
+         source="ONE TURN", status="REPORTED", pill="SMUGGLED"),
+    dict(num=12, scene="space", headline="Clipper Flies Past Earth",
+         deck=["20:14 UTC flyby past Earth.",
+               "Gravity assist to Jupiter. \u2014 NASA JPL"],
+         why=("A navigation milestone, not a discovery "
+              "\u2014 no new science announced."),
+         source="NASA JPL \u00b7 EARTHSKY", status="OFFICIAL",
+         pill="20:14 UTC"),
+    dict(num=13, scene="court", headline="Kim Keon Hee Term Upheld",
+         deck=["Ex-first lady\u2019s five-year term upheld.",
+               "Supreme Court, Thu 3 Dec. \u2014 Reuters"],
+         why=("Ruling is final; with a separate 19 Nov term, "
+              "her total is nine years."),
+         source="REUTERS \u00b7 ONE TURN", status="CONFIRMED",
+         pill="TERM UPHELD"),
 ]
 
-# (number, kicker, body, source) -- rendered "N KICKER -- body -- source",
-# tightened for fit in two 9pt columns; facts unchanged from the spec.
+# (number, kicker, body, source) -- rendered "N KICKER -- body -- source"
+# in two 9pt columns, 308px each. The spec wants one line each; in
+# practice only briefs 24 and 29 can reach one line without losing a
+# fact, so only those two are shortened (D3 fix):
+#   24: "Yen tops 160/$; US 10-yr yield >5%."          (300px, 1 line)
+#   29: "Ex-general jailed 15 yrs, 2024 coup attempt." (299px, 1 line)
+# The other sixteen keep their full wording. Measured with the real
+# fonts, even their shortest faithful shortenings still exceed the
+# 308px column -- 14: 470, 15: 376, 16: 452, 17: 454, 18: 507,
+# 19: 464, 20: 337, 21: 375, 22: 458, 23: 444, 25: 447, 26: 409,
+# 27: 434, 28: 434, 30: 458, 31: 464 -- so one line would require
+# dropping a fact (a clause, a figure or a date), which the spec
+# forbids. Fixing those needs a layout change (wider columns or a
+# smaller brief font), not more wording cuts.
 BRIEFS = [
     (14, "NATO", "Rubio warns war may spread; Poland proposes intercepting missiles over Ukraine.",
      "Reuters (Dec 2, Brussels)"),
@@ -639,7 +694,7 @@ BRIEFS = [
      "AP (Dec 2)"),
     (23, "OIL", "Prices rise a third straight session on Hormuz worries; Brent $95.53, WTI $87.16.",
      "CBS / OilPrice / The Guardian"),
-    (24, "YEN", "Yen passes 160 per dollar; US 10-year yield holds above 5%.",
+    (24, "YEN", "Yen tops 160/$; US 10-yr yield >5%.",
      "Japan Times / CNBC"),
     (25, "AUSTRALIA", "Heatwave; 40 \u00b0C forecast for western Sydney (observed Thu peaks 39.3 \u00b0C).",
      "Bureau of Meteorology"),
@@ -649,7 +704,7 @@ BRIEFS = [
      "One Turn"),
     (28, "SYRIA", "Ex-general Bassam al-Hassan extradited from Lebanon to France over 2013 chemical attacks.",
      "One Turn"),
-    (29, "BOLIVIA", "Ex-general jailed 15 years over the 2024 coup attempt.",
+    (29, "BOLIVIA", "Ex-general jailed 15 yrs, 2024 coup attempt.",
      "One Turn"),
     (30, "US JOBS", "Jobless claims fall to 181,000, lowest since May 1969 (week ended Nov 28).",
      "Labor Dept / Reuters"),
@@ -706,165 +761,175 @@ USAGE = {}
 # SECTIONS
 # =====================================================================
 
-def section_masthead(draw, y):
+def build_masthead(draw, y):
     """Navy band, 86px: gold kicker left, counts + ALL TIMES UTC
     right, huge serif date centred, one-line deck below it."""
     height = 86
     draw.rectangle([0, y, W, y + height], fill=NAVY)
     draw.text((12, y + 7), "THE WORLD IN ONE DAY",
-              font=font(SANS_B, 12), fill=GOLD)
-    rtext = MASTHEAD_RIGHT
-    rf = font(SANS_B, 10)
-    draw.text((W - 12 - width(draw, rtext, rf), y + 8), rtext, font=rf,
-              fill=WHITE)
-    draw.text((W // 2, y + 24), MASTHEAD_DATE, font=font(SERIF_B, 44),
+              font=fnt(SANS_B, 12), fill=GOLD)
+    rfont = fnt(SANS_B, 10)
+    draw.text((W - 12 - text_w(draw, MASTHEAD_RIGHT, rfont), y + 8),
+              MASTHEAD_RIGHT, font=rfont, fill=WHITE)
+    draw.text((W // 2, y + 24), MASTHEAD_DATE, font=fnt(SERIF_B, 44),
               fill=WHITE, anchor="ma")
-    one_line(draw, MASTHEAD_DECK, font(SANS_R, 13), W - 24, "masthead deck")
-    draw.text((W // 2, y + 70), MASTHEAD_DECK, font=font(SANS_R, 13),
+    must_fit(draw, MASTHEAD_DECK, fnt(SANS_R, 13), W - 24, "masthead deck")
+    draw.text((W // 2, y + 70), MASTHEAD_DECK, font=fnt(SANS_R, 13),
               fill=(220, 225, 235), anchor="ma")
     return y + height
 
 
-def section_numbers(draw, y):
+def build_numbers(draw, y):
     """Dark navy band, 66px: 'THURSDAY IN NUMBERS' label at the
-    left, then six centred columns: 24pt WHITE bold value, 11pt
-    bold condensed white caption, 11pt bold condensed gold date tag."""
+    left, then six centred columns: 24pt WHITE bold value, bold
+    condensed white caption, bold condensed gold date tag. A caption
+    that is too wide for its 146px slot steps down half a point at
+    a time (D2: caption 2 lands at 10.5pt) instead of losing words."""
     height = 66
     draw.rectangle([0, y, W, y + height], fill=NAVY)
-    draw.text((12, y + 20), "THURSDAY", font=font(SANS_B, 11), fill=GOLD)
-    draw.text((12, y + 34), "IN NUMBERS", font=font(SANS_B, 11), fill=GOLD)
-    cap_fnt = font(SANS_CB, 11)
+    draw.text((12, y + 20), "THURSDAY", font=fnt(SANS_B, 11), fill=GOLD)
+    draw.text((12, y + 34), "IN NUMBERS", font=fnt(SANS_B, 11), fill=GOLD)
     x0, col_w = 112, 150
+    slot = col_w - 4
+    cap11 = fnt(SANS_CB, 11)
     for i, (value, cap1, cap2) in enumerate(NUMBERS):
         cx = x0 + i * col_w + col_w // 2
-        one_line(draw, value, font(SANS_B, 24), col_w - 4,
+        must_fit(draw, value, fnt(SANS_B, 24), slot,
                  f"numbers value {value!r}")
-        one_line(draw, cap1, cap_fnt, col_w - 4,
-                 f"numbers caption {cap1!r}")
-        one_line(draw, cap2, cap_fnt, col_w - 4,
-                 f"numbers caption {cap2!r}")
-        draw.text((cx, y + 2), value, font=font(SANS_B, 24), fill=WHITE,
+        # caption steps down half a point at a time until it fits;
+        # the gold date tag stays at 11pt (it always fits).
+        cap_size = fit_size(draw, cap1, SANS_CB, 11, 9, slot)
+        cap_font = fnt(SANS_CB, cap_size)
+        must_fit(draw, cap1, cap_font, slot, f"numbers caption {cap1!r}")
+        must_fit(draw, cap2, cap11, slot, f"numbers caption {cap2!r}")
+        USAGE[f"caption_size_{i + 1}"] = cap_size
+        draw.text((cx, y + 2), value, font=fnt(SANS_B, 24), fill=WHITE,
                   anchor="ma")
-        draw.text((cx, y + 32), cap1, font=cap_fnt, fill=WHITE,
+        draw.text((cx, y + 32), cap1, font=cap_font, fill=WHITE,
                   anchor="ma")
-        draw.text((cx, y + 46), cap2, font=cap_fnt, fill=GOLD,
+        draw.text((cx, y + 46), cap2, font=cap11, fill=GOLD,
                   anchor="ma")
     return y + height
 
 
-def section_heroes(draw, y):
+def build_heroes(draw, y):
     """Three hero cards, 326px wide, gap 11, left 12. Scene 72px,
     kicker, title-case serif headline 22pt (max 2 lines), 2-line
     deck 13pt, WHY IT MATTERS label + why text (max 2 lines),
     source + status pill. Section height is the tallest hero."""
     col_w, gap, left = 326, 11, 12
     scene_h = 72
-    head_fnt = font(SERIF, 22)
-    deck_fnt = font(SANS_R, 13)
-    why_fnt = font(SANS_R, 11)
-    label_fnt = font(SANS_B, 11)
-    kicker_fnt = font(SANS_B, 12)
-    src_fnt = font(SANS_R, 11)
+    head_font = fnt(SERIF, 22)
+    deck_font = fnt(SANS_R, 13)
+    why_font = fnt(SANS_R, 11)
+    label_font = fnt(SANS_B, 11)
+    kicker_font = fnt(SANS_B, 12)
+    src_font = fnt(SANS_R, 11)
     heights = []
     for i, hero in enumerate(HEROES):
         x = left + i * (col_w + gap)
-        HERO_SCENES[hero["scene"]](draw, x, y, col_w, scene_h)
-        disc(draw, x + 14, y + 14, str(hero["num"]))
-        pill(draw, 0, y + 7, hero["pill"], RED, size=11,
-             right=x + col_w - 7)
+        HERO_PAINTERS[hero["scene"]](draw, x, y, col_w, scene_h)
+        num_disc(draw, x + 14, y + 14, str(hero["num"]))
+        badge(draw, 0, y + 7, hero["pill"], RED, size=11,
+              right=x + col_w - 7)
         yy = y + scene_h + 5
-        one_line(draw, hero["kicker"], kicker_fnt, col_w, "hero kicker")
-        draw.text((x, yy), hero["kicker"], font=kicker_fnt, fill=RED)
+        must_fit(draw, hero["kicker"], kicker_font, col_w, "hero kicker")
+        draw.text((x, yy), hero["kicker"], font=kicker_font, fill=RED)
         yy += 15
-        head = wrapped(draw, hero["headline"], head_fnt, col_w, 2,
-                       "hero headline")
-        yy = stack(draw, x, yy, head, head_fnt, INK, 26)
+        head = wrap_capped(draw, hero["headline"], head_font, col_w, 2,
+                           "hero headline")
+        yy = draw_lines(draw, x, yy, head, head_font, INK, 26)
         yy += 3
         for line in hero["deck"]:
-            one_line(draw, line, deck_fnt, col_w, "hero deck")
-        yy = stack(draw, x, yy, hero["deck"], deck_fnt, INK, 15)
+            must_fit(draw, line, deck_font, col_w, "hero deck")
+        yy = draw_lines(draw, x, yy, hero["deck"], deck_font, INK, 15)
         yy += 3
-        draw.text((x, yy), "WHY IT MATTERS:", font=label_fnt, fill=RED)
+        draw.text((x, yy), "WHY IT MATTERS:", font=label_font, fill=RED)
         yy += 12
-        why = wrapped(draw, hero["why"], why_fnt, col_w, 2, "hero why")
-        yy = stack(draw, x, yy, why, why_fnt, INK, 13)
+        why = wrap_capped(draw, hero["why"], why_font, col_w, 2, "hero why")
+        yy = draw_lines(draw, x, yy, why, why_font, INK, 13)
         yy += 4
         status = hero["status"]
         pill_size = 10 if len(status) > 12 else 11
-        pill_w = (width(draw, status, font(SANS_B, pill_size)) + 14)
-        src_w = width(draw, hero["source"], src_fnt)
+        pill_w = (text_w(draw, status, fnt(SANS_B, pill_size)) + 14)
+        src_w = text_w(draw, hero["source"], src_font)
         assert src_w + 8 + pill_w <= col_w, (
             f"hero {hero['num']} source+status too wide: "
             f"{src_w}+{pill_w} > {col_w}")
-        draw.text((x, yy), hero["source"], font=src_fnt, fill=GREY)
-        pill(draw, 0, yy - 2, status, STATUS_COLORS[status.split(" ")[0]],
-             size=pill_size, right=x + col_w)
+        draw.text((x, yy), hero["source"], font=src_font, fill=GREY)
+        badge(draw, 0, yy - 2, status, STATUS_COLORS[status.split(" ")[0]],
+              size=pill_size, right=x + col_w)
         heights.append(yy + 12)
     USAGE["hero_height"] = max(heights) - y
     return y + max(heights) - y
 
 
-def section_cards(draw, y):
+def build_cards(draw, y):
     """Two rows of five cards, 196px wide, gap 5, left 12, row
     height 159, row gap 4. Scene 38px with number disc and red
     value pill; TITLE CASE bold SERIF headline 15pt max 2 lines;
-    deck 10pt 2 lines; WHY 10pt max 2 lines with a bold red prefix;
+    deck 10pt 2 lines; WHY 10pt max 2 lines with a bold red prefix
+    (card 5's WHY is 7.5pt so the full spec wording fits);
     source 11pt condensed bold on its own line; status pill 11pt
     pinned at the bottom."""
     card_w, gap, left = 196, 5, 12
     inner = card_w - 12
     row_h, row_gap = 159, 4
-    head_fnt = font(SERIF, 15)
-    deck_fnt = font(SANS_R, 10)
-    why_fnt = font(SANS_R, 10)
-    why_b_fnt = font(SANS_B, 10)
-    src_fnt = font(SANS_CB, 11)
+    head_font = fnt(SERIF, 15)
+    deck_font = fnt(SANS_R, 10)
+    why_b_font = fnt(SANS_B, 10)
+    src_font = fnt(SANS_CB, 11)
     max_head = 0
     for row in range(2):
         for col in range(5):
-            num, kind, head, deck, why, src, status, value = \
-                CARDS[row * 5 + col]
+            card = CARDS[row * 5 + col]
             x = left + col * (card_w + gap)
             t = y + row * (row_h + row_gap)
             draw.rectangle([x, t, x + card_w, t + row_h], fill=WHITE,
                            outline=(200, 190, 170), width=1)
-            card_scene(draw, kind, x + 1, t + 1, card_w - 2, 38)
-            disc(draw, x + 13, t + 13, str(num), r=9, size=9)
-            pill(draw, 0, t + 6, value, RED, size=10,
-                 right=x + card_w - 6)
-            head_lines = wrapped(draw, head, head_fnt, inner, 2,
-                                 f"card headline {head!r}")
+            paint_card(draw, card["scene"], x + 1, t + 1, card_w - 2, 38)
+            num_disc(draw, x + 13, t + 13, str(card["num"]), r=9, size=9)
+            badge(draw, 0, t + 6, card["pill"], RED, size=10,
+                  right=x + card_w - 6)
+            head_lines = wrap_capped(draw, card["headline"], head_font,
+                                     inner, 2,
+                                     f"card headline {card['headline']!r}")
             max_head = max(max_head, len(head_lines))
-            stack(draw, x + 6, t + 42, head_lines, head_fnt, INK, 17)
-            for line in deck:
-                one_line(draw, line, deck_fnt, inner, "card deck")
-            stack(draw, x + 6, t + 76, deck, deck_fnt, INK, 12)
-            why_lines = rich_wrap(
-                draw, [("WHY: ", why_b_fnt, RED), (why, why_fnt, INK)],
-                inner, 2, f"card why {num}")
+            draw_lines(draw, x + 6, t + 42, head_lines, head_font, INK, 17)
+            for line in card["deck"]:
+                must_fit(draw, line, deck_font, inner, "card deck")
+            draw_lines(draw, x + 6, t + 76, card["deck"], deck_font, INK, 12)
+            why_size = card.get("why_size", 10)
+            why_font = fnt(SANS_R, why_size)
+            why_b = fnt(SANS_B, why_size)
+            why_lines = wrap_rich(
+                draw, [("WHY: ", why_b, RED), (card["why"], why_font, INK)],
+                inner, 2, f"card why {card['num']}")
             draw_rich(draw, x + 6, t + 100, why_lines, 11)
-            src_w = width(draw, src, src_fnt)
+            src_w = text_w(draw, card["source"], src_font)
             assert src_w <= inner, (
-                f"card {num} source too wide: {src_w} > {inner}")
-            draw.text((x + 6, t + 123), src, font=src_fnt, fill=GREY)
-            pill(draw, 0, t + 139, status, STATUS_COLORS[status], size=11,
-                 right=x + card_w - 6)
+                f"card {card['num']} source too wide: {src_w} > {inner}")
+            draw.text((x + 6, t + 123), card["source"], font=src_font,
+                      fill=GREY)
+            badge(draw, 0, t + 139, card["status"],
+                  STATUS_COLORS[card["status"]], size=11,
+                  right=x + card_w - 6)
     USAGE["card_headline_lines"] = max_head
     return y + 2 * row_h + row_gap
 
 
-def section_bottom(draw, y):
+def build_bottom(draw, y):
     """Bottom band: world map with numbered pins 1-13 on the left,
     18 briefs in TWO columns of nine on the right. Height is the
     taller of the map block and the briefs block."""
-    head_fnt = font(SANS_B, 12)
-    one_line(draw, "WHERE IT HAPPENED \u2014 13 STORIES PINNED", head_fnt,
+    head_font = fnt(SANS_B, 12)
+    must_fit(draw, "WHERE IT HAPPENED \u2014 13 STORIES PINNED", head_font,
              380, "map header")
     draw.text((12, y), "WHERE IT HAPPENED \u2014 13 STORIES PINNED",
-              font=head_fnt, fill=INK)
-    one_line(draw, "ALSO ON 3 DECEMBER \u2014 18 MORE", head_fnt, 620,
+              font=head_font, fill=INK)
+    must_fit(draw, "ALSO ON 3 DECEMBER \u2014 18 MORE", head_font, 620,
              "briefs header")
-    draw.text((392, y), "ALSO ON 3 DECEMBER \u2014 18 MORE", font=head_fnt,
+    draw.text((392, y), "ALSO ON 3 DECEMBER \u2014 18 MORE", font=head_font,
               fill=INK)
     # --- map
     mx, my, mw, mh = 12, y + 16, 360, 120
@@ -875,22 +940,16 @@ def section_bottom(draw, y):
                            (290, 48, 44, 20), (316, 100, 20, 8)]:
         draw.ellipse([mx + ex - rx, my + ey - ry, mx + ex + rx,
                       my + ey + ry], fill=BEIGE)
-    pin_fnt = font(SANS_B, 10)
+    pin_font = fnt(SANS_B, 10)
     for num, px, py in MAP_PINS:
         draw.ellipse([mx + px - 10, my + py - 10, mx + px + 10,
                       my + py + 10], fill=RED, outline=WHITE, width=1)
-        draw.text((mx + px, my + py), str(num), font=pin_fnt, fill=WHITE,
+        draw.text((mx + px, my + py), str(num), font=pin_font, fill=WHITE,
                   anchor="mm")
     # star marker 12: Clipper, Atlantic flyby (1.5x)
     sx, sy = MAP_STAR
-    pts = []
-    for k in range(10):
-        ang = -math.pi / 2 + k * math.pi / 5
-        r = 12 if k % 2 == 0 else 5
-        pts.append((mx + sx + r * math.cos(ang),
-                    my + sy + r * math.sin(ang)))
-    draw.polygon(pts, fill=GOLD, outline=WHITE)
-    draw.text((mx + sx + 16, my + sy), "12", font=font(SANS_B, 10),
+    star(draw, mx + sx, my + sy, 12, 5, GOLD, outline=WHITE)
+    draw.text((mx + sx + 16, my + sy), "12", font=fnt(SANS_B, 10),
               fill=NAVY, anchor="lm")
     # thermometer marker 3: climate, global (1.5x)
     tx, ty = MAP_THERMO
@@ -898,62 +957,65 @@ def section_bottom(draw, y):
                    fill=RED)
     draw.ellipse([mx + tx - 8, my + ty - 9, mx + tx + 8, my + ty + 6],
                  fill=RED, outline=WHITE, width=1)
-    draw.text((mx + tx + 13, my + ty - 6), "3", font=font(SANS_B, 10),
+    draw.text((mx + tx + 13, my + ty - 6), "3", font=fnt(SANS_B, 10),
               fill=RED, anchor="lm")
-    leg_fnt = font(SANS_R, 10)
+    leg_font = fnt(SANS_R, 10)
     leg1 = ("Red pin = featured story \u00b7 star = space \u00b7 "
             "thermometer = global")
     leg2 = ("Clipper flies past Earth \u2014 no pin: a space story, "
             "not a place.")
-    one_line(draw, leg1, leg_fnt, 360, "map legend 1")
-    one_line(draw, leg2, leg_fnt, 360, "map legend 2")
-    draw.text((12, my + mh + 4), leg1, font=leg_fnt, fill=INK)
-    draw.text((12, my + mh + 16), leg2, font=leg_fnt, fill=INK)
+    must_fit(draw, leg1, leg_font, 360, "map legend 1")
+    must_fit(draw, leg2, leg_font, 360, "map legend 2")
+    draw.text((12, my + mh + 4), leg1, font=leg_font, fill=INK)
+    draw.text((12, my + mh + 16), leg2, font=leg_font, fill=INK)
     map_end = my + mh + 28
     # --- briefs, two columns of nine
-    brief_fnt = font(SANS_R, 9)
-    brief_b_fnt = font(SANS_B, 9)
+    brief_font = fnt(SANS_R, 9)
+    brief_b_font = fnt(SANS_B, 9)
     col_h = []
+    brief_lines = {}
     for ci in range(2):
         bx = 392 + ci * 308
         yy = y + 16
         for num, kicker, body, src in BRIEFS[ci * 9:(ci + 1) * 9]:
-            lines = rich_wrap(
+            lines = wrap_rich(
                 draw,
-                [(f"{num} {kicker} \u2014 ", brief_b_fnt, RED),
-                 (body + " \u2014 ", brief_fnt, INK),
-                 (src, brief_fnt, GREY)],
+                [(f"{num} {kicker} \u2014 ", brief_b_font, RED),
+                 (body + " \u2014 ", brief_font, INK),
+                 (src, brief_font, GREY)],
                 308, 2, f"brief {num}")
+            brief_lines[num] = len(lines)
             yy = draw_rich(draw, bx, yy, lines, 10)
             yy += 1
         col_h.append(yy - (y + 16))
     USAGE["brief_col_heights"] = col_h
+    USAGE["brief_lines"] = brief_lines
     brief_end = y + 16 + max(col_h)
     height = max(map_end, brief_end) - y
     USAGE["bottom_height"] = height
     return y + height
 
 
-def section_not(draw, y):
+def build_not(draw, y):
     """Red 2px border box. Text 10pt red bold, wrapped to fit;
     height follows the line count."""
-    fnt = font(SANS_B, 10)
-    lines = wrapped(draw, NOT_TEXT, fnt, 976, 8, "NOT box")
+    font = fnt(SANS_B, 10)
+    lines = wrap_capped(draw, NOT_TEXT, font, 976, 8, "NOT box")
     USAGE["not_lines"] = len(lines)
     height = len(lines) * 13 + 8
     draw.rectangle([12, y, 1012, y + height], outline=RED, width=2)
-    stack(draw, 22, y + 4, lines, fnt, RED, 13)
+    draw_lines(draw, 22, y + 4, lines, font, RED, 13)
     return y + height
 
 
-def section_footer(draw, y):
+def build_footer(draw, y):
     """20px: centred source line 10pt bold, legend line 9pt."""
     height = 20
-    one_line(draw, FOOTER_SOURCES, font(SANS_B, 10), W, "footer sources")
-    one_line(draw, FOOTER_LEGEND, font(SANS_R, 9), W, "footer legend")
-    draw.text((W // 2, y), FOOTER_SOURCES, font=font(SANS_B, 10),
+    must_fit(draw, FOOTER_SOURCES, fnt(SANS_B, 10), W, "footer sources")
+    must_fit(draw, FOOTER_LEGEND, fnt(SANS_R, 9), W, "footer legend")
+    draw.text((W // 2, y), FOOTER_SOURCES, font=fnt(SANS_B, 10),
               fill=INK, anchor="ma")
-    draw.text((W // 2, y + 11), FOOTER_LEGEND, font=font(SANS_R, 9),
+    draw.text((W // 2, y + 11), FOOTER_LEGEND, font=fnt(SANS_R, 9),
               fill=GREY, anchor="ma")
     return y + height
 
@@ -962,19 +1024,19 @@ def main():
     image = Image.new("RGB", (W, H), CREAM)
     draw = ImageDraw.Draw(image)
     y = 0
-    y = section_masthead(draw, y)          # 86
+    y = build_masthead(draw, y)            # 86
     y += 3
-    y = section_numbers(draw, y)           # 66
+    y = build_numbers(draw, y)             # 66
     y += 3
-    y = section_heroes(draw, y)            # tallest hero
+    y = build_heroes(draw, y)              # tallest hero
     y += 4
-    y = section_cards(draw, y)             # 322
+    y = build_cards(draw, y)               # 322
     y += 4
-    y = section_bottom(draw, y)            # taller of map / briefs
+    y = build_bottom(draw, y)              # taller of map / briefs
     y += 3
-    y = section_not(draw, y)               # 15-item DATE CHECK
+    y = build_not(draw, y)                 # 15-item DATE CHECK
     y += 3
-    y = section_footer(draw, y)            # 20
+    y = build_footer(draw, y)              # 20
     assert y <= H, f"layout overflow: footer ends at y={y}, page is {H}"
     assert len(HEROES) + len(CARDS) + len(BRIEFS) == 31, \
         "story count is not 31"
